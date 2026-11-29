@@ -1,6 +1,5 @@
 'use client';
 
-import Head from 'next/head';
 import React, { useEffect, useRef, useState } from 'react';
 import { useCorpus, type Counts } from '@/config/corpus';
 
@@ -63,11 +62,13 @@ const PACE: Record<Mood, number> = { rest: 1, listen: 0.8, speak: 1.35 };
 
 /**
  * The film. One loop of the foundation's own footage, opened on the frame the
- * poster is cut from, so the panel is the beluga from the first paint and stays
- * the beluga when the film is late, refused or never asked for.
+ * still is cut from. The still is an image under the film, so the panel is the
+ * beluga from the first paint and stays the beluga when the film is late,
+ * refused or never asked for. The video carries no poster of its own: the
+ * image under it is the poster, and a second copy cost every reader 42 KB.
  *
  * It plays only when motion is welcome and the panel is on screen. Under
- * `prefers-reduced-motion` nothing is fetched but the poster: there is no
+ * `prefers-reduced-motion` nothing is fetched but the still: there is no
  * `autoplay` attribute for the static page to start before anyone has asked
  * the reader's preference.
  *
@@ -89,7 +90,7 @@ function Film({ mood }: { mood: Mood }) {
         return;
       }
       // A browser may refuse to play (low-power mode, a data saver). What it
-      // shows then is the poster, which is the outcome wanted, so there is
+      // shows then is the still under it, which is the outcome wanted, so there is
       // nothing to recover and nothing to tell the reader.
       v.play().catch(() => undefined);
     };
@@ -126,15 +127,28 @@ function Film({ mood }: { mood: Mood }) {
 
   return (
     <>
-      <Head>
-        {/* The poster is the first thing on the page; it should not wait for
-            the script that reads the preference to arrive. */}
-        <link rel='preload' as='image' href='/videos/blue.jpg' fetchPriority='high' />
-      </Head>
+      {/* The same still as an image, under the film. A browser paints an <img>
+          as soon as it arrives, and a video's poster only once the media
+          element is set up, which on a slow phone is after the scripts: this is
+          what a reader sees first, and the film covers it when it plays. React
+          preloads it from the head because it is eager and high priority. */}
+      <img
+        className='portal-film'
+        // The panel is taller than it is wide on a phone, so the 16:9 still is
+        // cropped to cover it: what it needs is the panel's height times 16/9,
+        // about 1024 CSS px at most on a phone, not the screen's width.
+        srcSet='/videos/blue-960.webp 960w, /videos/blue-1920.webp 1920w'
+        sizes='(max-width: 40rem) 1024px, 100vw'
+        src='/videos/blue.jpg'
+        alt=''
+        width={1920}
+        height={1080}
+        fetchPriority='high'
+        decoding='async'
+      />
       <video
         ref={film}
         className='portal-film'
-        poster='/videos/blue.jpg'
         muted
         loop
         playsInline

@@ -1,9 +1,7 @@
 import { AppProps } from 'next/app';
 import { useRouter } from 'next/router';
-import { GuiProvider } from '@hanzo/gui';
 import { TelemetryProvider } from '@hanzogui/telemetry';
 import dynamic from 'next/dynamic';
-import config from '@/lib/gui';
 
 /**
  * Blue's door and the reading controls are floating extras: neither is on
@@ -42,13 +40,11 @@ import '@/styles/gui.css';
 function MyApp({ Component, pageProps }: AppProps) {
   const { asPath } = useRouter();
   return (
-    <GuiProvider config={config} defaultTheme="light" disableInjectCSS>
       <TelemetryProvider path={asPath}>
         <Component {...pageProps} />
         <Ask />
         <Look />
       </TelemetryProvider>
-    </GuiProvider>
   );
 }
 
