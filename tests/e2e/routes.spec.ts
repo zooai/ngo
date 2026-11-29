@@ -1,7 +1,15 @@
 import { expect, test, type Page } from '@playwright/test';
 import { REDIRECTS, ROUTES, THIRD_PARTY_HOSTS, WIDTHS } from './routes';
 
-const thirdParty = (text: string) => THIRD_PARTY_HOSTS.some((h) => text.includes(h));
+/** Whether a URL (or a console line naming one) is on a host routes.ts allows. Exact host, never a substring. */
+const thirdParty = (text: string) =>
+  (text.match(/https?:\/\/[^\s/"')]+/g) ?? [text]).some((u) => {
+    try {
+      return THIRD_PARTY_HOSTS.includes(new URL(u.includes('://') ? u : `https://${u}`).host);
+    } catch {
+      return false;
+    }
+  });
 
 /** Internal links of the top bar (not the footer's) that are actually on screen. */
 const visibleNavLinks = (page: Page) =>
