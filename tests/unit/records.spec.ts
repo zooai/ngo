@@ -180,3 +180,15 @@ test('every margin and padding utility a component uses is one the stylesheet de
   }
   expect([...unknown]).toEqual([]);
 });
+
+/**
+ * The Latin cut of Zen covers exactly the range the stylesheet says it does;
+ * a character the cut lacks falls through to the full 70 KB face, which is
+ * what an arrow outside the range did to the home page.
+ */
+test('the font subset and its unicode-range agree', () => {
+  const script = readFileSync('scripts/zen-latin.sh', 'utf8').match(/RANGE='([^']+)'/)?.[1];
+  const css = readFileSync('src/styles/globals.css', 'utf8').match(/zen-latin\.woff2[\s\S]*?unicode-range:([^;]+);/)?.[1];
+  const norm = (r?: string) => r?.split(',').map((x) => x.trim().toUpperCase()).filter(Boolean);
+  expect(norm(css)).toEqual(norm(script));
+});

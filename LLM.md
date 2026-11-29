@@ -70,7 +70,8 @@ The film is three files with one stem, all cut from the foundation's own render:
 |---|---|---|
 | `public/videos/blue.webm` | AV1, 1080p, 5.04 s loop, no audio | ~390 KB |
 | `public/videos/blue.mp4` | H.264 High 4.1, same loop, `+faststart` | ~900 KB |
-| `public/videos/blue.jpg` | the loop's first frame, the poster | ~42 KB |
+| `public/videos/blue-960.webp`, `blue-1920.webp` | the loop's first frame, the still under the film | ~6 / 17 KB |
+| `public/videos/blue.jpg` | the same frame as JPEG, the `<img>`'s `src` fallback | ~42 KB |
 
 The loop opens on the source's frame 60 (the beluga centred, face up), so the
 poster, the first frame and what a reduced-motion reader sees are one picture.
@@ -78,8 +79,11 @@ Re-cut from the source render with `trim` 60–121 then 0–60, `concat`, then
 libsvtav1 `-crf 27` and libx264 `-preset veryslow -crf 22`; each `<source>`
 names its codec so a browser skips the one it cannot decode.
 
-- **Never an empty box.** `poster` paints before the film and stays when it is
-  refused; the page head preloads it.
+- **Never an empty box.** The still is an `<img>` under the `<video>` (which has
+  no poster): it paints as soon as it arrives, before the scripts, and stays
+  when the film is refused. React preloads it (eager, `fetchPriority` high).
+  It was a video poster until November 2026; a poster paints only once the
+  media element is set up, which made it the slowest paint on a phone.
 - **Reduced motion gets the still and no film**: there is no `autoplay`
   attribute and `preload='none'`; `Film` calls `play()` only when the panel is on
   screen and motion is welcome, and pauses otherwise.
