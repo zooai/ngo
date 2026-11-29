@@ -7,13 +7,12 @@
  * for `published.papers.length` or `useCorpus().papers`, which is the same
  * thing.
  *
- * `scripts/counts.mjs` runs `gather` once per build and writes the answer to
+ * `scripts/published.mjs` runs `gather` once per build and writes the answer to
  * `published.json`, which is committed: it is the last record the sources gave,
- * and it is what stands when a source does not answer. The browser runs
- * `gather` again after a page loads, for the sources that allow it.
+ * and it is what stands when a source does not answer.
  *
- * This module is pure — no React, no JSX — so the build script, the browser and
- * the tests all import the same rules.
+ * This module is pure — no React, no JSX — so the build script and the tests
+ * import the same rules.
  */
 
 /** One open-weight model repository under huggingface.co/zenlm. */
@@ -81,7 +80,7 @@ export const papersIn = (entries: Entry[]) =>
 
 /** A proposal is a file named for the number it carries. */
 export const proposalsIn = (entries: Entry[]) =>
-  entries.map((e) => e.path).filter((p) => /^zip-\d+.*\.md$/.test(p)).sort();
+  entries.map((e) => e.path).filter((p) => /^zip-\d+-[^/]+\.md$/.test(p)).sort();
 
 type HubModel = { id: string; pipeline_tag?: string; tags?: string[]; createdAt: string };
 
@@ -96,7 +95,7 @@ export const modelsIn = (hub: HubModel[]): Model[] =>
       license: tag(m.tags, 'license:'),
       // `base_model:Org/Name` names the parent; `base_model:quantized:…` and
       // friends say how it was derived, and are not a second parent.
-      base: m.tags?.find((t) => /^base_model:[^:]+\/[^:]+$/.test(t))?.slice('base_model:'.length) ?? null,
+      base: m.tags?.find((t) => /^base_model:[^:]+$/.test(t))?.slice('base_model:'.length) ?? null,
       created: m.createdAt,
     }))
     .sort((a, b) => a.id.localeCompare(b.id));
@@ -113,10 +112,24 @@ export function proofsIn(html: string): Proof[] {
     .map((href) => ({ name: href.split('/').pop() as string, href }));
 }
 
+/** How many models one Hugging Face listing returns. */
+export const MODEL_PAGE = 1000;
+
+/**
+ * A listing exactly as long as the page it was asked for may have been cut
+ * off, and a cut list would read as a real one. So it is an error, and the
+ * caller keeps what it had, until the listing is paged.
+ */
+export function complete<T>(page: T[]): T[] {
+  if (page.length >= MODEL_PAGE) throw new Error(`listing filled its page of ${MODEL_PAGE}; it may be truncated`);
+  return page;
+}
+
 const SOURCE: { [K in keyof Published]: () => Promise<Published[K]> } = {
   papers: async () => papersIn(await tree('zoo-apps/papers', 'main?recursive=1')),
   proposals: async () => proposalsIn(await tree('zoo-apps/ZIPs', 'main:ZIPs')),
-  models: async () => modelsIn(await read('https://huggingface.co/api/models?author=zenlm&limit=1000&full=true')),
+  models: async () =>
+    modelsIn(complete(await read(`https://huggingface.co/api/models?author=zenlm&limit=${MODEL_PAGE}&full=true`))),
   proofs: async () => proofsIn(await read(WHERE.proofs, 'text')),
 };
 

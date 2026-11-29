@@ -32,7 +32,7 @@ export default function Page({
     <Layout>
       <Seo templateTitle={title} description={description} />
       <Navbar />
-      <main>
+      <main style={{ paddingBottom: 'var(--section-y-lg)' }}>
         <header className='container' style={{ paddingTop: 'var(--section-y-lg)' }}>
           <div style={{ maxWidth: '60ch' }}>
             {eyebrow && <span className='pill eyebrow'>{eyebrow}</span>}
@@ -65,7 +65,7 @@ export function Band({
         <h2 className='text-3xl md:text-4xl font-bold'>{title}</h2>
         {intro && <div className='mt-4 text-secondary'>{intro}</div>}
       </div>
-      {children && <div className='mt-10'>{children}</div>}
+      {children && <div className='mt-8'>{children}</div>}
     </section>
   );
 }
@@ -86,5 +86,22 @@ export function Source({ href, children = 'Source' }: { href: string; children?:
       {children}
       <Away />
     </a>
+  );
+}
+
+/**
+ * A list that reads as a list. The base layer resets `list-style` on every
+ * `li` (most lists on the site are menus and grids), so a bulleted list has to
+ * ask for its bullets on the items, and this is the one place that asks.
+ */
+export function List({ items }: { items: React.ReactNode[] }) {
+  return (
+    <ul style={{ paddingLeft: '1.25em', display: 'grid', gap: 'var(--space-2)' }}>
+      {items.map((item, i) => (
+        <li key={i} style={{ listStyle: 'disc' }}>
+          {item}
+        </li>
+      ))}
+    </ul>
   );
 }

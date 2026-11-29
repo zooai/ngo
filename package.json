@@ -5,10 +5,9 @@
   "scripts": {
     "dev": "node scripts/published.mjs && node scripts/gui-css.mjs && next dev",
     "build": "node scripts/published.mjs && node scripts/gui-css.mjs && next build",
-    "export": "node scripts/published.mjs && node scripts/gui-css.mjs && next build",
     "start": "next start",
     "lint": "next lint",
-    "lint:fix": "eslint src --fix && yarn format",
+    "lint:fix": "eslint src --fix && pnpm format",
     "lint:strict": "eslint --max-warnings=0 src",
     "typecheck": "node scripts/published.mjs && tsc --noEmit --incremental false",
     "test": "playwright test",
