@@ -14,7 +14,7 @@ export default function PaperList({ papers }: { papers: Paper[] }) {
               href={paperUrl(p.paper)}
               target='_blank'
               rel='noopener noreferrer'
-              style={{ display: 'inline', textDecoration: 'underline', textUnderlineOffset: 3 }}
+              style={{ display: 'inline' }}
             >
               {p.title}
               <span style={{ marginLeft: 4, whiteSpace: 'nowrap' }}>
