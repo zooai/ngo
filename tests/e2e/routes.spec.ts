@@ -3,9 +3,9 @@ import { REDIRECTS, ROUTES, THIRD_PARTY_HOSTS, WIDTHS } from './routes';
 
 const thirdParty = (text: string) => THIRD_PARTY_HOSTS.some((h) => text.includes(h));
 
-/** Internal links of the nav that are actually on screen. */
+/** Internal links of the top bar (not the footer's) that are actually on screen. */
 const visibleNavLinks = (page: Page) =>
-  page.locator('nav a[href^="/"]').evaluateAll(
+  page.locator('nav.bar a[href^="/"]').evaluateAll(
     (as) =>
       as.filter((a) => {
         const r = a.getBoundingClientRect();
@@ -20,6 +20,14 @@ for (const route of ROUTES) {
       await page.setViewportSize({ width, height: 900 });
       const problems: string[] = [];
       page.on('pageerror', (e) => problems.push(`pageerror: ${e.message}`));
+      // A page asks only its own origin, and the hosts routes.ts names.
+      const origin = new URL(page.url() === 'about:blank' ? test.info().project.use.baseURL! : page.url()).origin;
+      page.on('request', (r) => {
+        const url = new URL(r.url());
+        if (url.protocol.startsWith('http') && url.origin !== origin && !thirdParty(url.host)) {
+          problems.push(`third-party request: ${r.url()}`);
+        }
+      });
       page.on('console', (m) => {
         if (m.type() !== 'error') return;
         // The browser's "Failed to load resource" line names the URL only in location().
@@ -64,10 +72,13 @@ for (const route of ROUTES) {
       if (width >= 1280) {
         expect(await visibleNavLinks(page), 'visible desktop nav links').toBeGreaterThan(2);
       } else {
-        const button = page.locator('nav').getByRole('button', { name: /menu/i });
+        // A named destination is hidden until the menu opens, and shown after.
+        const button = page.locator('nav.bar').getByRole('button', { name: /menu/i });
+        const transparency = page.locator('nav.bar').getByRole('link', { name: 'Transparency', exact: true });
         await expect(button).toBeVisible();
+        await expect(transparency).toBeHidden();
         await button.click();
-        await expect.poll(() => visibleNavLinks(page), { message: 'nav links after opening the menu' }).toBeGreaterThan(2);
+        await expect(transparency).toBeVisible();
       }
 
       expect(problems, problems.join('\n')).toEqual([]);

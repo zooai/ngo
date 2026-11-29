@@ -15,9 +15,8 @@ export const REDIRECTS: Record<string, string> = {
 export const WIDTHS = [375, 768, 1440] as const;
 
 /**
- * Hosts a page may request without it being a defect. Measured from the built pages'
- * network logs: no page requests any third-party host on load. Blue's panel calls
- * api.hanzo.ai only when a question is asked, which no test does, so a failed request
- * to it is not the page's fault. Everything else is a defect.
+ * Hosts a page may request without it being a defect: api.hanzo.ai, where Blue's
+ * panel sends a question and the site's telemetry posts its pageview events. Every
+ * other host is a defect, and routes.spec.ts fails on any request to one.
  */
 export const THIRD_PARTY_HOSTS = ['api.hanzo.ai'];

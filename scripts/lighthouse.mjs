@@ -48,8 +48,17 @@ mkdirSync('lighthouse', { recursive: true });
 const rows = [];
 let failed = false;
 
-const median = (xs) => [...xs].sort((x, y) => x - y)[Math.floor(xs.length / 2)];
-const RUNS = Number(argv[argv.indexOf('--runs') + 1]) || 3;
+/** The middle run; with an even count, the mean of the two middle runs. */
+const median = (xs) => {
+  const s = [...xs].sort((x, y) => x - y);
+  const m = Math.floor(s.length / 2);
+  return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
+};
+const RUNS = argv.includes('--runs') ? Number(argv[argv.indexOf('--runs') + 1]) : 3;
+if (!Number.isInteger(RUNS) || RUNS < 1) {
+  console.error('--runs takes a positive whole number');
+  process.exit(2);
+}
 
 for (const path of pages) {
   const url = base + path;

@@ -36,6 +36,8 @@ concurrency:
 jobs:
   site:
     runs-on: ubuntu-latest
+    outputs:
+      build: ${{ steps.build.outputs.id }}
     # The ID token is the publish's KMS credential; nothing else here needs it.
     permissions:
       contents: read
@@ -66,6 +68,11 @@ jobs:
       - run: pnpm build
         env:
           NODE_ENV: production
+
+      # The build's id names its asset directory, so verify-live can tell when
+      # the edge is serving THIS build rather than the one before it.
+      - id: build
+        run: echo "id=$(cat .next/BUILD_ID)" >> "$GITHUB_OUTPUT"
 
       # The hero is the film. A publish that leaves it behind is the defect this
       # file exists to stop, so the export is held to carrying it.
@@ -99,11 +106,25 @@ jobs:
           path: playwright-report
           retention-days: 7
 
-      # Every internal link and asset resolves; every external link answers.
-      - run: node scripts/links.mjs
+      # Every internal link and asset resolves. This gates the publish.
+      - run: node scripts/links.mjs --internal-only
+
+      # Every external link answers. Reported, not gating: a third-party site
+      # that rate-limits or walls a runner must not stop the charity's site from
+      # shipping. verify-live runs the full check against the live site.
+      - name: External links (reported)
+        continue-on-error: true
+        run: node scripts/links.mjs
 
       # Mobile Lighthouse: LCP <= 2500 ms and CLS <= 0.05 on the main pages.
       - run: node scripts/lighthouse.mjs --base http://127.0.0.1:4173
+
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: lighthouse
+          path: lighthouse
+          retention-days: 7
 
       # The export a publish is made from, kept a week, so the bytes on the edge
       # can be read back against the commit that built them.
@@ -144,9 +165,17 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm exec playwright install --with-deps chromium
 
-      # The edge takes a moment to serve what was just uploaded.
-      - name: Wait for the publish to reach the edge
-        run: sleep 60
+      # Wait until the edge serves THIS build: its manifest lives under the
+      # build id, which no earlier build shares. Ten minutes, then fail.
+      - name: Wait for this build on the edge
+        env:
+          BUILD: ${{ needs.site.outputs.build }}
+        run: |
+          for i in $(seq 1 60); do
+            curl -sf "https://zoo.ngo/_next/static/$BUILD/_buildManifest.js" >/dev/null && exit 0
+            sleep 10
+          done
+          echo "::error::zoo.ngo is not serving build $BUILD after 10 minutes"; exit 1
 
       - run: pnpm test:e2e
         env:
