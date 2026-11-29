@@ -22,6 +22,9 @@ export default function Document() {
     <Html lang='en'>
       <Head>
         <script dangerouslySetInnerHTML={{ __html: bootScript({ base: LOOK }) }} />
+        {/* The text face, asked for before the stylesheet names it, so that it
+            is usually in hand inside `optional`'s short block period. */}
+        <link rel='preload' href='/fonts/zen-latin.woff2' as='font' type='font/woff2' crossOrigin='anonymous' />
       </Head>
       <body>
         <Main />

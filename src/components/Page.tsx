@@ -37,7 +37,7 @@ export default function Page({
           <div style={{ maxWidth: '60ch' }}>
             {eyebrow && <span className='pill eyebrow'>{eyebrow}</span>}
             <h1 className={eyebrow ? 'mt-6' : undefined}>{title}</h1>
-            <div className='mt-6 text-lg text-secondary'>{lede}</div>
+            <div className='prose mt-6 text-lg text-secondary'>{lede}</div>
           </div>
         </header>
         {children}
@@ -63,7 +63,7 @@ export function Band({
     <section id={id} className='container' style={{ paddingTop: 'var(--section-y-lg)' }}>
       <div style={{ maxWidth: '60ch' }}>
         <h2 className='text-3xl md:text-4xl font-bold'>{title}</h2>
-        {intro && <div className='mt-4 text-secondary'>{intro}</div>}
+        {intro && <div className='prose mt-4 text-secondary'>{intro}</div>}
       </div>
       {children && <div className='mt-8'>{children}</div>}
     </section>
