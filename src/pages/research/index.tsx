@@ -4,7 +4,6 @@ import Away from '@/components/Away';
 import PaperList from '@/components/research/PaperList';
 import { AREAS } from '@/components/research/areas';
 import { PUBLISHED, useCorpus } from '@/config/corpus';
-import { SEPARATION } from '@/config/foundation';
 import { WHERE } from '@/config/sources';
 
 /**
@@ -50,17 +49,7 @@ export default function Research() {
           key={area.id}
           id={area.id}
           title={area.title}
-          intro={
-            <>
-              {area.intro}
-              {area.id === 'protocol' && (
-                <>
-                  {' '}
-                  {SEPARATION[1]}
-                </>
-              )}
-            </>
-          }
+          intro={area.intro}
         >
           <PaperList papers={area.papers} />
         </Band>
@@ -121,7 +110,6 @@ export default function Research() {
           <Source href={WHERE.proofs}>proofs.zoo.ngo</Source>
         </p>
       </Band>
-      <div style={{ paddingBottom: 'var(--section-y-lg)' }} />
     </Page>
   );
 }

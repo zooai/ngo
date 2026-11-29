@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 import published from '../../src/config/published.json';
-import { AREAS } from '../../src/components/research/areas';
+import { AREAS, EXCLUDED } from '../../src/components/research/areas';
 import { FAMILIES, familyOf } from '../../src/components/research/families';
 
 test('familyOf groups a repository by its name', () => {
@@ -39,14 +39,14 @@ test('every paper in a research area exists in the corpus, once', () => {
   expect(new Set(ids).size).toBe(ids.length);
 });
 
-test('the research page carries no performance claim that was typed by hand', () => {
+test('no page text carries a performance figure typed by hand', () => {
   const body = [
     readFileSync('src/pages/research/index.tsx', 'utf8'),
     readFileSync('src/components/research/areas.ts', 'utf8'),
     readFileSync('src/pages/infrastructure/index.tsx', 'utf8'),
     readFileSync('src/pages/models/index.tsx', 'utf8'),
   ].join('\n');
-  for (const claim of [/99\.8/, /\$18\b/, /82\.7/, /87K/, /31\.87/, /94\.7/, /AIME/, /\d+x\b/i, /million users/i]) {
+  for (const claim of [/99\.8/, /\$18\b/, /82\.7/, /87K/, /31\.87/, /94\.7/, /AIME/, /\d+x\b/i, /×/, /Hanzo/i, /LLaMA Factory/i, /million users/i]) {
     expect(body, String(claim)).not.toMatch(claim);
   }
 });
@@ -54,4 +54,13 @@ test('the research page carries no performance claim that was typed by hand', ()
 test('the models page states no size, context length or benchmark', () => {
   const body = readFileSync('src/pages/models/index.tsx', 'utf8');
   expect(body).not.toMatch(/context (length|window)|parameters|benchmark score/i);
+});
+
+test('papers whose abstracts speak of tokens, NFTs, treasuries, securities or funded projects stay off the selection', () => {
+  const shown = new Set([...AREAS.flatMap((a) => a.papers.map((p) => p.paper)), 'gym-training-platform']);
+  expect(EXCLUDED.filter((id) => shown.has(id))).toEqual([]);
+  for (const id of ['zoo-mpc-custody', 'zoo-dao-governance', 'zoo-dao-research-governance', 'zoo-tokenomics', 'zoo-2025-securities-and-dao']) {
+    expect(EXCLUDED).toContain(id);
+  }
+  expect(readFileSync('src/pages/research/index.tsx', 'utf8')).not.toMatch(/SEPARATION|Network, token/);
 });

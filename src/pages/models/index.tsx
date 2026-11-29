@@ -40,9 +40,22 @@ export default function Models() {
         </>
       }
     >
+      <Band id='families' title='Families'>
+        <nav aria-label='Model families'>
+          <ul className='flex flex-wrap gap-3' style={{ listStyle: 'none', padding: 0, margin: 0 }}>
+            {groups.map((g) => (
+              <li key={g.key}>
+                <a href={`#${g.key}`} className='action'>
+                  {g.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </Band>
       {groups.map((g) => (
         <Band key={g.key} id={g.key} title={g.label}>
-          <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: 'var(--space-3)' }}>
+          <ul className='grid-cards' style={{ listStyle: 'none', padding: 0, margin: 0 }}>
             {g.models.map((m) => (
               <li key={m.id} className='card' style={{ padding: 'var(--space-4) var(--space-6)' }}>
                 <h3 className='font-bold' style={{ fontSize: 'var(--text-base)', wordBreak: 'break-word' }}>
@@ -53,18 +66,19 @@ export default function Models() {
                     </span>
                   </a>
                 </h3>
-                <p className='mt-1 text-sm text-secondary' style={{ wordBreak: 'break-word' }}>
-                  {[
-                    m.task ?? 'Task not stated',
-                    m.license ? `Licence: ${m.license}` : 'Licence not stated',
-                  ].join(' · ')}
+                <p
+                  className='mt-2 text-sm text-secondary'
+                  style={{ display: 'flex', flexWrap: 'wrap', columnGap: 'var(--space-4)', rowGap: 'var(--space-1)', wordBreak: 'break-word' }}
+                >
+                  <span>{m.task ?? 'Task not stated'}</span>
+                  <span>{m.license ? `Licence: ${m.license}` : 'Licence not stated'}</span>
                   {m.base && (
-                    <>
-                      {' · Based on '}
+                    <span>
+                      Based on{' '}
                       <a href={hub(m.base)} target='_blank' rel='noopener noreferrer' style={link}>
                         {m.base}
                       </a>
-                    </>
+                    </span>
                   )}
                 </p>
               </li>
@@ -81,7 +95,6 @@ export default function Models() {
           <Source href={WHERE.models}>All models on Hugging Face</Source>
         </p>
       </Band>
-      <div style={{ paddingBottom: 'var(--section-y-lg)' }} />
     </Page>
   );
 }

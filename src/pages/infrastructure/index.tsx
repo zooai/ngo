@@ -15,9 +15,7 @@ import { WHERE } from '@/config/sources';
  */
 
 const GYM_PAPERS: Paper[] = [
-  { paper: 'gym-training-platform', title: 'Gym: Democratizing AI Model Training Through Comprehensive Open-Source Infrastructure', about: 'The platform itself: the model architectures and training methods it supports, and how it grew from a fork of LLaMA Factory made in May 2023, as the paper tells it.' },
-  { paper: 'zoo-gym-orchestrator', title: 'Hanzod: Distributed Training Orchestration for the Zoo Gym', about: 'An orchestrator that groups heterogeneous GPU nodes, schedules training jobs, checks submitted updates and aggregates checkpoints.' },
-  { paper: 'zoo-gym-grpo-continuous', title: 'Continuous GRPO: Training-Free Preference Optimization for Federated Language Models', about: 'Improving a model by curating a library of strategies in its context rather than by gradient updates.' },
+  { paper: 'gym-training-platform', title: 'Gym: Democratizing AI Model Training Through Comprehensive Open-Source Infrastructure', about: 'The platform itself: the model architectures and training methods it supports, and how it is built.' },
 ];
 
 const TOOLS = [
@@ -27,15 +25,7 @@ const TOOLS = [
     href: 'https://github.com/zooai/gym',
     label: 'github.com/zooai/gym',
     licence: 'Apache License 2.0',
-    body: 'A free and open-source framework for post-training and fine-tuning large language models, per its README. The papers below describe it and the methods built on it.',
-  },
-  {
-    id: 'docs',
-    name: 'Documentation',
-    href: 'https://docs.zoo.ngo',
-    label: 'docs.zoo.ngo',
-    licence: null,
-    body: 'The documentation site: it sets out the foundation’s mission and links to the Gym, the research papers and the improvement proposals.',
+    body: 'A free and open-source framework for post-training and fine-tuning large language models, per its README. Its paper is listed below.',
   },
   {
     id: 'proofs',
@@ -79,7 +69,7 @@ export default function Infrastructure() {
         </>
       }
     >
-      <Band id='tools' title='Repositories and sites'>
+      <Band id='tools' title='Repositories'>
         <ul className='grid-cards' style={{ listStyle: 'none', padding: 0, margin: 0 }}>
           {TOOLS.map((t) => (
             <li key={t.id} className='card' style={{ padding: 'var(--space-6)' }}>
@@ -101,8 +91,8 @@ export default function Infrastructure() {
 
       <Band
         id='gym'
-        title='Papers about the Gym'
-        intro='A selection of the papers on the training platform and the methods built on it.'
+        title='The Gym paper'
+        intro='The paper that describes the training platform.'
       >
         <PaperList papers={GYM_PAPERS} />
       </Band>
@@ -132,7 +122,6 @@ export default function Infrastructure() {
           <Source href={WHERE.models}>Models</Source>
         </p>
       </Band>
-      <div style={{ paddingBottom: 'var(--section-y-lg)' }} />
     </Page>
   );
 }
