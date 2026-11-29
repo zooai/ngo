@@ -53,6 +53,13 @@ jobs:
       # Not `pnpm install`: a @hanzo bump that moves package.json without the
       # lockfile is the failure this catches, and it has happened twice.
       - run: pnpm install --frozen-lockfile
+
+      # The rules that decide what the site may say: every count is the length
+      # of a published list, every paper and model named exists, every menu
+      # and page link lands, and no page says what the charity must never say.
+      - run: pnpm typecheck
+      - run: pnpm test:unit
+
       - run: pnpm build
         env:
           NODE_ENV: production

@@ -9,8 +9,6 @@ import config from '@/lib/gui';
 
 import '@/styles/globals.css';
 import '@/styles/gui.css';
-import 'slick-carousel/slick/slick.css';
-import 'slick-carousel/slick/slick-theme.css';
 
 /**
  * `disableInjectCSS`, because `gui.css` above IS the sheet — generated from the

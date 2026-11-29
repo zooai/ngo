@@ -3,7 +3,6 @@ import * as React from 'react';
 import Layout from '@/components/layout/Layout';
 import Seo from '@/components/Seo';
 import Navbar from '@/components/Navbar';
-import Newsletter from '@/components/Newsletter';
 import Footer from '@/components/Footer';
 export default function HomePage() {
   return (
@@ -120,7 +119,6 @@ This Privacy Policy and any disputes related to it or our privacy practices shal
 By donating, you agree to this refund policy.
             </p>
         </div>
-        <Newsletter />
         <Footer />
     </Layout>
   );

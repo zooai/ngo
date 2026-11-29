@@ -1,109 +1,39 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
-import counted from './counts.json';
+import record from './published.json';
+import { gather, type Published } from './sources';
 
 /**
- * How much Zoo Labs has published, counted from the things themselves.
+ * How much Zoo Labs has published, as counts.
  *
- * These numbers used to be typed here by hand, and before that in eight
- * separate places, where two pages said 7 papers while two said 86 — the same
- * fact, four answers. A number a person has to remember to edit is a number
- * that will be wrong again, so nobody edits these: `scripts/counts.mjs` counts
- * the sources once per build and every page is compiled with the answer, and
- * the page counts them again after it loads in case the build was a while ago.
+ * A count is the length of a list in `published.json` — every paper, proposal,
+ * model and proof by name, as `src/config/sources.ts` reads them — so no number
+ * on the site is typed, and no number can disagree with the list it counts.
  *
  * A page states a count by reading `useCorpus()`. It never learns where the
  * count came from, and a list on a page is still a SELECTION, never a count.
+ * A count is activity, never impact: see /impact.
  */
 
-export type Counts = {
-  papers: number;
-  proposals: number;
-  models: number;
-  /**
-   * The one count with no public source to read, so it is the one that has to
-   * be typed — in `scripts/counts.mjs`, with the rest of the floor.
-   * proofs.zoo.ngo is what it has to agree with.
-   */
-  proofs: number;
-};
+export type Counts = { papers: number; proposals: number; models: number; proofs: number };
+
+/** Every item the build read, by name. */
+export const PUBLISHED: Published = record;
+
+const tally = (p: Published): Counts => ({
+  papers: p.papers.length,
+  proposals: p.proposals.length,
+  models: p.models.length,
+  proofs: p.proofs.length,
+});
 
 /**
- * What the build counted.
- *
- * Every page is compiled with these, so they are what a reader sees on first
- * paint, what a reader with JavaScript off sees, and what stands whenever a
- * source cannot be reached — an unreachable source shows the last count we
- * had, never a zero, a dash or a spinner where a number belongs.
+ * What the build counted: first paint, JavaScript off, and whatever stands
+ * when a source cannot be reached. Never a zero, a dash or a spinner.
  */
-export const CORPUS: Counts = counted;
+export const CORPUS: Counts = tally(PUBLISHED);
 
-type Entry = { path: string; type: string };
-
-async function read(url: string) {
-  const answer = await fetch(url, { headers: { accept: 'application/json' } });
-  if (!answer.ok) throw new Error(`${answer.status} ${url}`);
-  return answer.json();
-}
-
-/**
- * A tree from GitHub, addressed the way GitHub addresses one: `main` for a
- * repository's root, `main:ZIPs` for a directory in it, `?recursive=1` for
- * everything under it. One request either way, and no clone.
- *
- * A truncated tree is a short count, which would read as a real one, so it is
- * an error here and the caller keeps the number it had.
- */
-const tree = async (repo: string, at: string): Promise<Entry[]> => {
-  const whole = await read(`https://api.github.com/repos/${repo}/git/trees/${at}`);
-  if (whole.truncated) throw new Error(`truncated tree ${repo} ${at}`);
-  return whole.tree;
-};
-
-/** Where each count comes from. */
-const SOURCE = {
-  /**
-   * One paper per directory in zoo-apps/papers, which the repo itself says by
-   * holding each paper's LaTeX at `<name>/<name>.tex`. Asking the repo spares
-   * the site a list of directories to ignore: `figures`, `pdfs`, `site` and
-   * `shared` fall out on their own, and so does whatever is added next.
-   */
-  papers: async () =>
-    (await tree('zoo-apps/papers', 'main?recursive=1')).filter((e) => {
-      const [dir, file] = e.path.split('/');
-      return e.type === 'blob' && file === `${dir}.tex`;
-    }).length,
-
-  /** One file per proposal in zoo-apps/ZIPs, each named for the number it carries. */
-  proposals: async () =>
-    (await tree('zoo-apps/ZIPs', 'main:ZIPs')).filter((e) => /^zip-\d+.*\.md$/.test(e.path)).length,
-
-  /**
-   * One repository per open-weight release under the zenlm org, which is the
-   * same thing huggingface.co/zenlm counts on the page the site links to.
-   */
-  models: async () =>
-    (await read('https://huggingface.co/api/models?author=zenlm&limit=1000')).length,
-};
-
-/** A source that will not answer, or answers with nonsense, keeps the count we had. */
-async function keep(had: number, ask: () => Promise<number>) {
-  try {
-    const n = await ask();
-    return Number.isInteger(n) && n > 0 ? n : had;
-  } catch {
-    return had;
-  }
-}
-
-/** Counts every source that can be counted, in parallel. */
-export async function count(had: Counts = CORPUS): Promise<Counts> {
-  const [papers, proposals, models] = await Promise.all([
-    keep(had.papers, SOURCE.papers),
-    keep(had.proposals, SOURCE.proposals),
-    keep(had.models, SOURCE.models),
-  ]);
-  return { papers, proposals, models, proofs: had.proofs };
-}
+/** Reads the sources again; a source that does not answer keeps the build's list. */
+export const count = async (): Promise<Counts> => tally(await gather(PUBLISHED));
 
 const Live = createContext<Counts>(CORPUS);
 

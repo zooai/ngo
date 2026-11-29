@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { ChevronDown, Menu, X } from 'lucide-react';
-import { LABS, SECTIONS, type Dest, type Section } from '@/config/registry';
+import { currentOf, LABS, SECTIONS, type Dest } from '@/config/registry';
 import Away from '@/components/Away';
 
 /**
@@ -17,15 +17,6 @@ import Away from '@/components/Away';
  * the same `.action` rule that draws a filled berry button on the paper. There
  * is no colour override in this file.
  */
-
-/** The section whose pages we are on. Nothing else claims `/`, so home is the Foundation's. */
-function currentOf(path: string): Section {
-  const owns = (s: Section) => {
-    const root = s.href.split('#')[0];
-    return root.startsWith('/') && root !== '/' && path.startsWith(root);
-  };
-  return SECTIONS.find(owns) ?? SECTIONS[SECTIONS.length - 1];
-}
 
 function Wordmark({ size }: { size: number }) {
   return <span style={{ fontSize: size, fontWeight: 700, letterSpacing: '0.06em', lineHeight: 1 }}>ZOO</span>;

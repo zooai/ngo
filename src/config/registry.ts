@@ -102,6 +102,18 @@ export const SECTIONS: Section[] = [
   { label: 'Foundation', href: '/about' },
 ];
 
+/**
+ * The section whose pages we are on: the one whose own page, or one of whose
+ * menu pages, the path is under. Home belongs to no section.
+ */
+export function currentOf(path: string): Section | undefined {
+  const under = (href: string) => {
+    const root = href.split('#')[0];
+    return root.startsWith('/') && root !== '/' && path.startsWith(root);
+  };
+  return SECTIONS.find((s) => under(s.href) || s.items?.some((i) => !i.away && under(i.href)));
+}
+
 /** The lab. A wordmark, so it keeps its own capitals wherever it is drawn. */
 export const LABS: Dest = { label: 'LABS', href: 'https://zoolabs.io', away: true };
 
