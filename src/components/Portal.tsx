@@ -1,6 +1,5 @@
 'use client';
 
-import Head from 'next/head';
 import React, { useEffect, useRef, useState } from 'react';
 import { useCorpus, type Counts } from '@/config/corpus';
 
@@ -126,11 +125,12 @@ function Film({ mood }: { mood: Mood }) {
 
   return (
     <>
-      <Head>
-        {/* The poster is the first thing on the page; it should not wait for
-            the script that reads the preference to arrive. */}
-        <link rel='preload' as='image' href='/videos/blue.jpg' fetchPriority='high' />
-      </Head>
+      {/* The same still as an image, under the film. A browser paints an <img>
+          as soon as it arrives, and a video's poster only once the media
+          element is set up, which on a slow phone is after the scripts: this is
+          what a reader sees first, and the film covers it when it plays. React
+          preloads it from the head because it is eager and high priority. */}
+      <img className='portal-film' src='/videos/blue.jpg' alt='' width={1920} height={1080} fetchPriority='high' decoding='async' />
       <video
         ref={film}
         className='portal-film'
