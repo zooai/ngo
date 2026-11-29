@@ -53,3 +53,4 @@ AGENTS.md
 GEMINI.md
 test-results/
 playwright-report/
+/lighthouse/
