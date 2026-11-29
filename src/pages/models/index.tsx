@@ -15,7 +15,6 @@ import { WHERE } from '@/config/sources';
  */
 
 const hub = (id: string) => `https://huggingface.co/${id}`;
-const link = { textDecoration: 'underline', textUnderlineOffset: 3 } as const;
 
 export default function Models() {
   const corpus = useCorpus();
@@ -32,7 +31,7 @@ export default function Models() {
       lede={
         <>
           {corpus.models} model repositories are published under{' '}
-          <a href={WHERE.models} target='_blank' rel='noopener noreferrer' style={link}>
+          <a href={WHERE.models} target='_blank' rel='noopener noreferrer'>
             huggingface.co/zenlm
           </a>
           . Many are derived from open base models made by other organisations, such as Qwen, and each row names its base where the repository does. This page
@@ -59,7 +58,7 @@ export default function Models() {
             {g.models.map((m) => (
               <li key={m.id} className='card' style={{ padding: 'var(--space-4) var(--space-6)' }}>
                 <h3 className='font-bold' style={{ fontSize: 'var(--text-base)', wordBreak: 'break-word' }}>
-                  <a href={hub(m.id)} target='_blank' rel='noopener noreferrer' style={link}>
+                  <a href={hub(m.id)} target='_blank' rel='noopener noreferrer'>
                     {m.id.split('/').pop()}
                     <span style={{ marginLeft: 4, whiteSpace: 'nowrap' }}>
                       <Away />
@@ -75,7 +74,7 @@ export default function Models() {
                   {m.base && (
                     <span>
                       Based on{' '}
-                      <a href={hub(m.base)} target='_blank' rel='noopener noreferrer' style={link}>
+                      <a href={hub(m.base)} target='_blank' rel='noopener noreferrer'>
                         {m.base}
                       </a>
                     </span>

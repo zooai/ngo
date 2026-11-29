@@ -55,7 +55,6 @@ const TOOLS = [
   },
 ];
 
-const link = { textDecoration: 'underline', textUnderlineOffset: 3 } as const;
 
 export default function Infrastructure() {
   const corpus = useCorpus();
@@ -63,7 +62,7 @@ export default function Infrastructure() {
     <Page
       title='Infrastructure'
       eyebrow='Open tools'
-      description='The open-source tools, documentation and repositories behind the research published by Zoo Labs Foundation.'
+      description='The open-source tools and repositories behind the research published by Zoo Labs Foundation.'
       lede={
         <>
           The research is built and published with open tools, each in a public repository you can read. This is what each one is and the licence its
@@ -78,7 +77,7 @@ export default function Infrastructure() {
               <h3 className='text-lg font-bold'>{t.name}</h3>
               <p className='mt-3 text-secondary'>{t.body}</p>
               <p className='mt-3 text-sm'>
-                <a href={t.href} target='_blank' rel='noopener noreferrer' style={{ ...link, wordBreak: 'break-word' }}>
+                <a href={t.href} target='_blank' rel='noopener noreferrer' style={{ wordBreak: 'break-word' }}>
                   {t.label}
                   <span style={{ marginLeft: 4, whiteSpace: 'nowrap' }}>
                     <Away />
@@ -98,11 +97,11 @@ export default function Infrastructure() {
           <>
             Read from them at build time: {corpus.papers} papers, {corpus.proposals} proposals, {corpus.proofs} proof files and {corpus.models} model
             repositories. These are counts of what has been published and say nothing about use or impact. See the{' '}
-            <a href='/research/' style={link}>
+            <a href='/research/'>
               research
             </a>{' '}
             and{' '}
-            <a href='/models/' style={link}>
+            <a href='/models/'>
               models
             </a>{' '}
             pages.
