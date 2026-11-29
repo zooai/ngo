@@ -53,6 +53,12 @@ export const SECTIONS: Section[] = [
         away: true,
         note: 'Machine-checked, with source',
       },
+      {
+        label: `Proposals (${CORPUS.proposals})`,
+        href: 'https://zips.zoo.ngo',
+        away: true,
+        note: 'Research and software changes, argued in the open',
+      },
     ],
   },
   {
@@ -78,19 +84,7 @@ export const SECTIONS: Section[] = [
     ],
   },
   { label: 'Impact', href: '/impact' },
-  {
-    label: 'Governance',
-    href: '/governance',
-    items: [
-      { label: 'How the foundation is governed', href: '/governance', note: 'Status, decisions and boundaries' },
-      {
-        label: `Proposals (${CORPUS.proposals})`,
-        href: 'https://zips.zoo.ngo',
-        away: true,
-        note: 'How a change is argued, and recorded',
-      },
-    ],
-  },
+  { label: 'Governance', href: '/governance' },
   { label: 'Transparency', href: '/transparency' },
   {
     label: 'Foundation',

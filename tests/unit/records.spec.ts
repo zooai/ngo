@@ -155,3 +155,21 @@ test('no page says what the foundation must never say', () => {
 test('papers have one address', () => {
   expect(text.filter(([, body]) => body.includes('github.com/zooai/papers')).map(([f]) => f)).toEqual([]);
 });
+
+/**
+ * The stylesheet answers a fixed set of utility names; a class it does not
+ * answer is silently nothing (Band asked for `mt-10` and got no margin).
+ */
+test('every margin and padding utility a component uses is one the stylesheet defines', () => {
+  const css = readFileSync('src/styles/globals.css', 'utf8');
+  const defined = new Set([...css.matchAll(/\.((?:m|p)[trblxy]?-[0-9]+(?:\\\.5)?)\b/g)].map((m) => m[1].replace('\\', '')));
+  const unknown = new Set<string>();
+  for (const [file, body] of text) {
+    for (const m of body.matchAll(/className=\{?['"`]([^'"`]+)['"`]/g)) {
+      for (const cls of m[1].split(/\s+/)) {
+        if (/^(?:m|p)[trblxy]?-[0-9.]+$/.test(cls) && !defined.has(cls)) unknown.add(`${file}: ${cls}`);
+      }
+    }
+  }
+  expect([...unknown]).toEqual([]);
+});

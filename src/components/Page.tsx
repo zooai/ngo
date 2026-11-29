@@ -32,7 +32,7 @@ export default function Page({
     <Layout>
       <Seo templateTitle={title} description={description} />
       <Navbar />
-      <main>
+      <main style={{ paddingBottom: 'var(--section-y-lg)' }}>
         <header className='container' style={{ paddingTop: 'var(--section-y-lg)' }}>
           <div style={{ maxWidth: '60ch' }}>
             {eyebrow && <span className='pill eyebrow'>{eyebrow}</span>}
@@ -65,7 +65,7 @@ export function Band({
         <h2 className='text-3xl md:text-4xl font-bold'>{title}</h2>
         {intro && <div className='mt-4 text-secondary'>{intro}</div>}
       </div>
-      {children && <div className='mt-10'>{children}</div>}
+      {children && <div className='mt-8'>{children}</div>}
     </section>
   );
 }
