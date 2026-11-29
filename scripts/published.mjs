@@ -10,8 +10,8 @@
 // source that does not answer — no network, a rate limit, a truncated tree —
 // keeps the list it had rather than shrinking it. There is no typed floor.
 //
-// First link of `dev`, `build` and `typecheck`. pnpm runs no pre/post scripts,
-// so it is named there rather than as `prebuild`.
+// First link of `dev`, `build` and `typecheck`, named in each so that
+// `typecheck` and `dev`, which have no pre-hook, run it too.
 import { build } from 'esbuild';
 import { readFileSync, rmSync, writeFileSync } from 'node:fs';
 
