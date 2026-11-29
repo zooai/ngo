@@ -13,7 +13,7 @@ stranger sees.
 
 Every paper, proposal, model and proof, by name, is read from where it is
 published by the rules in `src/config/sources.ts` (pure TypeScript: the build
-script, the browser and the tests import the same rules). `scripts/published.mjs`
+script and the tests import the same rules). `scripts/published.mjs`
 runs them once per build, before Next, and writes `src/config/published.json`.
 
 | List | Source | Rule |
@@ -28,8 +28,11 @@ runs them once per build, before Next, and writes `src/config/published.json`.
   GitHub limit, a truncated tree) keeps its list. There is no typed floor and
   no typed count anywhere: proofs used to be typed as 15 while proofs.zoo.ngo
   listed 10.
-- A count is the length of a list. `useCorpus()` gives the counts, refreshed in
-  the browser at most once an hour; `PUBLISHED` gives the lists.
+- A count is the length of a list. `useCorpus()` gives the counts and
+  `PUBLISHED` the lists, both as of the last build. The browser does not
+  re-read the sources: proofs.zoo.ngo refuses cross-origin reads and GitHub
+  allows a visitor 60 requests an hour, so a re-read was a console error for
+  some readers. A deploy is what refreshes them.
 - A list on a page is a SELECTION, never a count. A count is activity, never
   impact.
 - Run locally behind a proxy with `NODE_USE_ENV_PROXY=1`, or Node's fetch
