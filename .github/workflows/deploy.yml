@@ -74,6 +74,34 @@ jobs:
           done
           grep -q 'src="/videos/blue.webm"' out/index.html || { echo "::error::the page does not name the film"; exit 1; }
 
+      # The browser checks run against the export, served the way the Sites plane
+      # serves it: every route at 375/768/1440 (status, one h1, no overflow, no
+      # console errors, images load, nav reachable) and axe on every route.
+      - run: pnpm exec playwright install --with-deps chromium
+
+      - name: Serve the export
+        run: |
+          nohup node scripts/serve.mjs out 4173 >/dev/null 2>&1 &
+          for i in $(seq 1 30); do curl -sf http://127.0.0.1:4173/ >/dev/null && exit 0; sleep 1; done
+          echo "::error::the export did not come up"; exit 1
+
+      - run: pnpm test:e2e
+        env:
+          SITE_URL: http://127.0.0.1:4173
+
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-report
+          path: playwright-report
+          retention-days: 7
+
+      # Every internal link and asset resolves; every external link answers.
+      - run: node scripts/links.mjs
+
+      # Mobile Lighthouse: LCP <= 2500 ms and CLS <= 0.05 on the main pages.
+      - run: node scripts/lighthouse.mjs --base http://127.0.0.1:4173
+
       # The export a publish is made from, kept a week, so the bytes on the edge
       # can be read back against the commit that built them.
       - uses: actions/upload-artifact@v4
@@ -93,3 +121,36 @@ jobs:
           KMS_CLIENT_ID: ${{ secrets.KMS_CLIENT_ID }}
           KMS_CLIENT_SECRET: ${{ secrets.KMS_CLIENT_SECRET }}
 
+
+  # The same checks against what is actually live, after the publish. Only on main.
+  verify-live:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: site
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps chromium
+
+      # The edge takes a moment to serve what was just uploaded.
+      - name: Wait for the publish to reach the edge
+        run: sleep 60
+
+      - run: pnpm test:e2e
+        env:
+          SITE_URL: https://zoo.ngo
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-report-live
+          path: playwright-report
+          retention-days: 7
+      - run: node scripts/links.mjs --base https://zoo.ngo
+      - run: node scripts/lighthouse.mjs --base https://zoo.ngo
