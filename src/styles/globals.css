@@ -287,6 +287,16 @@ h4 {
   font-weight: var(--weight-semibold);
 }
 
+/* A link inside a sentence is underlined. Colour alone does not tell a reader
+   who cannot see it which words go somewhere, and the site's links share the
+   ink of the text around them. Buttons, pills and menus are links that look
+   like controls, so they are not sentences and keep their own drawing. */
+:where(p, li, dd, td) a:not(.action):not(.tint):not(.pill) {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
 ul,
 ol,
 li {
