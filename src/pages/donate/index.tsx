@@ -1,10 +1,10 @@
 import React from 'react';
 import Link from 'next/link';
-import Page, { Band } from '@/components/Page';
+import Page, { Band, List } from '@/components/Page';
 import GiveChannels from '@/components/governance/GiveChannels';
 import { CONTACT, ENTITY, SEPARATION } from '@/config/foundation';
 
-const receipts = CONTACT.find((c) => c.address === 'hello@zoo.ngo') ?? CONTACT[0];
+const receipts = CONTACT.find((c) => /receipts/i.test(c.purpose)) ?? CONTACT[0];
 
 export default function Donate() {
   return (
@@ -19,17 +19,19 @@ export default function Donate() {
       </Band>
 
       <Band title='Receipts and deductibility'>
-        <ul className='text-secondary' style={{ maxWidth: '60ch', paddingLeft: '1.25rem', listStyle: 'disc' }}>
-          <li style={{ listStyle: 'disc', display: 'list-item' }}>{SEPARATION[0]}</li>
-          <li style={{ listStyle: 'disc', display: 'list-item' }}>
-            For a receipt, write to <a href={`mailto:${receipts.address}`}>{receipts.address}</a>{' '}
-            with the date and amount of your gift.
-          </li>
-          <li style={{ listStyle: 'disc', display: 'list-item' }}>
-            No accounting of how gifts are spent has been published yet; see{' '}
-            <Link href='/transparency'>transparency</Link>.
-          </li>
-        </ul>
+        <List
+          items={[
+            SEPARATION[0],
+            <>
+              For a receipt, write to <a href={`mailto:${receipts.address}`}>{receipts.address}</a> with
+              the date and amount of your gift.
+            </>,
+            <>
+              No accounting of how gifts are spent has been published yet; see{' '}
+              <Link href='/transparency'>transparency</Link>.
+            </>,
+          ]}
+        />
       </Band>
 
       <Band title='What a donation is not'>

@@ -6,11 +6,11 @@ import { FACTS, IRS_RECORD, IRS_SEARCH } from '@/config/foundation';
 export default function Facts() {
   return (
     <>
-      <dl className='grid-cards' style={{ margin: 0 }}>
+      <dl className='grid-cards'>
         {FACTS.map((f) => (
           <div key={f.label} className='card p-5'>
             <dt className='text-xs tracking-wide text-muted'>{f.label}</dt>
-            <dd className='mt-2 text-xl font-bold' style={{ margin: 0, marginTop: 8 }}>
+            <dd className='mt-2 text-xl font-bold' style={{ marginLeft: 0 }}>
               {f.value}
             </dd>
           </div>

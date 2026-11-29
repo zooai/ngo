@@ -24,13 +24,6 @@ export default function Governance() {
         </p>
       </Band>
 
-      <Band title='Research proposals'>
-        <p className='text-secondary' style={{ maxWidth: '60ch' }}>
-          Research and software proposals are published at zips.zoo.ngo; see the{' '}
-          <Link href='/research'>research page</Link>.
-        </p>
-      </Band>
-
       <Band title='Boundaries'>
         <div className='card p-6' style={{ maxWidth: '64ch' }}>
           {SEPARATION.map((s) => (

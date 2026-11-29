@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { GIVING } from '@/config/foundation';
 import Away from '@/components/Away';
 
@@ -20,6 +20,8 @@ function Address({
   onCopy: () => void;
 }) {
   const [state, setState] = useState('');
+  const announce = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  useEffect(() => () => clearTimeout(announce.current), []);
   // Clear after a few seconds, or when the other address is copied, so the
   // next copy of this one is announced again.
   useEffect(() => {
@@ -32,12 +34,13 @@ function Address({
   }, [state]);
   const copy = async () => {
     onCopy();
+    clearTimeout(announce.current);
     setState('');
     try {
       await navigator.clipboard.writeText(value);
-      setTimeout(() => setState(`${label} address copied.`), 50);
+      announce.current = setTimeout(() => setState(`${label} address copied.`), 50);
     } catch {
-      setTimeout(() => setState(`Could not copy automatically. Select the ${label} address and copy it by hand.`), 50);
+      announce.current = setTimeout(() => setState(`Could not copy automatically. Select the ${label} address and copy it by hand.`), 50);
     }
   };
   return (
