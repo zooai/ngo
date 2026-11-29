@@ -1,9 +1,9 @@
 import React from 'react';
 import Link from 'next/link';
-import Page, { Band, Source } from '@/components/Page';
+import Page, { Band, List, Source } from '@/components/Page';
 import { PUBLISHED, useCorpus } from '@/config/corpus';
 import { WHERE } from '@/config/sources';
-import { IRS_RECORD, RECORDS, SEPARATION } from '@/config/foundation';
+import { CONTACT, FACTS, IRS_RECORD, RECORDS, SEPARATION } from '@/config/foundation';
 
 /**
  * Two things, kept apart: what has been published (activity) and what has been
@@ -22,6 +22,9 @@ const day = (iso: string) =>
 const byDate = [...PUBLISHED.models].sort((a, b) => a.created.localeCompare(b.created));
 const FIRST = byDate[0];
 const LATEST = byDate[byDate.length - 1];
+
+const RULING = FACTS.find((f) => f.label === 'Ruling date')!.value;
+const RESEARCH = CONTACT.find((c) => c.address.startsWith('research@'))!.address;
 
 const EVIDENCE = [
   'A peer-reviewed publication, by someone other than the foundation, that cites and uses the work.',
@@ -65,17 +68,21 @@ export default function Impact() {
 
         <div className='mt-12' style={{ maxWidth: '60ch' }}>
           <h3 className='text-xl font-bold'>Dates we can source</h3>
-          <ul className='mt-3 text-secondary' style={{ paddingLeft: '1.25rem', listStyle: 'disc' }}>
-            <li className='mt-2'>
-              The earliest model repository under zenlm, <code>{FIRST.id}</code>, was created on {day(FIRST.created)}.
-            </li>
-            <li className='mt-2'>
-              The most recent, <code>{LATEST.id}</code>, was created on {day(LATEST.created)}.
-            </li>
-            <li className='mt-2'>
-              The foundation’s IRS ruling is dated June 2025. <Source href={IRS_RECORD}>IRS record</Source>
-            </li>
-          </ul>
+          <div className='mt-3 text-secondary'>
+            <List
+              items={[
+                <>
+                  The earliest model repository under zenlm, <code>{FIRST.id}</code>, was created on {day(FIRST.created)}.
+                </>,
+                <>
+                  The most recent, <code>{LATEST.id}</code>, was created on {day(LATEST.created)}.
+                </>,
+                <>
+                  The foundation’s IRS ruling is dated {RULING}. <Source href={IRS_RECORD}>IRS record</Source>
+                </>,
+              ]}
+            />
+          </div>
           <p className='mt-4 text-secondary'>
             Creation dates are those Hugging Face reports for each repository. We hold no comparable dates for papers
             or proposals, so we give none.
@@ -96,32 +103,28 @@ export default function Impact() {
           </>
         }
       >
-        <ul className='text-secondary' style={{ maxWidth: '60ch', paddingLeft: '1.25rem', listStyle: 'disc' }}>
-          {EVIDENCE.map((e) => (
-            <li key={e} className='mt-2'>
-              {e}
-            </li>
-          ))}
-        </ul>
-        <p className='mt-6' style={{ maxWidth: '60ch' }}>
+        <div className='text-secondary' style={{ maxWidth: '60ch' }}>
+          <List items={EVIDENCE} />
+        </div>
+        <p className='mt-6 text-secondary' style={{ maxWidth: '60ch' }}>
           When one exists it will be listed here with a link to the evidence itself. If you know of one we have
-          missed, write to research@zoo.ngo.
+          missed, write to {RESEARCH}.
         </p>
       </Band>
 
       <Band id='not-yet' title='What we have not done yet'>
-        <div className='card p-8' style={{ borderLeft: '10px solid var(--yellow)', maxWidth: '68ch' }}>
+        <div className='card p-8' style={{ borderLeft: '10px solid var(--green)', maxWidth: '68ch' }}>
           <p className='text-secondary'>
             We have not run a rescue operation, funded a sanctuary, or deployed a sensor network. These records do not
             exist yet:
           </p>
-          <ul className='mt-3 text-secondary' style={{ paddingLeft: '1.25rem', listStyle: 'disc' }}>
-            {RECORDS.filter((r) => !r.href).map((r) => (
-              <li key={r.name} className='mt-2'>
-                {r.name}: {r.status}
-              </li>
-            ))}
-          </ul>
+          <div className='mt-3 text-secondary'>
+            <List items={RECORDS.filter((r) => !r.href).map((r) => `${r.name}: ${r.status}`)} />
+          </div>
+          <p className='mt-3 text-secondary'>
+            Deployment or usage figures stated inside a paper are its authors’ claims. They are not evidence of
+            outcomes, and we do not count them as such.
+          </p>
           <p className='mt-3 text-secondary'>
             Until they do, this page is short, and that is its honest length. See{' '}
             <Link href='/transparency'>registration and filings</Link>, and the research we have published in{' '}
@@ -138,7 +141,7 @@ export default function Impact() {
             </p>
           ))}
           <p className='mt-6'>
-            <Link href='/donation' className='action' data-fill>
+            <Link href='/donate' className='action' data-fill>
               Donate
             </Link>
           </p>

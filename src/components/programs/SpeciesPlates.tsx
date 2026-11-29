@@ -3,7 +3,7 @@ import React from 'react';
 export type Species = { src: string; name: string };
 
 /**
- * Photographs of animals the research is concerned with. A caption names the
+ * Pictures of animals the research is concerned with. A caption names the
  * species and nothing else: the foundation did not take these pictures and has
  * not worked with these animals, so no caption or alt text may say it did.
  */
