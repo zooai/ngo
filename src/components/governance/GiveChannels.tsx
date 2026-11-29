@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { GIVING } from '@/config/foundation';
 import Away from '@/components/Away';
 
@@ -8,14 +8,36 @@ import Away from '@/components/Away';
  * other record, and copied with a button that says whether it worked.
  */
 
-function Address({ label, value }: { label: string; value: string }) {
+function Address({
+  label,
+  value,
+  active,
+  onCopy,
+}: {
+  label: string;
+  value: string;
+  active: boolean;
+  onCopy: () => void;
+}) {
   const [state, setState] = useState('');
+  // Clear after a few seconds, or when the other address is copied, so the
+  // next copy of this one is announced again.
+  useEffect(() => {
+    if (!active) setState('');
+  }, [active]);
+  useEffect(() => {
+    if (!state) return;
+    const t = setTimeout(() => setState(''), 4000);
+    return () => clearTimeout(t);
+  }, [state]);
   const copy = async () => {
+    onCopy();
+    setState('');
     try {
       await navigator.clipboard.writeText(value);
-      setState(`${label} address copied.`);
+      setTimeout(() => setState(`${label} address copied.`), 50);
     } catch {
-      setState(`Could not copy automatically. Select the ${label} address and copy it by hand.`);
+      setTimeout(() => setState(`Could not copy automatically. Select the ${label} address and copy it by hand.`), 50);
     }
   };
   return (
@@ -38,6 +60,7 @@ function Address({ label, value }: { label: string; value: string }) {
 }
 
 export default function GiveChannels() {
+  const [last, setLast] = useState('');
   return (
     <div className='grid-cards'>
       <article className='card p-6'>
@@ -55,8 +78,8 @@ export default function GiveChannels() {
           <Away />
         </a>
       </article>
-      <Address label='Bitcoin' value={GIVING.bitcoin} />
-      <Address label='Ethereum' value={GIVING.ethereum} />
+      <Address label='Bitcoin' value={GIVING.bitcoin} active={last === 'Bitcoin'} onCopy={() => setLast('Bitcoin')} />
+      <Address label='Ethereum' value={GIVING.ethereum} active={last === 'Ethereum'} onCopy={() => setLast('Ethereum')} />
     </div>
   );
 }
