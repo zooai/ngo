@@ -33,9 +33,3 @@ export const AREAS: Area[] = [
   },
 ];
 
-/** One paper by id, from the areas above: the one place a paper's title and description are written. */
-export function paper(id: Cited): Paper {
-  const found = AREAS.flatMap((a) => a.papers).find((p) => p.paper === id);
-  if (!found) throw new Error(`${id} is citable but not described in AREAS`);
-  return found;
-}

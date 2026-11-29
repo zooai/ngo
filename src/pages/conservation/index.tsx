@@ -2,7 +2,7 @@ import React from 'react';
 import Link from 'next/link';
 import Page, { Band, Source } from '@/components/Page';
 import PaperList from '@/components/research/PaperList';
-import { paper } from '@/components/research/areas';
+import { paper } from '@/config/cited';
 import SpeciesPlates, { type Species } from '@/components/programs/SpeciesPlates';
 import { WHERE } from '@/config/sources';
 import { useCorpus } from '@/config/corpus';

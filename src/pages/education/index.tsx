@@ -3,7 +3,7 @@ import Link from 'next/link';
 import Page, { Band, List, Source } from '@/components/Page';
 import Portal from '@/components/Portal';
 import PaperList from '@/components/research/PaperList';
-import { paper } from '@/components/research/areas';
+import { paper } from '@/config/cited';
 import { WHERE } from '@/config/sources';
 
 /**
