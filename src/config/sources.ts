@@ -12,8 +12,8 @@
  * and it is what stands when a source does not answer. The browser runs
  * `gather` again after a page loads, for the sources that allow it.
  *
- * This module is pure — no React, no JSX — so the build script, the browser and
- * the tests all import the same rules.
+ * This module is pure — no React, no JSX — so the build script and the tests
+ * import the same rules.
  */
 
 /** One open-weight model repository under huggingface.co/zenlm. */
