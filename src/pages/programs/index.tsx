@@ -21,7 +21,7 @@ const paper = (id: Cited): Item => ({
   name: CITED[id].title,
   about: CITED[id].about,
   href: paperUrl(id),
-  cta: 'Read the paper',
+  cta: `Read the paper: ${CITED[id].title}`,
 });
 
 /** A model's own Hugging Face record says what it does and under which licence. */

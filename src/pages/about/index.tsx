@@ -16,7 +16,6 @@ const fact = (label: string) => {
   return f;
 };
 
-
 export default function About() {
   const classification = fact('Classification');
   const ruling = fact('Ruling date');
