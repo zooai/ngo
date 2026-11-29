@@ -2,10 +2,16 @@ import { AppProps } from 'next/app';
 import { useRouter } from 'next/router';
 import { GuiProvider } from '@hanzo/gui';
 import { TelemetryProvider } from '@hanzogui/telemetry';
-import Ask from '@/components/Ask';
-import Look from '@/components/Look';
-import { Corpus } from '@/config/corpus';
+import dynamic from 'next/dynamic';
 import config from '@/lib/gui';
+
+/**
+ * Blue's door and the reading controls are floating extras: neither is on
+ * screen at first paint, so neither is in the first bundle. They load after
+ * the page has painted, which keeps them off the critical path to the hero.
+ */
+const Ask = dynamic(() => import('@/components/Ask'), { ssr: false });
+const Look = dynamic(() => import('@/components/Look'), { ssr: false });
 
 import '@/styles/globals.css';
 import '@/styles/gui.css';
@@ -20,10 +26,6 @@ import '@/styles/gui.css';
  * to resolve at run time. It used to mount next-themes with `defaultTheme="dark"`
  * against a stylesheet that declares `color-scheme: light` and carries no `.dark`
  * rules, so the class landed on <html> and no rule anywhere answered it.
- *
- * `Corpus` sits above everything so that the page and Blue quote the same
- * counts, and so a page loaded from cache refreshes them once rather than once
- * per component that shows a number.
  *
  * `TelemetryProvider` takes no key. The key is a property of the DOMAIN — this
  * is zoo.ngo, zoo.ngo belongs to Zoo, and Zoo has exactly one publishable key —
@@ -42,11 +44,9 @@ function MyApp({ Component, pageProps }: AppProps) {
   return (
     <GuiProvider config={config} defaultTheme="light" disableInjectCSS>
       <TelemetryProvider path={asPath}>
-        <Corpus>
-          <Component {...pageProps} />
-          <Ask />
-          <Look />
-        </Corpus>
+        <Component {...pageProps} />
+        <Ask />
+        <Look />
       </TelemetryProvider>
     </GuiProvider>
   );

@@ -88,3 +88,20 @@ export function Source({ href, children = 'Source' }: { href: string; children?:
     </a>
   );
 }
+
+/**
+ * A list that reads as a list. The base layer resets `list-style` on every
+ * `li` (most lists on the site are menus and grids), so a bulleted list has to
+ * ask for its bullets on the items, and this is the one place that asks.
+ */
+export function List({ items }: { items: React.ReactNode[] }) {
+  return (
+    <ul style={{ paddingLeft: '1.25em', display: 'grid', gap: 'var(--space-2)' }}>
+      {items.map((item, i) => (
+        <li key={i} style={{ listStyle: 'disc' }}>
+          {item}
+        </li>
+      ))}
+    </ul>
+  );
+}
