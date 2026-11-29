@@ -33,11 +33,11 @@ export default function Research() {
         intro={
           <>
             {corpus.papers} papers are published as LaTeX source in a public repository. These are a selection, grouped by area.{' '}
-            <a href={WHERE.papers} target='_blank' rel='noopener noreferrer' style={{ textDecoration: 'underline' }}>
+            <a href={WHERE.papers} target='_blank' rel='noopener noreferrer'>
               Browse all papers
             </a>{' '}
             at{' '}
-            <a href='https://papers.zoo.ngo' target='_blank' rel='noopener noreferrer' style={{ textDecoration: 'underline' }}>
+            <a href='https://papers.zoo.ngo' target='_blank' rel='noopener noreferrer'>
               papers.zoo.ngo
             </a>
             .
