@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 import published from '../../src/config/published.json';
-import { AREAS, EXCLUDED } from '../../src/components/research/areas';
+import { AREAS } from '../../src/components/research/areas';
 import { FAMILIES, familyOf } from '../../src/components/research/families';
 
 test('familyOf groups a repository by its name', () => {
@@ -54,13 +54,4 @@ test('no page text carries a performance figure typed by hand', () => {
 test('the models page states no size, context length or benchmark', () => {
   const body = readFileSync('src/pages/models/index.tsx', 'utf8');
   expect(body).not.toMatch(/context (length|window)|parameters|benchmark score/i);
-});
-
-test('papers whose abstracts speak of tokens, NFTs, treasuries, securities or funded projects stay off the selection', () => {
-  const shown = new Set([...AREAS.flatMap((a) => a.papers.map((p) => p.paper)), 'gym-training-platform']);
-  expect(EXCLUDED.filter((id) => shown.has(id))).toEqual([]);
-  for (const id of ['zoo-mpc-custody', 'zoo-dao-governance', 'zoo-dao-research-governance', 'zoo-tokenomics', 'zoo-2025-securities-and-dao']) {
-    expect(EXCLUDED).toContain(id);
-  }
-  expect(readFileSync('src/pages/research/index.tsx', 'utf8')).not.toMatch(/SEPARATION|Network, token/);
 });

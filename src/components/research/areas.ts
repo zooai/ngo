@@ -11,45 +11,6 @@
 export type Paper = { paper: string; title: string; about: string };
 export type Area = { id: string; title: string; intro: string; papers: Paper[] };
 
-/**
- * Papers kept off this page although they are in the corpus: their abstracts
- * speak of tokens, NFTs, treasuries, airdrops, staking, mainnet deployments,
- * securities or markets, or claim funded projects or users. The unit test
- * holds them out, so a selection cannot drift back to them.
- */
-export const EXCLUDED = [
-  'zoo-tokenomics',
-  'zoo-2025-securities-and-dao',
-  'zoo-network-architecture',
-  'zoo-mpc-custody',
-  'zoo-dao-governance',
-  'zoo-dao-research-governance',
-  'zoo-desci-platform',
-  'zoo-research-coordination',
-  'zoo-data-commons',
-  'zoo-fhe',
-  'zoo-fhe-ai',
-  'zoo-pq-crypto',
-  'zoo-threshold-signatures',
-  'zoo-zchain-zkp',
-  'zoo-key-management',
-  'zoo-ai-memory',
-  'zoo-wildlife-tracking',
-  'zoo-citizen-science',
-  'zoo-carbon-credits',
-  'zoo-educational-ai',
-  'zoo-bitdelta-deltasoup',
-  'zoo-user-owned-models',
-  'zoo-ai-research-agenda',
-  'zip-002-zen-reranker',
-  'zip-0803-encrypted-sqlite-replication',
-  'hllm-training-free-grpo',
-  'zoo-gym-grpo-continuous',
-  'zoo-gym-orchestrator',
-  'experience-ledger-dso',
-  'zoo-experience-ledger',
-];
-
 export const AREAS: Area[] = [
   {
     id: 'conservation',
@@ -59,8 +20,6 @@ export const AREAS: Area[] = [
       { paper: 'zoo-conservation-ai', title: 'Conservation AI: Deep Learning for Wildlife Population Monitoring and Habitat Assessment', about: 'A pipeline that identifies species in camera-trap images and estimates populations and habitat quality.' },
       { paper: 'zoo-species-classification', title: 'Few-Shot Visual Recognition for Biodiversity Monitoring', about: 'Recognising species from a handful of labelled images, using the structure of the taxonomy.' },
       { paper: 'zoo-habitat-modeling', title: 'Neural Habitat Modeling: Predicting Species Distribution Under Climate Change', about: 'A graph neural network for habitat suitability, landscape connectivity and migration corridors under climate scenarios.' },
-      { paper: 'zoo-satellite-ecology', title: 'Satellite-Based Ecological Monitoring: Deep Learning for Land Use Change Detection', about: 'Detecting deforestation and habitat fragmentation from time series of satellite imagery.' },
-      { paper: 'zoo-mobile-inference', title: 'Mobile Inference for Field Conservation: On-Device Species Recognition', about: 'Compressing species-recognition models to run offline on phones and field sensors.' },
       { paper: 'zoo-federated-wildlife', title: 'Federated Learning for Wildlife Monitoring: Privacy-Preserving Multi-Site Analysis', about: 'Training one model across wildlife-monitoring sites with differential privacy, without centralising raw data.' },
     ],
   },

@@ -1,8 +1,6 @@
 import React from 'react';
 import Page, { Band, Source } from '@/components/Page';
 import Away from '@/components/Away';
-import PaperList from '@/components/research/PaperList';
-import type { Paper } from '@/components/research/areas';
 import { useCorpus } from '@/config/corpus';
 import { WHERE } from '@/config/sources';
 
@@ -14,10 +12,6 @@ import { WHERE } from '@/config/sources';
  * describes a network, a chain or a token.
  */
 
-const GYM_PAPERS: Paper[] = [
-  { paper: 'gym-training-platform', title: 'Gym: Democratizing AI Model Training Through Comprehensive Open-Source Infrastructure', about: 'The platform itself: the model architectures and training methods it supports, and how it is built.' },
-];
-
 const TOOLS = [
   {
     id: 'gym',
@@ -25,7 +19,7 @@ const TOOLS = [
     href: 'https://github.com/zooai/gym',
     label: 'github.com/zooai/gym',
     licence: 'Apache License 2.0',
-    body: 'A free and open-source framework for post-training and fine-tuning large language models, per its README. Its paper is listed below.',
+    body: 'A free and open-source framework for post-training and fine-tuning large language models, per its README.',
   },
   {
     id: 'proofs',
@@ -87,14 +81,6 @@ export default function Infrastructure() {
             </li>
           ))}
         </ul>
-      </Band>
-
-      <Band
-        id='gym'
-        title='The Gym paper'
-        intro='The paper that describes the training platform.'
-      >
-        <PaperList papers={GYM_PAPERS} />
       </Band>
 
       <Band
