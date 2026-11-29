@@ -33,20 +33,23 @@ const PROGRAMS = [
     title: 'Conservation science',
     body: 'Papers on monitoring wildlife and habitats with machine learning, from species classification to habitat modelling.',
     href: '/conservation',
+    cta: 'Explore conservation',
   },
   {
     icon: Layers,
     hue: 'var(--blue)',
     title: 'Open intelligence',
-    body: 'The Zen family of open-weight models on Hugging Face, and papers on the architectures and training methods behind them.',
+    body: 'The Zen family of open-weight models on Hugging Face, with base models and licences listed on the models page.',
     href: '/models',
+    cta: 'Explore models',
   },
   {
     icon: GraduationCap,
     hue: 'var(--pink)',
     title: 'Education',
-    body: 'Papers on adaptive learning and AI tutoring, with conservation as the subject.',
+    body: 'Blue, the beluga on this page who answers questions about the ocean, and a paper on AI tutors across school subjects.',
     href: '/education',
+    cta: 'Explore education',
   },
   {
     icon: Boxes,
@@ -54,6 +57,7 @@ const PROGRAMS = [
     title: 'Open infrastructure',
     body: 'Gym, an open-source model-training platform, and machine-checked proofs published at proofs.zoo.ngo.',
     href: '/infrastructure',
+    cta: 'Explore infrastructure',
   },
 ];
 
@@ -81,7 +85,11 @@ export default function Home() {
         <div className='container'>
           <div className='hero-two'>
             <div>
-              <span className='pill eyebrow'>501(c)(3) public charity • EIN {ENTITY.ein}</span>
+              <span className='pill eyebrow'>
+              <span>
+                501(c)(3) public charity • EIN <span style={{ whiteSpace: 'nowrap' }}>{ENTITY.ein}</span>
+              </span>
+              </span>
 
               <h1 className='mt-6'>
                 <span style={{ display: 'block' }}>Intelligence</span>
@@ -115,24 +123,24 @@ export default function Home() {
         </div>
       </section>
 
-      <div className='container straddle'>
-        <dl className='stats'>
+      <div className='container straddle' style={{ animation: 'none' }}>
+        <ul className='stats' style={{ listStyle: 'none', padding: 0 }}>
           {ACTIVITY.map(({ icon: Icon, value, label, where }) => (
-            <div key={label}>
+            <li key={label}>
               <Icon size={22} strokeWidth={1.5} style={{ color: 'var(--text-tertiary)' }} aria-hidden />
               <div>
-                <dd className='text-2xl md:text-4xl font-bold'>{value}</dd>
-                <dt className='eyebrow mt-1'>{label}</dt>
+                <p className='text-2xl md:text-4xl font-bold'>{value}</p>
+                <p className='eyebrow mt-1'>{label}</p>
                 <div className='mt-1'>
                   <Source href={where}>{`Source: ${label.toLowerCase()}`}</Source>
                 </div>
               </div>
-            </div>
+            </li>
           ))}
-        </dl>
+        </ul>
         <p className='mt-4 text-sm text-secondary' style={{ maxWidth: '64ch' }}>
           These are counts of published work, not measures of impact.{' '}
-          <Link href='/impact'>What we do and do not measure</Link>.
+          <Link href='/impact' style={{ textDecoration: 'underline', textUnderlineOffset: 3 }}>What we do and do not measure</Link>.
         </p>
       </div>
 
@@ -141,7 +149,7 @@ export default function Home() {
           <h2 className='text-3xl md:text-4xl font-bold'>Research and programs</h2>
           <p className='mt-4 text-secondary'>
             The foundation&apos;s published work falls into four programs.{' '}
-            <Link href='/programs'>See each program with its papers, models and code</Link>.
+            <Link href='/programs' style={{ textDecoration: 'underline', textUnderlineOffset: 3 }}>See each program with its papers, models and code</Link>.
           </p>
         </div>
 
@@ -158,7 +166,7 @@ export default function Home() {
               <h3 className='mt-5 text-xl font-semibold'>{p.title}</h3>
               <p className='mt-3 text-secondary flex-1'>{p.body}</p>
               <Link href={p.href} className='tint mt-6' style={{ alignSelf: 'flex-start' }}>
-                {p.title}
+                {p.cta}
               </Link>
             </article>
           ))}

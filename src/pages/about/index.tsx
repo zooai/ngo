@@ -1,31 +1,26 @@
 import React from 'react';
 import Link from 'next/link';
 import Page, { Band, Source } from '@/components/Page';
-import { ENTITY, FACTS, IRS_RECORD } from '@/config/foundation';
-import { paperUrl } from '@/config/sources';
+import { ENTITY, FACTS } from '@/config/foundation';
 
 /**
- * Every statement here is read from foundation.ts or from a paper's own
- * abstract, and says which. The mission is described and attributed, not
- * restated as achievement.
+ * Every statement here is read from foundation.ts, which names the record each
+ * fact comes from. The page says what the IRS record says and where the
+ * foundation's work is published; it describes no history beyond the ruling.
  */
 
-const ruling = FACTS.find((f) => f.label === 'Ruling date')?.value ?? '';
+/** A fact by its label. A label that is not there is a bug, not an empty string. */
+const fact = (label: string) => {
+  const f = FACTS.find((x) => x.label === label);
+  if (!f) throw new Error(`foundation.ts has no fact labelled "${label}"`);
+  return f;
+};
 
-const HISTORY = [
-  {
-    when: 'October 2021',
-    what: "The foundation's original whitepaper is dated October 2021.",
-    source: paperUrl('zoo-2021-original-whitepaper'),
-  },
-  {
-    when: ruling,
-    what: 'The IRS ruling recognising the foundation as a 501(c)(3) public charity is dated this month.',
-    source: IRS_RECORD,
-  },
-];
+const underline = { textDecoration: 'underline', textUnderlineOffset: 3 } as const;
 
 export default function About() {
+  const classification = fact('Classification');
+  const ruling = fact('Ruling date');
   return (
     <Page
       title='About'
@@ -34,50 +29,41 @@ export default function About() {
       lede={`${ENTITY.name} is a nonprofit research institution. It publishes open AI and conservation research, and this site points to where each piece of it is published.`}
     >
       <Band title='Who the foundation is' intro='Read from the IRS record, which you can check yourself.'>
-        <dl className='grid-cards' style={{ margin: 0, marginTop: 'var(--space-6)' }}>
+        <ul className='grid-cards' style={{ margin: 0, padding: 0, listStyle: 'none' }}>
           {FACTS.map((f) => (
-            <div key={f.label} className='card p-5' style={{ background: '#ffffff' }}>
-              <dt className='eyebrow'>{f.label}</dt>
-              <dd className='mt-2 text-lg font-semibold' style={{ margin: 0, marginTop: 8 }}>{f.value}</dd>
+            <li key={f.label} className='card p-5' style={{ background: '#ffffff' }}>
+              <p className='eyebrow'>{f.label}</p>
+              <p className='mt-2 text-lg font-semibold'>{f.value}</p>
               <div className='mt-2'>
                 <Source href={f.source}>IRS record</Source>
               </div>
-            </div>
+            </li>
           ))}
-        </dl>
+        </ul>
+        <p className='mt-6 text-secondary' style={{ maxWidth: '60ch' }}>
+          The IRS ruling is dated {ruling.value}, and classifies the foundation as {classification.value}.
+        </p>
       </Band>
 
-      <Band title='Mission'>
-        <div className='space-y-4 text-secondary' style={{ maxWidth: '60ch', marginTop: 'var(--space-6)' }}>
+      <Band title='What the foundation publishes'>
+        <div className='space-y-4 text-secondary' style={{ maxWidth: '60ch' }}>
           <p>
-            The foundation&apos;s mission statement paper describes a 501(c)(3) research organization
-            applying AI to conservation, education and open research. It sets out three research pillars:
-            conservation AI, educational AI, and frontier AI.
+            The foundation publishes research papers, open-weight models, improvement proposals and
+            machine-checked proofs, each in the public place where it is kept.{' '}
+            <Link href='/research' style={underline}>
+              Read the research
+            </Link>{' '}
+            or{' '}
+            <Link href='/models' style={underline}>
+              see the open models
+            </Link>
+            .
           </p>
-          <p>
-            The paper is dated October 2021 and states the foundation&apos;s initial technical program. It
-            describes intent at that date, not results.
-          </p>
-          <Source href={paperUrl('zoo-foundation-mission')}>Mission statement paper</Source>
         </div>
       </Band>
 
-      <Band title='History, from the record'>
-        <ol className='space-y-4' style={{ maxWidth: '60ch', listStyle: 'none', padding: 0, marginTop: 'var(--space-6)' }}>
-          {HISTORY.map((h) => (
-            <li key={h.when} className='card p-5' style={{ background: '#ffffff' }}>
-              <p className='eyebrow'>{h.when}</p>
-              <p className='mt-2 text-secondary'>{h.what}</p>
-              <div className='mt-2'>
-                <Source href={h.source}>{`Record for ${h.when}`}</Source>
-              </div>
-            </li>
-          ))}
-        </ol>
-      </Band>
-
       <Band title='Accountability'>
-        <div className='flex flex-wrap gap-3' style={{ marginTop: 'var(--space-6)' }}>
+        <div className='flex flex-wrap gap-3'>
           <Link href='/governance' className='action'>
             Governance
           </Link>
@@ -86,7 +72,6 @@ export default function About() {
           </Link>
         </div>
       </Band>
-      <div style={{ paddingBottom: 'var(--section-y-lg)' }} />
     </Page>
   );
 }

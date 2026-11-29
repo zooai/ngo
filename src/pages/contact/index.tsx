@@ -12,7 +12,7 @@ export default function Contact() {
       lede='Write to the address that matches your purpose. Addresses are by function, so a message reaches whoever holds the job today.'
     >
       <Band title='Email'>
-        <dl className='grid-cards' style={{ margin: 0, marginTop: 'var(--space-6)' }}>
+        <dl className='grid-cards' style={{ margin: 0 }}>
           {CONTACT.map((c) => (
             <div key={c.address} className='card p-6' style={{ background: '#ffffff' }}>
               <dt className='eyebrow'>{c.purpose}</dt>
@@ -27,12 +27,11 @@ export default function Contact() {
         title='Issues with code or research'
         intro='Problems with published code, proofs or papers are best filed where the work is kept, so they are public and can be answered in the open.'
       >
-        <a href='https://github.com/zooai' target='_blank' rel='noopener noreferrer' className='action' style={{ marginTop: 'var(--space-6)' }}>
+        <a href='https://github.com/zooai' target='_blank' rel='noopener noreferrer' className='action'>
           github.com/zooai
           <Away />
         </a>
       </Band>
-      <div style={{ paddingBottom: 'var(--section-y-lg)' }} />
     </Page>
   );
 }
