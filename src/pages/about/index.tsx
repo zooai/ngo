@@ -16,7 +16,6 @@ const fact = (label: string) => {
   return f;
 };
 
-const underline = { textDecoration: 'underline', textUnderlineOffset: 3 } as const;
 
 export default function About() {
   const classification = fact('Classification');
@@ -50,11 +49,11 @@ export default function About() {
           <p>
             The foundation publishes research papers, open-weight models, improvement proposals and
             machine-checked proofs, each in the public place where it is kept.{' '}
-            <Link href='/research' style={underline}>
+            <Link href='/research'>
               Read the research
             </Link>{' '}
             or{' '}
-            <Link href='/models' style={underline}>
+            <Link href='/models'>
               see the open models
             </Link>
             .

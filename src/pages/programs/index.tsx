@@ -16,11 +16,12 @@ const hue = (value: string) => ({ ['--hue']: value }) as React.CSSProperties;
 
 type Item = { name: string; about: string; href: string; cta: string };
 
-const paper = (id: Cited, name: string): Item => ({
-  name,
-  about: CITED[id],
+/** A cited paper, named and described as cited.ts describes it. */
+const paper = (id: Cited): Item => ({
+  name: CITED[id].title,
+  about: CITED[id].about,
   href: paperUrl(id),
-  cta: `Read the paper: ${name}`,
+  cta: 'Read the paper',
 });
 
 /** A model's own Hugging Face record says what it does and under which licence. */
@@ -51,10 +52,10 @@ const PROGRAMS: {
     page: '/conservation',
     what: 'Machine-learning methods for monitoring wildlife and habitats, written up as open papers.',
     items: [
-      paper('zoo-conservation-ai', 'Conservation AI'),
-      paper('zoo-species-classification', 'Species classification'),
-      paper('zoo-habitat-modeling', 'Habitat modelling'),
-      paper('zoo-federated-wildlife', 'Federated wildlife monitoring'),
+      paper('zoo-conservation-ai'),
+      paper('zoo-species-classification'),
+      paper('zoo-habitat-modeling'),
+      paper('zoo-federated-wildlife'),
     ],
   },
   {
@@ -68,8 +69,8 @@ const PROGRAMS: {
       model('zenlm/zen-embedding', 'Zen embedding'),
       model('zenlm/zen-reranker', 'Zen reranker'),
       model('zenlm/zen-guard', 'Zen guard'),
-      paper('zoo-hamiltonian-llm', 'Hamiltonian language models'),
-      paper('embedding-7680', 'Embedding width'),
+      paper('zoo-hamiltonian-llm'),
+      paper('embedding-7680'),
     ],
   },
   {
@@ -79,8 +80,8 @@ const PROGRAMS: {
     page: '/education',
     what: 'Blue, a beluga whale who answers questions about the ocean, and research on AI tutoring.',
     items: [
-      { name: 'Blue', about: 'Ask Blue about the ocean on the home page; no account is needed.', href: '/', cta: 'Talk to Blue on the home page' },
-      paper('zoo-avatar-tutors', 'Avatar tutors'),
+      { name: 'Blue', about: 'A beluga who answers questions about the ocean; no account is needed.', href: '/education/#blue', cta: 'Talk to Blue' },
+      paper('zoo-avatar-tutors'),
     ],
   },
   {
@@ -114,19 +115,15 @@ export default function Programs() {
                 </span>
                 <h3 className='mt-5 text-lg font-semibold'>{it.name}</h3>
                 <p className='mt-3 text-secondary flex-1'>{it.about}</p>
-                <div className='mt-4'>
+                <p className='mt-4'>
                   {it.href.startsWith('/') ? (
-                    <Link
-                      href={it.href}
-                      className='text-sm'
-                      style={{ textDecoration: 'underline', textUnderlineOffset: 3, color: 'var(--text-secondary)' }}
-                    >
+                    <Link href={it.href} className='text-sm' style={{ color: 'var(--text-secondary)' }}>
                       {it.cta}
                     </Link>
                   ) : (
                     <Source href={it.href}>{it.cta}</Source>
                   )}
-                </div>
+                </p>
               </article>
             ))}
           </div>

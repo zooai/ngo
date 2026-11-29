@@ -123,7 +123,7 @@ export default function Home() {
         </div>
       </section>
 
-      <div className='container straddle' style={{ animation: 'none' }}>
+      <div className='container straddle'>
         <ul className='stats' style={{ listStyle: 'none', padding: 0 }}>
           {ACTIVITY.map(({ icon: Icon, value, label, where }) => (
             <li key={label}>
@@ -140,7 +140,7 @@ export default function Home() {
         </ul>
         <p className='mt-4 text-sm text-secondary' style={{ maxWidth: '64ch' }}>
           These are counts of published work, not measures of impact.{' '}
-          <Link href='/impact' style={{ textDecoration: 'underline', textUnderlineOffset: 3 }}>What we do and do not measure</Link>.
+          <Link href='/impact'>What we do and do not measure</Link>.
         </p>
       </div>
 
@@ -149,7 +149,7 @@ export default function Home() {
           <h2 className='text-3xl md:text-4xl font-bold'>Research and programs</h2>
           <p className='mt-4 text-secondary'>
             The foundation&apos;s published work falls into four programs.{' '}
-            <Link href='/programs' style={{ textDecoration: 'underline', textUnderlineOffset: 3 }}>See each program with its papers, models and code</Link>.
+            <Link href='/programs'>See each program with its papers, models and code</Link>.
           </p>
         </div>
 
