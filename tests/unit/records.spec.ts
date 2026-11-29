@@ -2,6 +2,7 @@ import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { expect, test } from '@playwright/test';
 import published from '../../src/config/published.json';
+import { CITED } from '../../src/config/cited';
 import { SEPARATION } from '../../src/config/foundation';
 import { currentOf, SECTIONS } from '../../src/config/registry';
 
@@ -45,6 +46,12 @@ test('every paper the site names is a paper in zoo-apps/papers', () => {
   }
   const missing = [...named].filter((id) => !published.papers.includes(id));
   expect(missing).toEqual([]);
+  // …and is one the site may cite (src/config/cited.ts says why the rest are not).
+  expect([...named].filter((id) => !(id in CITED))).toEqual([]);
+});
+
+test('every citable paper is a paper', () => {
+  expect(Object.keys(CITED).filter((id) => !published.papers.includes(id))).toEqual([]);
 });
 
 test('every model the site names is a repository under huggingface.co/zenlm', () => {
