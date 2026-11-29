@@ -1,150 +1,101 @@
 import React from 'react';
 import Link from 'next/link';
-import Layout from '@/components/layout/Layout';
-import Navbar from '@/components/Navbar';
-import Footer from '@/components/Footer';
-import Seo from '@/components/Seo';
+import Page, { Band, Source } from '@/components/Page';
 import { useCorpus } from '@/config/corpus';
+import { FACTS, IRS_RECORD, IRS_SEARCH, RECORDS, RECORD_AS_OF } from '@/config/foundation';
 
 /**
- * What can be checked, and where to check it.
- *
- * This page used to publish a full income statement — $18,271,591 in revenue,
- * the same in expenses, broken down by programme — and link to six documents:
- * an IRS Form 990, an independent audit, an annual report, bylaws,
- * certifications, an impact report. None of the six exist; /reports is not a
- * directory. The figures were placeholders, which their own digits give away
- * ($3,456,789, $4,567,890, $8,234,567).
- *
- * The IRS ruling is real and dated 2025-06-01, and the public record carries no
- * filing yet, which is what you would expect this soon. So the page says that,
- * and links to the record so a reader confirms it rather than trusting us. A
- * verifiable "not yet" is worth more than an unverifiable eighteen million.
+ * What can be checked, and where to check it. The records and their status
+ * are read from foundation.ts; this page never asserts whether a return has
+ * been filed, only what the public record holds as of the extract it names.
  */
-
-const IRS_RECORD = 'https://projects.propublica.org/nonprofits/organizations/883538992';
-
-const FACTS = [
-  { label: 'Legal name', value: 'Zoo Labs Foundation Inc.' },
-  { label: 'EIN', value: '88-3538992' },
-  { label: 'IRS status', value: '501(c)(3) public charity' },
-  { label: 'Determination', value: 'June 2025' },
-  { label: 'State', value: 'California' },
-];
-
 export default function Transparency() {
   const corpus = useCorpus();
   return (
-    <Layout>
-      <Seo
-        templateTitle="Transparency"
-        description="Zoo Labs Foundation's registration, filings and published work — with links to the public record."
-      />
-      <Navbar />
-
-      <section className="container py-24">
-        <h1 className="text-5xl md:text-7xl font-black">Transparency</h1>
-        <p className="mt-6 text-lg text-secondary" style={{ maxWidth: '58ch' }}>
-          Everything on this page can be checked somewhere that is not this page. Where a
-          document does not exist yet, it says so.
-        </p>
-
-        <dl className="grid-cards" style={{ marginTop: 'var(--space-10)' }}>
-          {FACTS.map((fact) => (
-            <div key={fact.label} className="card p-5">
-              <dt className="text-xs tracking-wide text-muted">{fact.label}</dt>
-              <dd className="mt-2 text-xl font-bold">{fact.value}</dd>
+    <Page
+      title='Transparency'
+      eyebrow='Public record'
+      description="Zoo Labs Foundation's registration, the records that exist and the ones not yet published, with links to the public record."
+      lede='Everything on this page can be checked somewhere that is not this page. Where a document is not published, it says so.'
+    >
+      <Band title='Registration' intro={`As read from the IRS record, extract of ${RECORD_AS_OF}.`}>
+        <dl className='grid-cards'>
+          {FACTS.map((f) => (
+            <div key={f.label} className='card p-5'>
+              <dt className='text-xs tracking-wide text-muted'>{f.label}</dt>
+              <dd className='mt-2 text-xl font-bold'>{f.value}</dd>
             </div>
           ))}
         </dl>
-
-        <p className="mt-6">
-          <a
-            href={IRS_RECORD}
-            className="font-bold"
-          >
-            Look us up in the IRS public record →
-          </a>
+        <p className='mt-6 flex flex-wrap gap-6'>
+          <Source href={IRS_RECORD}>Look us up in the IRS public record</Source>
+          <Source href={IRS_SEARCH}>IRS Tax Exempt Organization Search</Source>
         </p>
-      </section>
+      </Band>
 
-      <section className="container py-24">
-        <h2 className="text-3xl md:text-4xl font-black">Filings</h2>
-        <div className="mt-6 card p-6" style={{ borderLeft: '10px solid var(--berry)' }}>
-          <h3 className="text-xl font-bold">No Form 990 has been filed yet.</h3>
-          <p className="mt-3 text-secondary" style={{ maxWidth: '62ch' }}>
-            The foundation&rsquo;s determination is recent, so no annual return has come due
-            and the public record carries none. When the first one is filed it will be
-            published here and will appear in the IRS record at the link above, where you can
-            read it without taking our word for anything.
-          </p>
-          <p className="mt-3 text-secondary" style={{ maxWidth: '62ch' }}>
-            The same goes for an independent audit and an annual report: neither exists yet,
-            so neither is linked. We would rather show you an empty shelf than a locked door.
-          </p>
+      <Band title='Records' intro='Each record the foundation would be expected to publish, and its status.'>
+        <div style={{ overflowX: 'auto' }}>
+          <table style={{ width: '100%', borderCollapse: 'collapse', minWidth: 480 }}>
+            <thead>
+              <tr className='text-left text-sm text-muted'>
+                <th scope='col' className='p-3'>Record</th>
+                <th scope='col' className='p-3'>Status</th>
+                <th scope='col' className='p-3'>Link</th>
+              </tr>
+            </thead>
+            <tbody>
+              {RECORDS.map((r) => (
+                <tr key={r.name} style={{ borderTop: '1px solid rgba(127,127,127,.3)' }}>
+                  <th scope='row' className='p-3 text-left font-bold'>{r.name}</th>
+                  <td className='p-3 text-secondary'>{r.status}</td>
+                  <td className='p-3'>
+                    {r.href ? <Source href={r.href}>View record</Source> : <span className='text-secondary'>None</span>}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
-      </section>
-
-      <section className="container py-24">
-        <h2 className="text-3xl md:text-4xl font-black">What we have produced</h2>
-        <p className="mt-3 text-secondary" style={{ maxWidth: '58ch' }}>
-          Research is the output we can show you today. All of it is public, and the counts
-          are the number of documents in the repositories, not an estimate.
+        <p className='mt-6 text-secondary' style={{ maxWidth: '60ch' }}>
+          A record that is not published is not linked. The board is covered on the{' '}
+          <Link href='/governance'>governance page</Link>.
         </p>
+      </Band>
 
-        <div className="mt-8 grid-cards">
-          <article className="card p-6" style={{ borderLeft: '10px solid var(--berry)' }}>
-            <p className="text-4xl font-black">{corpus.papers}</p>
-            <h3 className="mt-2 text-lg font-bold">Papers</h3>
-            <a
-              href="https://papers.zoo.ngo"
-              className="mt-3 inline-flex font-bold"
-            >
-              Read them →
-            </a>
+      <Band
+        title='Published research'
+        intro='Research is the output that can be shown today. The counts are the number of items in the public repositories, not a measure of impact.'
+      >
+        <div className='grid-cards'>
+          <article className='card p-6'>
+            <p className='text-4xl font-black'>{corpus.papers}</p>
+            <h3 className='mt-2 text-lg font-bold'>Papers</h3>
+            <a href='https://papers.zoo.ngo' className='mt-3 inline-flex font-bold'>Read the papers</a>
           </article>
-
-          <article className="card p-6" style={{ borderLeft: '10px solid var(--blue)' }}>
-            <p className="text-4xl font-black">{corpus.proposals}</p>
-            <h3 className="mt-2 text-lg font-bold">Improvement proposals</h3>
-            <a
-              href="https://zips.zoo.ngo"
-              className="mt-3 inline-flex font-bold"
-            >
-              Read them →
-            </a>
+          <article className='card p-6'>
+            <p className='text-4xl font-black'>{corpus.proposals}</p>
+            <h3 className='mt-2 text-lg font-bold'>Improvement proposals</h3>
+            <a href='https://zips.zoo.ngo' className='mt-3 inline-flex font-bold'>Read the proposals</a>
           </article>
-
-          <article className="card p-6" style={{ borderLeft: '10px solid var(--green)' }}>
-            <p className="text-4xl font-black">Open</p>
-            <h3 className="mt-2 text-lg font-bold">Models and code</h3>
-            <a
-              href="https://github.com/zooai"
-              className="mt-3 inline-flex font-bold"
-            >
-              Read it →
-            </a>
+          <article className='card p-6'>
+            <p className='text-4xl font-black'>{corpus.models}</p>
+            <h3 className='mt-2 text-lg font-bold'>Models</h3>
+            <a href='https://huggingface.co/zenlm' className='mt-3 inline-flex font-bold'>Browse the models</a>
           </article>
         </div>
-      </section>
+      </Band>
 
-      <section className="container py-24">
-        <div className="card p-8 flex flex-wrap items-center justify-between gap-6">
-          <div style={{ maxWidth: '52ch' }}>
-            <h2 className="text-2xl md:text-3xl font-black">Donations</h2>
-            <p className="mt-3 text-secondary">
-              Gifts to Zoo Labs Foundation Inc. are tax-deductible to the extent the law
-              allows. When we can show you how they were spent, that accounting will be on
-              this page.
-            </p>
-          </div>
-          <Link href="/donation" className="action" data-fill>
+      <Band title='Giving'>
+        <div className='card p-8 flex flex-wrap items-center justify-between gap-6'>
+          <p className='text-secondary' style={{ maxWidth: '52ch' }}>
+            Gifts to Zoo Labs Foundation Inc. are tax-deductible to the extent the law allows.
+            No accounting of how gifts are spent has been published.
+          </p>
+          <Link href='/donate' className='action' data-fill>
             Donate
           </Link>
         </div>
-      </section>
-
-      <Footer />
-    </Layout>
+      </Band>
+    </Page>
   );
 }
