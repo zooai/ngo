@@ -8,6 +8,7 @@
 // HEAD, falling back to GET, with a timeout and retries. Exit 1 on any broken link.
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { extname, join, normalize, relative } from 'node:path';
+import { REDIRECTS, ROUTES } from '../tests/e2e/routes.ts';
 
 const args = process.argv.slice(2);
 const flag = (name) => args.includes(name);
@@ -68,11 +69,16 @@ const live = {
     const res = (await tryFetch(base + path, 'HEAD')) ?? (await tryFetch(base + path, 'GET'));
     return Boolean(res && res.status === 200);
   },
-  // The home page plus every page the sitemap lists, so a page nothing links to is still checked.
+  // Every route in tests/e2e/routes.ts and the redirect pages, plus whatever the
+  // sitemap lists, so a page nothing links to is still checked.
   async seeds() {
-    const res = await tryFetch(`${base}/sitemap-0.xml`, 'GET');
-    const paths = res?.status === 200 ? [...(await res.text()).matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]).pathname) : [];
-    return ['/', ...paths];
+    const paths = new Set(['/', ...ROUTES, ...Object.keys(REDIRECTS)]);
+    for (const name of ['sitemap.xml', 'sitemap-0.xml']) {
+      const res = await tryFetch(`${base}/${name}`, 'GET');
+      if (res?.status !== 200) continue;
+      for (const m of (await res.text()).matchAll(/<loc>([^<]+)<\/loc>/g)) paths.add(new URL(m[1]).pathname);
+    }
+    return [...paths];
   },
 };
 

@@ -14,16 +14,10 @@ export const REDIRECTS: Record<string, string> = {
 
 export const WIDTHS = [375, 768, 1440] as const;
 
-/** Hosts the sandbox blocks or that serve third-party analytics: a failed request to one is not a page defect. */
-export const THIRD_PARTY_HOSTS = [
-  'api.hanzo.ai',
-  'analytics',
-  'google-analytics.com',
-  'googletagmanager.com',
-  // Counts are read live from GitHub's unauthenticated API, which answers 403 once
-  // a client is rate-limited (the sandbox proxy, a shared CI runner); the page degrades.
-  'api.github.com',
-  // The proof registry answers only to zoo.ngo origins (CORS), so the same fetch
-  // is blocked from the local server. Held to account only against the live site.
-  ...(new URL(process.env.SITE_URL ?? 'http://127.0.0.1:4173').hostname.endsWith('zoo.ngo') ? [] : ['proofs.zoo.ngo']),
-];
+/**
+ * Hosts a page may request without it being a defect. Measured from the built pages'
+ * network logs: no page requests any third-party host on load. Blue's panel calls
+ * api.hanzo.ai only when a question is asked, which no test does, so a failed request
+ * to it is not the page's fault. Everything else is a defect.
+ */
+export const THIRD_PARTY_HOSTS = ['api.hanzo.ai'];

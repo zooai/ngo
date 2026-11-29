@@ -28,7 +28,6 @@ on:
 
 permissions:
   contents: read
-  id-token: write
 
 concurrency:
   group: deploy-${{ github.ref }}
@@ -37,6 +36,10 @@ concurrency:
 jobs:
   site:
     runs-on: ubuntu-latest
+    # The ID token is the publish's KMS credential; nothing else here needs it.
+    permissions:
+      contents: read
+      id-token: write
     steps:
       - uses: actions/checkout@v4
 
@@ -127,6 +130,8 @@ jobs:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     needs: site
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
