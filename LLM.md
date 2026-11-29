@@ -38,6 +38,51 @@ runs them once per build, before Next, and writes `src/config/published.json`.
 - Run locally behind a proxy with `NODE_USE_ENV_PROXY=1`, or Node's fetch
   ignores `HTTPS_PROXY` and every source keeps its list.
 
+## What the site is — routes and where each fact comes from
+
+Eight groups (`src/config/registry.ts`): Research, Open AI, Programs, Impact,
+Governance, Transparency, Foundation, Participate. Every inner page is drawn
+in `Page` / `Band` / `Source` / `List` (`src/components/Page.tsx`).
+
+| Route | Holds | From |
+|---|---|---|
+| `/` | Blue's hero, four programs, activity counts with sources | `useCorpus()`, `WHERE` |
+| `/research` | papers by area, proposals and proofs counts | `cited.ts`, `areas.ts` |
+| `/models` | every zenlm repository by family: task, licence, base model | `PUBLISHED.models` |
+| `/conservation`, `/education`, `/infrastructure`, `/programs` | the four programs | `cited.ts`, repos' READMEs and LICENSEs |
+| `/impact` | activity, and documented outcomes (none yet), kept apart | `useCorpus()`, `RECORDS` |
+| `/governance`, `/transparency` | entity facts, records that exist and do not | `foundation.ts` |
+| `/donate`, `/contact` | giving channels, separation statement, addresses | `foundation.ts` |
+
+Not shipped, for want of a record: `/board` (needs a published board roster or
+a public Form 990), `/annual-reports` (none published), `/grants` (no grant
+made or received on record). `/transparency` lists them as not yet published.
+`/ai`, `/donation`, `/donation/crypto`, `/blog` are redirect pages.
+
+## What the site may cite — `src/config/cited.ts`
+
+The papers repository holds token whitepapers, a DAO treasury, NFT markets,
+securities positioning and abstracts reporting field deployments, users and
+partners nobody has evidenced. A paper is cited only when its abstract is
+research and only research. `CITED` is the one list and the one place a
+paper's exact title and description are written; `paper(id)` lists one. The
+unit tests fail on any paper a page names that is not on it.
+
+Never on the site: that Zoo owns Hanzo AI Inc., controls a network treasury
+or assets, stewards a protocol, guarantees token holders, that tokens or a
+network are tax-exempt, or that buying a token is a donation. Donations,
+commercial services and tokens are kept apart by `SEPARATION`, quoted
+verbatim. `tests/unit/records.spec.ts` holds a table of sentences the guard
+must catch.
+
+## Speed
+
+Lighthouse mobile median: home ~2.45 s LCP (budget 2.5 s, thin), text pages
+~0.65 s, CLS 0. What holds it there: the Zen Latin subset
+(`scripts/zen-latin.sh`, `font-display: optional`), Blue's still as a WebP
+`<img>` under the film (no poster), Ask and Look loaded after paint, no gui
+runtime provider. Anything added above the fold on `/` spends that margin.
+
 ## What the foundation is — `src/config/foundation.ts`
 
 Legal name, EIN, IRS status and classification, the records that exist and the
