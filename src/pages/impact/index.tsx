@@ -108,7 +108,7 @@ export default function Impact() {
         </div>
         <p className='mt-6 text-secondary' style={{ maxWidth: '60ch' }}>
           When one exists it will be listed here with a link to the evidence itself. If you know of one we have
-          missed, write to {RESEARCH}.
+          missed, write to <a href={`mailto:${RESEARCH}`}>{RESEARCH}</a>.
         </p>
       </Band>
 
@@ -126,7 +126,7 @@ export default function Impact() {
             outcomes, and we do not count them as such.
           </p>
           <p className='mt-3 text-secondary'>
-            Until they do, this page is short, and that is its honest length. See{' '}
+            Until they exist, this page reports only what is recorded. See{' '}
             <Link href='/transparency'>registration and filings</Link>, and the research we have published in{' '}
             <Link href='/conservation'>conservation</Link> and <Link href='/education'>education</Link>.
           </p>
@@ -147,7 +147,6 @@ export default function Impact() {
           </p>
         </div>
       </Band>
-      <div style={{ paddingBottom: 'var(--section-y-lg)' }} />
     </Page>
   );
 }

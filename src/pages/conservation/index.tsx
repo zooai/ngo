@@ -62,8 +62,8 @@ export default function Conservation() {
     <Page
       title='Conservation science'
       eyebrow='Programme · research'
-      description='Zoo Labs Foundation’s conservation research: machine learning for monitoring species, habitats and land use, with a link to each paper.'
-      lede='Our conservation programme is research. We publish methods for counting animals, recognising species, modelling habitat and watching land use change, and we link every paper so you can read it yourself.'
+      description='Zoo Labs Foundation’s conservation research: machine learning for monitoring species and habitats, with a link to each paper.'
+      lede='Our conservation programme is research. We publish methods for counting animals, recognising species and modelling habitat, and we link every paper so you can read it yourself.'
     >
       <Band
         title='What this programme is, and is not'
@@ -71,8 +71,8 @@ export default function Conservation() {
           <>
             <p>
               The foundation has not run field operations, rescues or sanctuaries. Nothing on this page describes an
-              animal we have found, treated, moved or protected, and the pictures below are illustrative. Some are
-              computer-generated renders, and the foundation did not make any of them; they are not a record of our work.
+              animal we have found, treated, moved or protected, and the pictures below are computer-generated
+              illustrations, not a record of our work.
             </p>
             <p className='mt-4'>
               What the foundation has made so far is papers, models and open code. The <Link href='/impact'>impact page</Link>{' '}
@@ -100,7 +100,7 @@ export default function Conservation() {
 
       <Band
         title='The animals the research is about'
-        intro='Pictures of species the research concerns, named and nothing more. They are illustrative: the foundation did not make them and has not worked with these animals.'
+        intro='Pictures of species the research concerns, named and nothing more. They are computer-generated illustrations, not a record of our work.'
       >
         <SpeciesPlates species={SPECIES} />
       </Band>
@@ -110,7 +110,7 @@ export default function Conservation() {
         intro={
           <>
             Papers and models are open. If you work in conservation and a method here is wrong, or useful, write to{' '}
-            {research.address}, or see <Link href='/research'>all of our research</Link>.{' '}
+            <a href={`mailto:${research.address}`}>{research.address}</a>, or see <Link href='/research'>all of our research</Link>.{' '}
             <Source href={WHERE.papers}>All papers</Source>
           </>
         }
