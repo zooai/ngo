@@ -73,8 +73,9 @@ test('every internal link in a page points to a page that exists', () => {
   for (const [file, body] of text) {
     for (const m of body.matchAll(/(?:href|to)=\{?['"](\/[^'"#?]*)['"]/g)) {
       const href = m[1];
-      if (/\.(pdf|png|jpg|svg|ico|xml|txt|webm|mp4)$/.test(href)) continue;
-      if (!routeExists(href)) broken.push(`${file}: ${href}`);
+      // A file is a file in public/; anything else is a page.
+      const asset = /\.(pdf|png|jpg|webp|svg|ico|xml|txt|webm|mp4|woff2)$/.test(href);
+      if (asset ? !existsSync(`public${href}`) : !routeExists(href)) broken.push(`${file}: ${href}`);
     }
   }
   expect(broken).toEqual([]);
