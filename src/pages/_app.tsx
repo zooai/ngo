@@ -2,9 +2,16 @@ import { AppProps } from 'next/app';
 import { useRouter } from 'next/router';
 import { GuiProvider } from '@hanzo/gui';
 import { TelemetryProvider } from '@hanzogui/telemetry';
-import Ask from '@/components/Ask';
-import Look from '@/components/Look';
+import dynamic from 'next/dynamic';
 import config from '@/lib/gui';
+
+/**
+ * Blue's door and the reading controls are floating extras: neither is on
+ * screen at first paint, so neither is in the first bundle. They load after
+ * the page has painted, which keeps them off the critical path to the hero.
+ */
+const Ask = dynamic(() => import('@/components/Ask'), { ssr: false });
+const Look = dynamic(() => import('@/components/Look'), { ssr: false });
 
 import '@/styles/globals.css';
 import '@/styles/gui.css';
