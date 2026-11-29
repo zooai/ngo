@@ -3,7 +3,7 @@ import Page, { Band, Source } from '@/components/Page';
 import Away from '@/components/Away';
 import PaperList from '@/components/research/PaperList';
 import { AREAS } from '@/components/research/areas';
-import { PUBLISHED, useCorpus } from '@/config/corpus';
+import { useCorpus } from '@/config/corpus';
 import { WHERE } from '@/config/sources';
 
 /**
@@ -75,24 +75,12 @@ export default function Research() {
         title='Formal proofs'
         intro={
           <>
-            Machine-checked proofs, as listed at proofs.zoo.ngo: Lean files and Halmos tests. This is the full list, {corpus.proofs} files. A checked proof shows that a
+            Machine-checked proofs: {corpus.proofs} source files are listed at proofs.zoo.ngo. A checked proof shows that a
             stated property follows from a stated specification, and says nothing about whether the specification is the right one.
           </>
         }
       >
-        <ul className='grid-cards' style={{ listStyle: 'none', padding: 0, margin: 0 }}>
-          {PUBLISHED.proofs.map((proof) => (
-            <li key={proof.href} className='card' style={{ padding: 'var(--space-4) var(--space-6)' }}>
-              <a href={proof.href} target='_blank' rel='noopener noreferrer' className='font-mono' style={{ textDecoration: 'underline', textUnderlineOffset: 3, wordBreak: 'break-word' }}>
-                {proof.name}
-                <span style={{ marginLeft: 4, whiteSpace: 'nowrap' }}>
-                  <Away />
-                </span>
-              </a>
-            </li>
-          ))}
-        </ul>
-        <p className='mt-6'>
+        <p>
           <a href='https://proofs.zoo.ngo' target='_blank' rel='noopener noreferrer' className='action'>
             See the proofs at proofs.zoo.ngo
             <Away />

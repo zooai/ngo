@@ -30,6 +30,14 @@ const TOOLS = [
     body: 'Machine-checked and paper proofs for the foundation’s published designs: Lean 4 sources, TLA+ specifications and Halmos symbolic tests. proofs.zoo.ngo lists the source files.',
   },
   {
+    id: 'models',
+    name: 'Open-weight models',
+    href: 'https://huggingface.co/zenlm',
+    label: 'huggingface.co/zenlm',
+    licence: 'Stated on each model repository',
+    body: 'Model repositories on Hugging Face, many derived from open base models. The models page lists each with its task, licence and base.',
+  },
+  {
     id: 'papers',
     name: 'Papers source',
     href: 'https://github.com/zoo-apps/papers',

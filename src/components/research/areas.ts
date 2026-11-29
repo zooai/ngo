@@ -7,8 +7,9 @@
  * a fact. A paper's id must be a directory in the corpus, which the unit test
  * checks, and the list is a selection, never a count.
  */
+import type { Cited } from '@/config/cited';
 
-export type Paper = { paper: string; title: string; about: string };
+export type Paper = { paper: Cited; title: string; about: string };
 export type Area = { id: string; title: string; intro: string; papers: Paper[] };
 
 export const AREAS: Area[] = [
