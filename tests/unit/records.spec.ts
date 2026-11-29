@@ -73,8 +73,9 @@ test('every internal link in a page points to a page that exists', () => {
   for (const [file, body] of text) {
     for (const m of body.matchAll(/(?:href|to)=\{?['"](\/[^'"#?]*)['"]/g)) {
       const href = m[1];
-      if (/\.(pdf|png|jpg|svg|ico|xml|txt|webm|mp4)$/.test(href)) continue;
-      if (!routeExists(href)) broken.push(`${file}: ${href}`);
+      // A file is a file in public/; anything else is a page.
+      const asset = /\.(pdf|png|jpg|webp|svg|ico|xml|txt|webm|mp4|woff2)$/.test(href);
+      if (asset ? !existsSync(`public${href}`) : !routeExists(href)) broken.push(`${file}: ${href}`);
     }
   }
   expect(broken).toEqual([]);
@@ -179,4 +180,16 @@ test('every margin and padding utility a component uses is one the stylesheet de
     }
   }
   expect([...unknown]).toEqual([]);
+});
+
+/**
+ * The Latin cut of Zen covers exactly the range the stylesheet says it does;
+ * a character the cut lacks falls through to the full 70 KB face, which is
+ * what an arrow outside the range did to the home page.
+ */
+test('the font subset and its unicode-range agree', () => {
+  const script = readFileSync('scripts/zen-latin.sh', 'utf8').match(/RANGE='([^']+)'/)?.[1];
+  const css = readFileSync('src/styles/globals.css', 'utf8').match(/zen-latin\.woff2[\s\S]*?unicode-range:([^;]+);/)?.[1];
+  const norm = (r?: string) => r?.split(',').map((x) => x.trim().toUpperCase()).filter(Boolean);
+  expect(norm(css)).toEqual(norm(script));
 });
