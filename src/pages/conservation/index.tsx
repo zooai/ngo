@@ -1,7 +1,8 @@
 import React from 'react';
 import Link from 'next/link';
 import Page, { Band, Source } from '@/components/Page';
-import PaperCards, { type PaperNote } from '@/components/programs/PaperCards';
+import PaperList from '@/components/research/PaperList';
+import { paper } from '@/components/research/areas';
 import SpeciesPlates, { type Species } from '@/components/programs/SpeciesPlates';
 import { WHERE } from '@/config/sources';
 import { useCorpus } from '@/config/corpus';
@@ -15,36 +16,7 @@ const research = CONTACT.find((c) => c.address.startsWith('research@'))!;
  * anything the foundation has done in the field, because it has done none.
  */
 
-const PAPERS: PaperNote[] = [
-  {
-    id: 'zoo-conservation-ai',
-    hue: 'var(--green)',
-    title: 'Monitoring wildlife populations from camera traps',
-    about:
-      'A deep learning pipeline for identifying species in camera trap images, estimating population density, and scoring habitat quality from satellite imagery.',
-  },
-  {
-    id: 'zoo-species-classification',
-    hue: 'var(--pink)',
-    title: 'Recognising a species from a handful of images',
-    about:
-      'Few-shot recognition for biodiversity monitoring, for the many species with almost no labelled images, using the taxonomic hierarchy to help.',
-  },
-  {
-    id: 'zoo-habitat-modeling',
-    hue: 'var(--green)',
-    title: 'Where a species could live under climate change',
-    about:
-      'A graph neural network approach to species distribution modelling that considers habitat suitability, connectivity and migration corridors under projected climate scenarios.',
-  },
-  {
-    id: 'zoo-federated-wildlife',
-    hue: 'var(--blue)',
-    title: 'Learning across sites without sharing raw data',
-    about:
-      'Federated learning for institutions that monitor wildlife with different sensors and different data-sharing rules, so a model can be trained without centralising raw recordings.',
-  },
-];
+const PAPERS = [paper('zoo-conservation-ai'), paper('zoo-species-classification'), paper('zoo-habitat-modeling'), paper('zoo-federated-wildlife')];
 
 const SPECIES: Species[] = [
   { src: '/images/web/tiger.jpg', name: 'Tiger' },
@@ -95,7 +67,7 @@ export default function Conservation() {
           </>
         }
       >
-        <PaperCards papers={PAPERS} />
+        <PaperList papers={PAPERS} />
       </Band>
 
       <Band

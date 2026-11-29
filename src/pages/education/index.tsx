@@ -2,7 +2,8 @@ import React from 'react';
 import Link from 'next/link';
 import Page, { Band, List, Source } from '@/components/Page';
 import Portal from '@/components/Portal';
-import PaperCards, { type PaperNote } from '@/components/programs/PaperCards';
+import PaperList from '@/components/research/PaperList';
+import { paper } from '@/components/research/areas';
 import { WHERE } from '@/config/sources';
 
 /**
@@ -12,15 +13,7 @@ import { WHERE } from '@/config/sources';
  * no deployment, partner, user or token claims.
  */
 
-const PAPERS: PaperNote[] = [
-  {
-    id: 'zoo-avatar-tutors',
-    hue: 'var(--green)',
-    title: 'Animal-themed tutors that build on prerequisites',
-    about:
-      'Subject-specialised AI tutors that track what a learner has mastered and do not introduce a concept before its prerequisites, with cited sources and stated uncertainty.',
-  },
-];
+const PAPERS = [paper('zoo-avatar-tutors')];
 
 export default function Education() {
   return (
@@ -68,7 +61,7 @@ export default function Education() {
           </>
         }
       >
-        <PaperCards papers={PAPERS} />
+        <PaperList papers={PAPERS} />
       </Band>
 
       <Band

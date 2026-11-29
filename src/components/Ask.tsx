@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { X } from 'lucide-react';
+import { useRouter } from 'next/router';
 import Portal from '@/components/Portal';
 
 /**
@@ -27,16 +28,20 @@ export default function Ask() {
     return () => window.removeEventListener('open-chat-widget', show);
   }, []);
 
-  // A door to the room you are already standing in is not a door. The home page
-  // opens on the room full height, so the disc waits until it has scrolled away
-  // and then offers to bring it back.
+  // A door to the room you are already standing in is not a door. A page that
+  // carries the room (home, /education) shows the disc only once the room has
+  // scrolled away. The door lives in _app and outlasts every page, so it looks
+  // for the room again on each route: looking once, at mount, missed the room on
+  // any page reached through the menu.
+  const { asPath } = useRouter();
   useEffect(() => {
+    setNeeded(true);
     const room = document.querySelector('.portal');
     if (!room || typeof IntersectionObserver === 'undefined') return;
     const watch = new IntersectionObserver(([e]) => setNeeded(!e.isIntersecting), { threshold: 0.2 });
     watch.observe(room);
     return () => watch.disconnect();
-  }, []);
+  }, [asPath]);
 
   const disc: React.CSSProperties = {
     display: 'inline-flex',
