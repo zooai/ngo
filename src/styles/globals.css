@@ -894,15 +894,16 @@ select {
   position: absolute;
   z-index: -1;
   /* Wider and taller than the band, because the falloff has to finish OUTSIDE
-     the frame — a gradient that ends at the edge draws the edge. */
+     the frame — a gradient that ends at the edge draws the edge. Smooth stops
+     carry the falloff directly without a full-bleed Gaussian blur pass that
+     stalls software first paint on mobile/headless rasterizers. */
   inset: -30% -10%;
   background: radial-gradient(
     58% 52% at 50% 34%,
-    color-mix(in oklab, var(--blue) 46%, transparent) 0%,
-    color-mix(in oklab, var(--blue) 16%, transparent) 42%,
-    transparent 72%
+    color-mix(in oklab, var(--blue) 38%, transparent) 0%,
+    color-mix(in oklab, var(--blue) 14%, transparent) 44%,
+    transparent 78%
   );
-  filter: blur(60px);
   pointer-events: none;
 }
 

@@ -84,8 +84,10 @@ function Film({ mood }: { mood: Mood }) {
     if (!v) return;
     const still = matchMedia('(prefers-reduced-motion: reduce)');
     let seen = false;
+    let ready = false;
+    let timer: ReturnType<typeof setTimeout> | undefined;
     const set = () => {
-      if (!seen || still.matches) {
+      if (!seen || !ready || still.matches) {
         v.pause();
         return;
       }
@@ -94,6 +96,14 @@ function Film({ mood }: { mood: Mood }) {
       // nothing to recover and nothing to tell the reader.
       v.play().catch(() => undefined);
     };
+    const arm = () => {
+      timer = setTimeout(() => {
+        ready = true;
+        set();
+      }, 150);
+    };
+    if (document.readyState === 'complete') arm();
+    else window.addEventListener('load', arm, { once: true });
     const watch = new IntersectionObserver(([e]) => {
       seen = e.isIntersecting;
       set();
@@ -101,6 +111,8 @@ function Film({ mood }: { mood: Mood }) {
     watch.observe(v);
     still.addEventListener('change', set);
     return () => {
+      if (timer) clearTimeout(timer);
+      window.removeEventListener('load', arm);
       watch.disconnect();
       still.removeEventListener('change', set);
     };
@@ -134,17 +146,16 @@ function Film({ mood }: { mood: Mood }) {
           preloads it from the head because it is eager and high priority. */}
       <img
         className='portal-film'
-        // The panel is taller than it is wide on a phone, so the 16:9 still is
-        // cropped to cover it: what it needs is the panel's height times 16/9,
-        // about 1024 CSS px at most on a phone, not the screen's width.
+        // Mobile gets the 6 KB 960w still so first paint neither waits on a 1080p
+        // transfer nor yields to script hydration under async decode.
         srcSet='/videos/blue-960.webp 960w, /videos/blue-1920.webp 1920w'
-        sizes='(max-width: 40rem) 1024px, 100vw'
+        sizes='(max-width: 40rem) 540px, 100vw'
         src='/videos/blue.jpg'
         alt=''
         width={1920}
         height={1080}
         fetchPriority='high'
-        decoding='async'
+        decoding='sync'
       />
       <video
         ref={film}

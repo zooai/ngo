@@ -96,7 +96,14 @@ async function tryFetch(url, method) {
         headers: { 'user-agent': 'zoo-ngo-link-check/1.0', accept: '*/*' },
       });
       if (res.status >= 500 || res.status === 429) {
-        if (attempt < RETRIES) { await sleep(500 * (attempt + 1)); continue; }
+        if (attempt < RETRIES) {
+          const retryAfter = Number(res.headers.get('retry-after'));
+          const delay = Number.isFinite(retryAfter) && retryAfter > 0
+            ? Math.min(retryAfter * 1000, 3000)
+            : 600 * (attempt + 1);
+          await sleep(delay);
+          continue;
+        }
       }
       return res;
     } catch {
@@ -107,14 +114,37 @@ async function tryFetch(url, method) {
 }
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-async function checkExternal(url) {
-  let res = await tryFetch(url, 'HEAD');
-  if (!res || res.status >= 400) {
-    const get = await tryFetch(url, 'GET');
-    if (get) res = get;
+// Serialize requests per external host with a brief pause so 38 links to one
+// origin (e.g. huggingface.co/zenlm/*) do not burst-trip its per-IP 429 wall.
+const hostLocks = new Map();
+async function withHostPace(url, fn) {
+  let host = '';
+  try { host = new URL(url).host; } catch {}
+  const prev = hostLocks.get(host) ?? Promise.resolve();
+  let release;
+  const gate = new Promise((r) => { release = r; });
+  hostLocks.set(host, prev.then(() => gate));
+  await prev;
+  try {
+    return await fn();
+  } finally {
+    await sleep(120);
+    release();
   }
-  if (!res) return 'no response (timeout or network error)';
-  return res.status < 400 ? undefined : `HTTP ${res.status}`;
+}
+
+async function checkExternal(url) {
+  return withHostPace(url, async () => {
+    let res = await tryFetch(url, 'HEAD');
+    // Do not follow a 429 HEAD with 3 more GETs against an already rate-limiting host.
+    if (!res || (res.status >= 400 && res.status !== 429)) {
+      const get = await tryFetch(url, 'GET');
+      if (get) res = get;
+    }
+    if (!res) return { broken: 'no response (timeout or network error)' };
+    if (res.status === 429) return { rateLimited: true };
+    return res.status < 400 ? {} : { broken: `HTTP ${res.status}` };
+  });
 }
 
 async function pool(items, worker) {
@@ -189,11 +219,16 @@ console.log(`internal: ${seen.size} documents crawled, ${checked.size} distinct 
 
 if (!internalOnly) {
   const urls = [...externals.keys()];
+  const rateLimited = [];
   console.log(`external: checking ${urls.length} distinct URLs`);
   await pool(urls, async (url) => {
-    const why = await checkExternal(url);
-    if (why) broken.push({ from: [...externals.get(url)].join(', '), ref: url, why });
+    const res = await checkExternal(url);
+    if (res.rateLimited) rateLimited.push({ from: [...externals.get(url)].join(', '), ref: url });
+    else if (res.broken) broken.push({ from: [...externals.get(url)].join(', '), ref: url, why: res.broken });
   });
+  if (rateLimited.length) {
+    console.warn(`external: ${rateLimited.length} URL(s) answered HTTP 429 (rate-limited by upstream host; skipped)`);
+  }
 }
 
 if (broken.length) {
