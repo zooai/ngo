@@ -29,78 +29,103 @@ export type Dest = {
 
 export type Section = Dest & { items?: Dest[] };
 
+/**
+ * Eight groups, each the home of the routes under it. A route belongs to one
+ * group. Routes a group would hold but that have no record to stand on — a
+ * board roster, annual reports, a grants programme — are absent rather than
+ * empty; /transparency says which records are still to come.
+ */
 export const SECTIONS: Section[] = [
   {
     label: 'Research',
     href: '/research',
     items: [
+      { label: 'Research areas', href: '/research', note: 'What the papers are about, by area' },
       {
         label: `Papers (${CORPUS.papers})`,
         href: 'https://papers.zoo.ngo',
         away: true,
-        note: 'Conservation, learning and model architecture',
+        note: 'Every paper, readable as PDF',
+      },
+      {
+        label: `Proofs (${CORPUS.proofs})`,
+        href: 'https://proofs.zoo.ngo',
+        away: true,
+        note: 'Machine-checked, with source',
       },
       {
         label: `Proposals (${CORPUS.proposals})`,
         href: 'https://zips.zoo.ngo',
         away: true,
-        note: 'How a change is argued, and recorded',
-      },
-      {
-        label: 'Documentation',
-        href: 'https://docs.zoo.ngo',
-        away: true,
-        note: 'Running what we publish',
-      },
-      {
-        label: 'Every paper as source',
-        href: 'https://github.com/zooai/papers',
-        away: true,
-        note: 'LaTeX, one directory per paper',
+        note: 'Research and software changes, argued in the open',
       },
     ],
   },
   {
-    label: 'Models',
-    href: '/ai',
+    label: 'Open AI',
+    href: '/models',
     items: [
+      { label: 'Zen models', href: '/models', note: 'Open weights, by family and licence' },
       {
-        label: 'Zen, on Hugging Face',
+        label: 'On Hugging Face',
         href: 'https://huggingface.co/zenlm',
         away: true,
-        note: 'Open weights, ready to run',
-      },
-      { label: 'Benchmarks', href: '/ai', note: 'What the models score, and against what' },
-      {
-        label: 'Zoo Gym',
-        href: 'https://github.com/zooai/gym',
-        away: true,
-        note: 'The training framework, in the open',
+        note: `${CORPUS.models} model repositories`,
       },
     ],
   },
   {
-    label: 'Products',
-    href: '/#products',
+    label: 'Programs',
+    href: '/programs',
     items: [
-      {
-        label: 'Zoo Labs',
-        href: 'https://zoolabs.io',
-        away: true,
-        note: 'Ask Blue, and the rest of the studio',
-      },
-      {
-        label: 'Zoo Network',
-        href: 'https://zoo.network',
-        away: true,
-        note: 'The network the work runs on',
-      },
-      { label: 'Research notes', href: '/blog', note: 'What we are working through' },
+      { label: 'Conservation science', href: '/conservation', note: 'AI for monitoring and protecting wildlife' },
+      { label: 'Education', href: '/education', note: 'Blue, and learning with open models' },
+      { label: 'Open infrastructure', href: '/infrastructure', note: 'The tools the research runs on' },
     ],
   },
-  /* The site the header is on. Nothing under it, so no chevron. */
-  { label: 'Foundation', href: '/about' },
+  { label: 'Impact', href: '/impact' },
+  { label: 'Governance', href: '/governance' },
+  { label: 'Transparency', href: '/transparency' },
+  {
+    label: 'Foundation',
+    href: '/about',
+    items: [
+      { label: 'About', href: '/about', note: 'Who we are and why we exist' },
+      { label: 'Contact', href: '/contact', note: 'Reach the right desk' },
+    ],
+  },
+  {
+    label: 'Participate',
+    href: '/donate',
+    items: [
+      { label: 'Donate', href: '/donate', note: 'Tax-deductible gifts to the foundation' },
+      {
+        label: 'Contribute code and research',
+        href: 'https://github.com/zooai',
+        away: true,
+        note: 'Everything we publish takes pull requests',
+      },
+      {
+        label: 'Write a proposal',
+        href: 'https://zips.zoo.ngo',
+        away: true,
+        note: 'Argue a change in the open',
+      },
+    ],
+  },
 ];
+
+/**
+ * The section whose pages we are on: the one whose own page, or one of whose
+ * menu pages, the path is under. Home belongs to no section.
+ */
+export function currentOf(path: string): Section | undefined {
+  const under = (href: string) => {
+    const root = href.split('#')[0];
+    return root.startsWith('/') && root !== '/' && path.startsWith(root);
+  };
+  return SECTIONS.find((s) => under(s.href) || s.items?.some((i) => !i.away && under(i.href)));
+}
 
 /** The lab. A wordmark, so it keeps its own capitals wherever it is drawn. */
 export const LABS: Dest = { label: 'LABS', href: 'https://zoolabs.io', away: true };
@@ -109,10 +134,7 @@ export const LABS: Dest = { label: 'LABS', href: 'https://zoolabs.io', away: tru
  * A charity that takes money has to keep these reachable from every page, so
  * they sit beside the copyright rather than in the link row.
  */
-export const LEGAL: Dest[] = [
-  { label: 'Terms', href: '/terms' },
-  { label: 'Privacy', href: '/terms' },
-];
+export const LEGAL: Dest[] = [{ label: 'Terms and privacy', href: '/terms' }];
 
 /** Named here, drawn by the footer — which mark stands for which is its call. */
 export const SOCIAL: Dest[] = [

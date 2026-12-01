@@ -1,0 +1,921 @@
+{
+  "papers": [
+    "beluga-l3-whitepaper",
+    "embedding-7680",
+    "experience-ledger-dso",
+    "gym-training-platform",
+    "hllm-training-free-grpo",
+    "thinking-chains",
+    "zip-002-zen-reranker",
+    "zip-0803-encrypted-sqlite-replication",
+    "zoo-2021-original-whitepaper",
+    "zoo-2025-securities-and-dao",
+    "zoo-3-0-full-pq",
+    "zoo-3-0-launch",
+    "zoo-4-0-launch",
+    "zoo-agent-nft",
+    "zoo-agi",
+    "zoo-ai-memory",
+    "zoo-ai-research-agenda",
+    "zoo-ar-metaverse",
+    "zoo-avatar-tutors",
+    "zoo-bitdelta-deltasoup",
+    "zoo-bridge",
+    "zoo-carbon-credits",
+    "zoo-citizen-science",
+    "zoo-confidential-defi",
+    "zoo-consensus",
+    "zoo-conservation-ai",
+    "zoo-conservation-mission",
+    "zoo-dao",
+    "zoo-dao-emergency-protocol",
+    "zoo-dao-governance",
+    "zoo-dao-grants-program",
+    "zoo-dao-operating-system",
+    "zoo-dao-reputation-system",
+    "zoo-dao-research-governance",
+    "zoo-data-commons",
+    "zoo-desci-platform",
+    "zoo-dex",
+    "zoo-educational-ai",
+    "zoo-evm-benchmarks",
+    "zoo-evm-l2-architecture",
+    "zoo-experience-ledger",
+    "zoo-federated-wildlife",
+    "zoo-fhe",
+    "zoo-fhe-ai",
+    "zoo-foundation-mission",
+    "zoo-fund-impact-oracle",
+    "zoo-fund-impact-thesis",
+    "zoo-fund-platform",
+    "zoo-fund-treasury",
+    "zoo-fund-validator-rewards",
+    "zoo-gpu-evm",
+    "zoo-gym-compute-proof",
+    "zoo-gym-grpo-continuous",
+    "zoo-gym-orchestrator",
+    "zoo-gym-protocol",
+    "zoo-gym-tokenomics",
+    "zoo-habitat-modeling",
+    "zoo-hamiltonian-llm",
+    "zoo-hanzo-settlement",
+    "zoo-identity-chain",
+    "zoo-impact-bonds",
+    "zoo-key-management",
+    "zoo-lux-bridge-protocol",
+    "zoo-mainnet-launch-checklist",
+    "zoo-mobile-inference",
+    "zoo-mpc-custody",
+    "zoo-network-architecture",
+    "zoo-nft-liquidity-protocol",
+    "zoo-omnichain-teleport",
+    "zoo-per-llm-chains",
+    "zoo-poai-consensus",
+    "zoo-pq-crypto",
+    "zoo-quasar-benchmarks",
+    "zoo-research-coordination",
+    "zoo-satellite-ecology",
+    "zoo-spatial-web-agents",
+    "zoo-species-classification",
+    "zoo-threshold-signatures",
+    "zoo-token-bound-accounts",
+    "zoo-tokenomics",
+    "zoo-user-owned-models",
+    "zoo-voting-platform",
+    "zoo-whitepaper",
+    "zoo-wildlife-tracking",
+    "zoo-zchain-zkp",
+    "zoo-zrc-1155",
+    "zoo-zrc-20",
+    "zoo-zrc-721"
+  ],
+  "proposals": [
+    "zip-0000-zoo-ecosystem-architecture-framework.md",
+    "zip-0002-genesis-airdrop-to-original-zoo-token-victims.md",
+    "zip-0004-gaming-standards-for-zoo-ecosystem.md",
+    "zip-0005-post-quantum-security-for-defi-nfts.md",
+    "zip-0006-user-owned-ai-models-on-zoo-nft-based-model-ownership.md",
+    "zip-0007-bitdelta-deltasoup-personalized-and-community-ai.md",
+    "zip-0008-specialized-avatar-tutors-for-personalized-learning-with-prerequisite-scaffolding.md",
+    "zip-0010-zoo-launch-models-eco-1-coder-1-and-nano-1.md",
+    "zip-0011-spatial-web-active-inference-and-agent-to-agent-economies-for-zoo-ai.md",
+    "zip-0012-lp-integration-chain-agnostic-ai-standards.md",
+    "zip-0014-zoo-kms-integration-via-lux-kms.md",
+    "zip-0015-zoo-l2-chain-architecture.md",
+    "zip-0016-zoo-token-economics.md",
+    "zip-0017-dao-governance-framework.md",
+    "zip-0018-treasury-management-protocol.md",
+    "zip-0019-validator-rewards-conservation-split.md",
+    "zip-0020-impact-metric-oracle.md",
+    "zip-0021-zoo-naming-service.md",
+    "zip-0022-multi-chain-bridge-standard.md",
+    "zip-0023-community-grant-program.md",
+    "zip-0024-data-availability-layer.md",
+    "zip-0025-privacy-preserving-donations.md",
+    "zip-0026-ecosystem-reputation-system.md",
+    "zip-0027-emergency-governance-protocol.md",
+    "zip-0028-zoo-sdk-specification.md",
+    "zip-0029-gasless-transactions-for-conservation.md",
+    "zip-0030-on-chain-species-registry.md",
+    "zip-0031-brand-sovereignty-and-federation-discovery.md",
+    "zip-0032-onchain-federation-registry.md",
+    "zip-0033-zoo-did.md",
+    "zip-0034-zoo-xp-quests.md",
+    "zip-0035-zoo-supply-and-the-50-50-foundation-split.md",
+    "zip-0036-zoo-dao-safe-and-foundation-ownership.md",
+    "zip-0037-azorius-sub-dao-structure.md",
+    "zip-0042-cross-ecosystem-interoperability-standard.md",
+    "zip-0100-zoo-contract-registry.md",
+    "zip-0101-conservation-bond-protocol.md",
+    "zip-0102-impact-yield-vaults.md",
+    "zip-0103-green-staking-mechanism.md",
+    "zip-0104-research-funding-dao-treasury.md",
+    "zip-0105-carbon-credit-dex.md",
+    "zip-0106-automated-market-maker-for-conservation.md",
+    "zip-0107-impact-lending-protocol.md",
+    "zip-0108-carbon-offset-tokenization.md",
+    "zip-0109-wildlife-insurance-protocol.md",
+    "zip-0110-conservation-dao-treasury-yield.md",
+    "zip-0111-impact-perpetuals-market.md",
+    "zip-0112-micro-donation-streaming.md",
+    "zip-0113-habitat-restoration-bonds.md",
+    "zip-0201-species-adoption-certificate-protocol.md",
+    "zip-0202-conservation-badge-standard.md",
+    "zip-0203-habitat-nft-fractional-ownership.md",
+    "zip-0204-dynamic-metadata-living-nfts.md",
+    "zip-0205-wildlife-photography-nft-standard.md",
+    "zip-0206-nft-conservation-royalties.md",
+    "zip-0207-breeding-simulation-nft.md",
+    "zip-0208-endangered-species-collection.md",
+    "zip-0209-nft-backed-microhabitat.md",
+    "zip-0210-cross-collection-composability.md",
+    "zip-0300-virtual-habitat-simulation-protocol.md",
+    "zip-0301-play-to-conserve-game-mechanics.md",
+    "zip-0302-ai-wildlife-behavior-engine.md",
+    "zip-0303-multiplayer-conservation-game-protocol.md",
+    "zip-0304-game-asset-interoperability.md",
+    "zip-0305-leaderboard-oracle.md",
+    "zip-0306-virtual-sanctuary-governance.md",
+    "zip-0400-conversational-ai-for-conservation.md",
+    "zip-0401-persistent-semantic-memory.md",
+    "zip-0402-ai-augmented-nfts.md",
+    "zip-0403-on-chain-ai-identity.md",
+    "zip-0404-content-addressable-semantic-memory.md",
+    "zip-0405-conservation-aware-language-models.md",
+    "zip-0406-multimodal-conservation-ai.md",
+    "zip-0408-unified-multimodal-architecture.md",
+    "zip-0409-active-semantic-optimization.md",
+    "zip-0410-decentralized-semantic-optimization.md",
+    "zip-0411-ai-powered-search-with-rag.md",
+    "zip-0412-mcp-server-architecture.md",
+    "zip-0413-foundation-language-model-architecture.md",
+    "zip-0414-mixture-of-distilled-experts.md",
+    "zip-0415-code-intelligence-at-scale.md",
+    "zip-0416-vision-language-models.md",
+    "zip-0417-realtime-conversational-ai.md",
+    "zip-0418-hamiltonian-large-language-models.md",
+    "zip-0419-proof-of-ai-consensus.md",
+    "zip-0420-7680-dimensional-embeddings.md",
+    "zip-0421-training-free-preference-optimization.md",
+    "zip-0422-computer-use-framework.md",
+    "zip-0423-privacy-preserving-ai-training.md",
+    "zip-0424-federated-wildlife-monitoring.md",
+    "zip-0425-satellite-ecological-monitoring.md",
+    "zip-0426-1m-token-context-extension.md",
+    "zip-0427-bitdelta-model-compression.md",
+    "zip-0428-knowledge-distillation-pipeline.md",
+    "zip-0429-multilingual-100-language-coverage.md",
+    "zip-0430-ai-safety-framework.md",
+    "zip-0431-neural-machine-translation.md",
+    "zip-0432-sovereign-ai-memory.md",
+    "zip-0434-decentralized-training-infrastructure.md",
+    "zip-0500-esg-principles-conservation-impact.md",
+    "zip-0501-conservation-impact-measurement.md",
+    "zip-0502-wildlife-corridor-mapping.md",
+    "zip-0503-anti-poaching-alert-network.md",
+    "zip-0504-marine-conservation-tracking.md",
+    "zip-0505-reforestation-verification.md",
+    "zip-0510-species-protection-monitoring.md",
+    "zip-0520-habitat-conservation.md",
+    "zip-0530-community-partnerships-fpic.md",
+    "zip-0540-research-ethics-data-governance.md",
+    "zip-0550-conservation-standards-alignment.md",
+    "zip-0560-evidence-locker-index.md",
+    "zip-0570-zoo-labs-impact-thesis.md",
+    "zip-0600-desci-protocol-framework.md",
+    "zip-0601-open-biodiversity-database-standard.md",
+    "zip-0602-citizen-science-contribution-protocol.md",
+    "zip-0603-research-dao-governance.md",
+    "zip-0604-decentralized-peer-review.md",
+    "zip-0605-open-access-publication-protocol.md",
+    "zip-0606-reproducibility-attestation.md",
+    "zip-0700-zrc-20-fungible-token-standard.md",
+    "zip-0701-zrc-721-nft-standard.md",
+    "zip-0702-zrc-1155-multi-token-standard.md",
+    "zip-0703-token-bound-accounts-for-wildlife.md",
+    "zip-0800-zoo-lux-bridge-protocol.md",
+    "zip-0801-zoo-hanzo-settlement-integration.md",
+    "zip-0802-omnichain-teleport.md",
+    "zip-0803-encrypted-streaming-replication.md",
+    "zip-0804-zoo-l1-graduation.md",
+    "zip-0805-zoo-dex.md",
+    "zip-0806-zoo-ai-desktop.md",
+    "zip-0807-zoo-bot.md",
+    "zip-0808-zoo-bridge.md",
+    "zip-0809-mesh-identity-gossip-and-payments.md",
+    "zip-0810-z-chain-pq-identity-rollup.md",
+    "zip-0811-q-chain-finality-blocks.md",
+    "zip-0812-pulsar-m-dkg.md",
+    "zip-0813-wallet-pq-account-type.md",
+    "zip-0814-tx-auth-envelope.md",
+    "zip-0815-pq-permit.md",
+    "zip-0816-session-kem.md",
+    "zip-0817-drbg-randomness-beacon.md",
+    "zip-0818-bridge-pq-only-profile.md",
+    "zip-0819-governance-upgrade-keys.md",
+    "zip-0820-contract-auth-via-zchain-proof.md",
+    "zip-0901-beluga-l3-thinking-chain-architecture.md",
+    "zip-0902-proof-of-thought-receipts-on-zoo.md"
+  ],
+  "models": [
+    {
+      "id": "zenlm/zen-3d",
+      "task": "image-to-3d",
+      "license": "mit",
+      "base": "microsoft/TRELLIS-image-large",
+      "created": "2026-06-16T21:51:37.000Z"
+    },
+    {
+      "id": "zenlm/zen-agent-4b",
+      "task": "text-generation",
+      "license": "apache-2.0",
+      "base": "Qwen/Qwen3-4B-Instruct-2507",
+      "created": "2025-09-28T23:58:50.000Z"
+    },
+    {
+      "id": "zenlm/zen-blog",
+      "task": "text-generation",
+      "license": "apache-2.0",
+      "base": "Qwen/Qwen3-8B",
+      "created": "2025-11-13T17:56:07.000Z"
+    },
+    {
+      "id": "zenlm/zen-designer-235b-a22b-instruct",
+      "task": "visual-question-answering",
+      "license": "apache-2.0",
+      "base": "Qwen/Qwen3-VL-235B-A22B-Instruct",
+      "created": "2025-09-25T23:43:14.000Z"
+    },
+    {
+      "id": "zenlm/zen-designer-235b-a22b-thinking",
+      "task": "visual-question-answering",
+      "license": "apache-2.0",
+      "base": "Qwen/Qwen3-VL-235B-A22B-Thinking",
+      "created": "2025-09-25T23:43:11.000Z"
+    },
+    {
+      "id": "zenlm/zen-designer-gguf",
+      "task": "text-generation",
+      "license": "apache-2.0",
+      "base": "Qwen/Qwen3-VL-235B-A22B-Instruct",
+      "created": "2026-02-27T23:51:11.000Z"
+    },
+    {
+      "id": "zenlm/zen-director",
+      "task": "text-to-video",
+      "license": "apache-2.0",
+      "base": "Wan-AI/Wan2.2-TI2V-5B",
+      "created": "2025-09-29T17:52:47.000Z"
+    },
+    {
+      "id": "zenlm/zen-dub-live",
+      "task": "audio-to-audio",
+      "license": "apache-2.0",
+      "base": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+      "created": "2025-12-01T20:00:04.000Z"
+    },
+    {
+      "id": "zenlm/zen-eco",
+      "task": "text-generation",
+      "license": "apache-2.0",
+      "base": "Qwen/Qwen3-0.6B",
+      "created": "2025-11-13T09:09:46.000Z"
+    },
+    {
+      "id": "zenlm/zen-eco-4b-agent-gguf",
+      "task": "text-generation",
+      "license": "apache-2.0",
+      "base": "Qwen/Qwen3-4B",
+      "created": "2025-09-29T00:34:26.000Z"
+    },
+    {
+      "id": "zenlm/zen-eco-4b-agent-mlx",
+      "task": "text-generation",
+      "license": "apache-2.0",
+      "base": "Qwen/Qwen3-4B",
+      "created": "2025-09-29T00:34:16.000Z"
+    },
+    {
+      "id": "zenlm/zen-eco-4b-instruct",
+      "task": "text-generation",
+      "license": "apache-2.0",
+      "base": "Qwen/Qwen3-4B-Instruct-2507",
+      "created": "2025-09-25T22:10:51.000Z"
+    },
+    {
+      "id": "zenlm/zen-eco-4b-thinking",
+      "task": "text-generation",
+      "license": "apache-2.0",
+      "base": "Qwen/Qwen3-4B",
+      "created": "2025-09-28T23:58:25.000Z"
+    },
+    {
+      "id": "zenlm/zen-eco-instruct",
+      "task": "text-generation",
+      "license": "apache-2.0",
+      "base": "Qwen/Qwen3-4B",
+      "created": "2025-09-30T01:19:00.000Z"
+    },
+    {
+      "id": "zenlm/zen-embedding",
+      "task": "feature-extraction",
+      "license": "apache-2.0",
+      "base": "Qwen/Qwen3-Embedding-8B",
+      "created": "2025-11-13T09:10:01.000Z"
+    },
+    {
+      "id": "zenlm/zen-embedding-0.6B",
+      "task": "feature-extraction",
+      "license": "apache-2.0",
+      "base": "Qwen/Qwen3-Embedding-0.6B",
+      "created": "2026-05-30T20:15:04.000Z"
+    },
+    {
+      "id": "zenlm/zen-embedding-0.6B-GGUF",
+      "task": "feature-extraction",
+      "license": "apache-2.0",
+      "base": "Qwen/Qwen3-Embedding-0.6B",
+      "created": "2026-01-12T05:33:52.000Z"
+    },
+    {
+      "id": "zenlm/zen-embedding-2",
+      "task": "feature-extraction",
+      "license": "apache-2.0",
+      "base": "google/embeddinggemma-2",
+      "created": "2026-10-12T15:15:58.000Z"
+    },
+    {
+      "id": "zenlm/zen-embedding-4B",
+      "task": "feature-extraction",
+      "license": "apache-2.0",
+      "base": "Qwen/Qwen3-Embedding-4B",
+      "created": "2026-05-30T20:15:10.000Z"
+    },
+    {
+      "id": "zenlm/zen-embedding-8B",
+      "task": "feature-extraction",
+      "license": "apache-2.0",
+      "base": "Qwen/Qwen3-Embedding-8B",
+      "created": "2026-05-30T20:15:16.000Z"
+    },
+    {
+      "id": "zenlm/zen-embedding-8B-GGUF",
+      "task": "feature-extraction",
+      "license": "apache-2.0",
+      "base": "Qwen/Qwen3-Embedding-8B",
+      "created": "2026-01-12T05:33:53.000Z"
+    },
+    {
+      "id": "zenlm/zen-family",
+      "task": "text-generation",
+      "license": "apache-2.0",
+      "base": "Qwen/Qwen3-8B",
+      "created": "2025-09-25T22:13:12.000Z"
+    },
+    {
+      "id": "zenlm/zen-finance",
+      "task": "text-generation",
+      "license": "apache-2.0",
+      "base": "Qwen/Qwen3-8B",
+      "created": "2026-03-02T00:45:50.000Z"
+    },
+    {
+      "id": "zenlm/zen-guard",
+      "task": "text-generation",
+      "license": "apache-2.0",
+      "base": "Qwen/Qwen3Guard-Gen-4B",
+      "created": "2026-06-17T18:53:36.000Z"
+    },
+    {
+      "id": "zenlm/zen-guard-gen",
+      "task": "text-generation",
+      "license": "apache-2.0",
+      "base": "Qwen/Qwen3Guard-Gen-8B",
+      "created": "2026-06-17T19:00:36.000Z"
+    },
+    {
+      "id": "zenlm/zen-guard-gen-8b",
+      "task": "text-generation",
+      "license": "apache-2.0",
+      "base": "Qwen/Qwen3Guard-Gen-8B",
+      "created": "2026-06-17T19:01:11.000Z"
+    },
+    {
+      "id": "zenlm/zen-guard-stream",
+      "task": "text-classification",
+      "license": "apache-2.0",
+      "base": "Qwen/Qwen3Guard-Stream-0.6B",
+      "created": "2026-06-17T18:54:29.000Z"
+    },
+    {
+      "id": "zenlm/zen-guard-stream-4b",
+      "task": "text-classification",
+      "license": "apache-2.0",
+      "base": "Qwen/Qwen3Guard-Stream-4B",
+      "created": "2026-06-17T18:56:33.000Z"
+    },
+    {
+      "id": "zenlm/zen-image-edit",
+      "task": "image-to-image",
+      "license": "apache-2.0",
+      "base": "Qwen/Qwen-Image-Edit-2509",
+      "created": "2025-09-25T23:43:09.000Z"
+    },
+    {
+      "id": "zenlm/zen-legal",
+      "task": "text-generation",
+      "license": "apache-2.0",
+      "base": "Qwen/Qwen3-8B",
+      "created": "2026-03-02T00:45:46.000Z"
+    },
+    {
+      "id": "zenlm/zen-medical",
+      "task": "text-generation",
+      "license": "apache-2.0",
+      "base": "Qwen/Qwen3-8B",
+      "created": "2026-03-02T00:45:43.000Z"
+    },
+    {
+      "id": "zenlm/zen-multilingual",
+      "task": "text-generation",
+      "license": "apache-2.0",
+      "base": "Qwen/Qwen3-8B",
+      "created": "2026-03-02T00:45:56.000Z"
+    },
+    {
+      "id": "zenlm/zen-musician",
+      "task": "text-to-audio",
+      "license": "apache-2.0",
+      "base": "m-a-p/YuE-s1-7B-anneal-en-cot",
+      "created": "2025-11-13T09:09:56.000Z"
+    },
+    {
+      "id": "zenlm/zen-nano",
+      "task": "text-generation",
+      "license": "apache-2.0",
+      "base": "Qwen/Qwen3-0.6B",
+      "created": "2025-09-26T09:14:43.000Z"
+    },
+    {
+      "id": "zenlm/zen-nano-0.6b",
+      "task": "text-generation",
+      "license": "apache-2.0",
+      "base": "Qwen/Qwen3-0.6B",
+      "created": "2025-09-26T08:08:10.000Z"
+    },
+    {
+      "id": "zenlm/zen-omni",
+      "task": "text-generation",
+      "license": "apache-2.0",
+      "base": "Qwen/Qwen3-Omni-30B-A3B-Instruct",
+      "created": "2025-11-13T08:54:56.000Z"
+    },
+    {
+      "id": "zenlm/zen-omni-30b-instruct",
+      "task": "text-generation",
+      "license": "apache-2.0",
+      "base": "Qwen/Qwen3-Omni-30B-A3B-Instruct",
+      "created": "2025-09-25T22:13:16.000Z"
+    },
+    {
+      "id": "zenlm/zen-omni-30b-thinking",
+      "task": "text-generation",
+      "license": "apache-2.0",
+      "base": "Qwen/Qwen3-32B",
+      "created": "2025-09-29T01:12:39.000Z"
+    },
+    {
+      "id": "zenlm/zen-pro",
+      "task": "text-generation",
+      "license": "apache-2.0",
+      "base": "Qwen/Qwen3-8B",
+      "created": "2026-02-27T23:31:46.000Z"
+    },
+    {
+      "id": "zenlm/zen-reranker",
+      "task": "text-classification",
+      "license": "apache-2.0",
+      "base": "Qwen/Qwen3-Reranker-4B",
+      "created": "2026-02-28T00:20:44.000Z"
+    },
+    {
+      "id": "zenlm/zen-reranker-0.6B",
+      "task": "text-classification",
+      "license": "apache-2.0",
+      "base": "Qwen/Qwen3-Reranker-0.6B",
+      "created": "2026-05-30T20:15:22.000Z"
+    },
+    {
+      "id": "zenlm/zen-reranker-0.6B-GGUF",
+      "task": "text-classification",
+      "license": "apache-2.0",
+      "base": "Qwen/Qwen3-Reranker-0.6B",
+      "created": "2026-01-12T05:33:54.000Z"
+    },
+    {
+      "id": "zenlm/zen-reranker-4B",
+      "task": "text-classification",
+      "license": "apache-2.0",
+      "base": "Qwen/Qwen3-Reranker-4B",
+      "created": "2026-05-30T20:15:28.000Z"
+    },
+    {
+      "id": "zenlm/zen-reranker-4B-GGUF",
+      "task": "text-classification",
+      "license": "apache-2.0",
+      "base": "Qwen/Qwen3-Reranker-4B",
+      "created": "2026-01-12T05:33:56.000Z"
+    },
+    {
+      "id": "zenlm/zen-reranker-8B",
+      "task": "text-classification",
+      "license": "apache-2.0",
+      "base": "Qwen/Qwen3-Reranker-8B",
+      "created": "2026-05-30T20:15:35.000Z"
+    },
+    {
+      "id": "zenlm/zen-reranker-8B-GGUF",
+      "task": "text-classification",
+      "license": "apache-2.0",
+      "base": "Qwen/Qwen3-Reranker-8B",
+      "created": "2026-01-12T05:33:57.000Z"
+    },
+    {
+      "id": "zenlm/zen-router",
+      "task": "text-classification",
+      "license": "apache-2.0",
+      "base": "Qwen/Qwen3-0.6B",
+      "created": "2026-07-07T23:48:52.000Z"
+    },
+    {
+      "id": "zenlm/zen-scribe",
+      "task": "text-generation",
+      "license": "apache-2.0",
+      "base": null,
+      "created": "2025-11-13T09:09:58.000Z"
+    },
+    {
+      "id": "zenlm/zen-sql",
+      "task": "text-generation",
+      "license": "apache-2.0",
+      "base": "Qwen/Qwen3-8B",
+      "created": "2026-03-02T00:45:53.000Z"
+    },
+    {
+      "id": "zenlm/zen-translate",
+      "task": "text-generation",
+      "license": "apache-2.0",
+      "base": "Qwen/Qwen3-8B",
+      "created": "2026-03-02T00:45:59.000Z"
+    },
+    {
+      "id": "zenlm/zen-translator",
+      "task": "translation",
+      "license": "apache-2.0",
+      "base": null,
+      "created": "2025-11-27T22:19:58.000Z"
+    },
+    {
+      "id": "zenlm/zen-video-i2v",
+      "task": "image-to-video",
+      "license": "apache-2.0",
+      "base": "Wan-AI/Wan2.2-I2V-A14B",
+      "created": "2026-06-16T21:56:16.000Z"
+    },
+    {
+      "id": "zenlm/zen-vl-30b-agent",
+      "task": "image-text-to-text",
+      "license": "apache-2.0",
+      "base": "Qwen/Qwen3-VL-30B-A3B-Instruct",
+      "created": "2025-11-04T16:23:04.000Z"
+    },
+    {
+      "id": "zenlm/zen-vl-30b-instruct",
+      "task": "image-text-to-text",
+      "license": "apache-2.0",
+      "base": "Qwen/Qwen3-VL-30B-A3B-Instruct",
+      "created": "2025-11-04T16:23:03.000Z"
+    },
+    {
+      "id": "zenlm/zen-vl-4b-agent",
+      "task": "image-text-to-text",
+      "license": "apache-2.0",
+      "base": "Qwen/Qwen3-VL-4B-Instruct",
+      "created": "2025-11-04T16:22:56.000Z"
+    },
+    {
+      "id": "zenlm/zen-vl-4b-instruct",
+      "task": "image-text-to-text",
+      "license": "apache-2.0",
+      "base": "Qwen/Qwen3-VL-4B-Instruct",
+      "created": "2025-11-04T16:22:54.000Z"
+    },
+    {
+      "id": "zenlm/zen-vl-8b-agent",
+      "task": "image-text-to-text",
+      "license": "apache-2.0",
+      "base": "Qwen/Qwen3-VL-8B-Instruct",
+      "created": "2025-11-04T16:23:00.000Z"
+    },
+    {
+      "id": "zenlm/zen-vl-8b-instruct",
+      "task": "image-text-to-text",
+      "license": "apache-2.0",
+      "base": "Qwen/Qwen3-VL-8B-Instruct",
+      "created": "2025-11-04T16:22:58.000Z"
+    },
+    {
+      "id": "zenlm/zen-world",
+      "task": "text-to-video",
+      "license": "apache-2.0",
+      "base": "Wan-AI/Wan2.1-T2V-14B",
+      "created": "2025-11-13T09:09:55.000Z"
+    },
+    {
+      "id": "zenlm/zen3-asr",
+      "task": "automatic-speech-recognition",
+      "license": "apache-2.0",
+      "base": "Qwen/Qwen3-ASR-1.7B",
+      "created": "2026-05-30T02:25:57.000Z"
+    },
+    {
+      "id": "zenlm/zen3-asr-0.6B",
+      "task": "automatic-speech-recognition",
+      "license": "apache-2.0",
+      "base": "Qwen/Qwen3-ASR-0.6B",
+      "created": "2026-05-30T02:25:58.000Z"
+    },
+    {
+      "id": "zenlm/zen3-asr-aligner",
+      "task": "automatic-speech-recognition",
+      "license": "apache-2.0",
+      "base": "Qwen/Qwen3-ForcedAligner-0.6B",
+      "created": "2026-05-30T02:26:00.000Z"
+    },
+    {
+      "id": "zenlm/zen3-guard",
+      "task": "text-generation",
+      "license": "apache-2.0",
+      "base": "ibm-granite/granite-guardian-3.2-5b",
+      "created": "2026-02-24T09:24:08.000Z"
+    },
+    {
+      "id": "zenlm/zen3-image",
+      "task": "text-to-image",
+      "license": "apache-2.0",
+      "base": "Qwen/Qwen-Image",
+      "created": "2026-06-16T21:38:10.000Z"
+    },
+    {
+      "id": "zenlm/zen3-image-fast",
+      "task": "text-to-image",
+      "license": "apache-2.0",
+      "base": "black-forest-labs/FLUX.1-schnell",
+      "created": "2026-02-24T09:24:55.000Z"
+    },
+    {
+      "id": "zenlm/zen3-image-ssd",
+      "task": "text-to-image",
+      "license": "apache-2.0",
+      "base": "segmind/SSD-1B",
+      "created": "2026-02-24T09:24:59.000Z"
+    },
+    {
+      "id": "zenlm/zen3-nano",
+      "task": "text-generation",
+      "license": "apache-2.0",
+      "base": "Qwen/Qwen3-8B",
+      "created": "2026-02-24T09:24:10.000Z"
+    },
+    {
+      "id": "zenlm/zen3-omni",
+      "task": "text-generation",
+      "license": "apache-2.0",
+      "base": "Qwen/Qwen3-Omni-30B-A3B-Instruct",
+      "created": "2026-02-24T09:24:14.000Z"
+    },
+    {
+      "id": "zenlm/zen3-tts",
+      "task": "text-to-speech",
+      "license": "apache-2.0",
+      "base": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+      "created": "2026-05-30T02:26:01.000Z"
+    },
+    {
+      "id": "zenlm/zen3-tts-0.6B",
+      "task": "text-to-speech",
+      "license": "apache-2.0",
+      "base": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+      "created": "2026-05-30T02:26:02.000Z"
+    },
+    {
+      "id": "zenlm/zen3-tts-custom-voice",
+      "task": "text-to-speech",
+      "license": "apache-2.0",
+      "base": "Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice",
+      "created": "2026-05-30T02:26:04.000Z"
+    },
+    {
+      "id": "zenlm/zen3-tts-voice-design",
+      "task": "text-to-speech",
+      "license": "apache-2.0",
+      "base": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+      "created": "2026-05-30T02:26:03.000Z"
+    },
+    {
+      "id": "zenlm/zen3-vl",
+      "task": "image-text-to-text",
+      "license": "apache-2.0",
+      "base": "Qwen/Qwen3-VL-8B-Instruct",
+      "created": "2026-02-24T09:24:19.000Z"
+    },
+    {
+      "id": "zenlm/zen5-coder-gguf",
+      "task": "text-generation",
+      "license": "apache-2.0",
+      "base": "Qwen/Qwen3-Next-80B-A3B-Instruct",
+      "created": "2026-05-30T02:10:53.000Z"
+    },
+    {
+      "id": "zenlm/zen5-gguf",
+      "task": "image-text-to-text",
+      "license": "apache-2.0",
+      "base": "Qwen/Qwen3.6-35B-A3B",
+      "created": "2026-05-30T02:02:22.000Z"
+    },
+    {
+      "id": "zenlm/zen5-max-gguf",
+      "task": "text-generation",
+      "license": "mit",
+      "base": "deepseek-ai/DeepSeek-V4-Pro",
+      "created": "2026-05-30T01:52:37.000Z"
+    },
+    {
+      "id": "zenlm/zen5-mini-gguf",
+      "task": "text-generation",
+      "license": "other",
+      "base": "MiniMaxAI/MiniMax-M2.5",
+      "created": "2026-05-30T02:02:18.000Z"
+    },
+    {
+      "id": "zenlm/zen5-nano-9B-gguf",
+      "task": "image-text-to-text",
+      "license": "apache-2.0",
+      "base": "Qwen/Qwen3.5-9B",
+      "created": "2026-05-30T02:13:12.000Z"
+    },
+    {
+      "id": "zenlm/zen5-pro-gguf",
+      "task": "text-generation",
+      "license": "mit",
+      "base": "deepseek-ai/DeepSeek-V4-Flash",
+      "created": "2026-05-29T20:19:20.000Z"
+    },
+    {
+      "id": "zenlm/zen6",
+      "task": "image-text-to-text",
+      "license": "apache-2.0",
+      "base": "RadixArk/Qwen3.8-27B-NVFP4",
+      "created": "2026-09-21T04:01:53.000Z"
+    },
+    {
+      "id": "zenlm/zen6-flash",
+      "task": "image-text-to-text",
+      "license": "apache-2.0",
+      "base": null,
+      "created": "2026-09-21T04:01:53.000Z"
+    },
+    {
+      "id": "zenlm/zen6-gguf",
+      "task": "image-text-to-text",
+      "license": "apache-2.0",
+      "base": null,
+      "created": "2026-11-15T10:07:40.000Z"
+    },
+    {
+      "id": "zenlm/zen6-mlx",
+      "task": "image-text-to-text",
+      "license": "apache-2.0",
+      "base": null,
+      "created": "2026-11-15T10:10:38.000Z"
+    },
+    {
+      "id": "zenlm/zen6-nano",
+      "task": "image-text-to-text",
+      "license": "apache-2.0",
+      "base": null,
+      "created": "2026-11-11T06:21:43.000Z"
+    },
+    {
+      "id": "zenlm/zen6-nano-2b",
+      "task": "image-text-to-text",
+      "license": "apache-2.0",
+      "base": null,
+      "created": "2026-11-11T06:22:11.000Z"
+    },
+    {
+      "id": "zenlm/zen6-nano-2b-mlx",
+      "task": "image-text-to-text",
+      "license": "apache-2.0",
+      "base": null,
+      "created": "2026-11-11T06:31:52.000Z"
+    },
+    {
+      "id": "zenlm/zen6-nano-4b",
+      "task": "image-text-to-text",
+      "license": "apache-2.0",
+      "base": null,
+      "created": "2026-11-11T06:21:53.000Z"
+    },
+    {
+      "id": "zenlm/zen6-nano-4b-mlx",
+      "task": "image-text-to-text",
+      "license": "apache-2.0",
+      "base": null,
+      "created": "2026-11-15T10:00:43.000Z"
+    },
+    {
+      "id": "zenlm/zen6-nano-9b",
+      "task": "image-text-to-text",
+      "license": "apache-2.0",
+      "base": null,
+      "created": "2026-11-15T09:56:38.000Z"
+    },
+    {
+      "id": "zenlm/zen6-nano-9b-mlx",
+      "task": "image-text-to-text",
+      "license": "apache-2.0",
+      "base": null,
+      "created": "2026-11-15T10:02:08.000Z"
+    },
+    {
+      "id": "zenlm/zen6-nano-mlx",
+      "task": "image-text-to-text",
+      "license": "apache-2.0",
+      "base": null,
+      "created": "2026-11-15T10:03:32.000Z"
+    }
+  ],
+  "proofs": [
+    {
+      "name": "CarbonCredit.t.sol",
+      "href": "https://github.com/zooai/proofs/blob/main/halmos/CarbonCredit.t.sol"
+    },
+    {
+      "name": "ConservationBonds.t.sol",
+      "href": "https://github.com/zooai/proofs/blob/main/halmos/ConservationBonds.t.sol"
+    },
+    {
+      "name": "ExperienceLedger.t.sol",
+      "href": "https://github.com/zooai/proofs/blob/main/halmos/ExperienceLedger.t.sol"
+    },
+    {
+      "name": "FederatedWildlife.lean",
+      "href": "https://github.com/zooai/proofs/blob/main/lean/AI/FederatedWildlife.lean"
+    },
+    {
+      "name": "SpeciesClassification.lean",
+      "href": "https://github.com/zooai/proofs/blob/main/lean/AI/SpeciesClassification.lean"
+    },
+    {
+      "name": "NFTOwnership.lean",
+      "href": "https://github.com/zooai/proofs/blob/main/lean/Agents/NFTOwnership.lean"
+    },
+    {
+      "name": "PoAI.lean",
+      "href": "https://github.com/zooai/proofs/blob/main/lean/Consensus/PoAI.lean"
+    },
+    {
+      "name": "Access.lean",
+      "href": "https://github.com/zooai/proofs/blob/main/lean/DataCommons/Access.lean"
+    },
+    {
+      "name": "Satellite.lean",
+      "href": "https://github.com/zooai/proofs/blob/main/lean/Ecology/Satellite.lean"
+    },
+    {
+      "name": "DSO.lean",
+      "href": "https://github.com/zooai/proofs/blob/main/lean/Governance/DSO.lean"
+    }
+  ]
+}

@@ -3,7 +3,6 @@ import * as React from 'react';
 import Layout from '@/components/layout/Layout';
 import Seo from '@/components/Seo';
 import Navbar from '@/components/Navbar';
-import Newsletter from '@/components/Newsletter';
 import Footer from '@/components/Footer';
 export default function HomePage() {
   return (
@@ -102,7 +101,7 @@ By providing us with your email address, you consent to receive communications f
 
 This Privacy Policy and any disputes related to it or our privacy practices shall be governed by the laws of the United States and the applicable state laws where Zoo Labs Foundation is headquartered, without regard to any conflict of laws principles.
             </p>
-            <h1 className='text-foreground md:text-5xl xl:text-6xl max-md:text-3xl'>Refund Policy for Zoo NGO</h1>
+            <h2 className='text-foreground md:text-5xl xl:text-6xl max-md:text-3xl'>Refund Policy for Zoo NGO</h2>
             <p className='text-foreground text-xl'>
             1. General Policy: Donations made to Zoo NGO are generally non-refundable. Exceptions are at the organization&apos;s discretion and must meet specific criteria.<br /><br />
 
@@ -120,7 +119,6 @@ This Privacy Policy and any disputes related to it or our privacy practices shal
 By donating, you agree to this refund policy.
             </p>
         </div>
-        <Newsletter />
         <Footer />
     </Layout>
   );

@@ -1,153 +1,152 @@
 import React from 'react';
 import Link from 'next/link';
-import Layout from '@/components/layout/Layout';
-import Navbar from '@/components/Navbar';
-import Footer from '@/components/Footer';
-import Seo from '@/components/Seo';
-import { useCorpus } from '@/config/corpus';
+import Page, { Band, List, Source } from '@/components/Page';
+import { PUBLISHED, useCorpus } from '@/config/corpus';
+import { WHERE } from '@/config/sources';
+import { CONTACT, FACTS, IRS_RECORD, RECORDS, SEPARATION } from '@/config/foundation';
 
 /**
- * What the research is, rather than what we wish it had already done.
+ * Two things, kept apart: what has been published (activity) and what has been
+ * independently documented as an outcome (none yet).
  *
  * This page used to claim $12.3M in conservation funding, 15,420 animals
  * rescued, 284,000 volunteer hours, deployment to 200+ sites, 15 million images
  * analysed and 98% accuracy. The foundation's IRS determination is dated June
- * 2025 and the public record carries no filing; none of those things happened,
- * and a donor reading them was being misled about what their money had done.
- *
- * What did happen is the research below — every line links to the paper it
- * describes, so the claim and its evidence are the same click.
+ * 2025 and the public record carries no filing; none of those things happened.
  */
 
-const WORK = [
-  {
-    hue: 'var(--green)',
-    title: 'Wildlife population monitoring',
-    body: 'Deep learning for counting animals and assessing habitat from survey imagery, and what the method can and cannot resolve.',
-    paper: 'zoo-conservation-ai',
-  },
-  {
-    hue: 'var(--cyan)',
-    title: 'Tracking without surveilling',
-    body: 'Movement analytics that keep the location of an endangered animal out of the hands of anyone who would use it to find one.',
-    paper: 'zoo-wildlife-tracking',
-  },
-  {
-    hue: 'var(--magenta)',
-    title: 'Recognising a species from few examples',
-    body: 'Biodiversity monitoring where most species have almost no labelled images, which is most species.',
-    paper: 'zoo-species-classification',
-  },
-  {
-    hue: 'var(--yellow)',
-    title: 'Where a species can still live',
-    body: 'Modelling how distributions shift under climate change, so protection is planned for the range an animal will have.',
-    paper: 'zoo-habitat-modeling',
-  },
-  {
-    hue: 'var(--blue)',
-    title: 'Learning across sites without pooling data',
-    body: 'Federated training so field stations improve a shared model while their own recordings stay their own.',
-    paper: 'zoo-federated-wildlife',
-  },
-  {
-    hue: 'var(--green)',
-    title: 'Watching land use from orbit',
-    body: 'Detecting change from satellite imagery — clearing, encroachment, recovery — at a cadence fieldwork cannot match.',
-    paper: 'zoo-satellite-ecology',
-  },
-  {
-    hue: 'var(--cyan)',
-    title: 'Counting with the public',
-    body: 'A citizen science platform for biodiversity collection, and the problem of keeping volunteer data usable.',
-    paper: 'zoo-citizen-science',
-  },
-  {
-    hue: 'var(--red)',
-    title: 'Carbon credits you can check',
-    body: 'Measurement and verification for nature-based credits, written against the finding that most certified offsets do not hold up.',
-    paper: 'zoo-carbon-credits',
-  },
-];
+/** Hugging Face gives an ISO timestamp; the day is what is sourced. */
+const day = (iso: string) =>
+  new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 
-const paperUrl = (id: string) => `https://github.com/zooai/papers/tree/main/${id}`;
+const byDate = [...PUBLISHED.models].sort((a, b) => a.created.localeCompare(b.created));
+const FIRST = byDate[0];
+const LATEST = byDate[byDate.length - 1];
+
+const RULING = FACTS.find((f) => f.label === 'Ruling date')!.value;
+const RESEARCH = CONTACT.find((c) => c.address.startsWith('research@'))!.address;
+
+const EVIDENCE = [
+  'A peer-reviewed publication, by someone other than the foundation, that cites and uses the work.',
+  'A field deployment with a named partner, backed by that partner’s own report.',
+  'An audited programme report: audited financial statements and a Form 990 that show what was spent on what.',
+  'An independent evaluation or replication of a method, published where others can read it.',
+];
 
 export default function Impact() {
   const corpus = useCorpus();
+  const rows: { count: number; what: string; href: string; where: string }[] = [
+    { count: corpus.papers, what: 'papers', href: WHERE.papers, where: 'github.com/zoo-apps/papers' },
+    { count: corpus.proposals, what: 'improvement proposals', href: WHERE.proposals, where: 'github.com/zoo-apps/ZIPs' },
+    { count: corpus.models, what: 'open models', href: WHERE.models, where: 'huggingface.co/zenlm' },
+    { count: corpus.proofs, what: 'machine-checked proofs', href: WHERE.proofs, where: 'proofs.zoo.ngo' },
+  ];
+
   return (
-    <Layout>
-      <Seo
-        templateTitle="Impact"
-        description="The conservation research Zoo Labs Foundation has published, with a link to every paper."
-      />
-      <Navbar />
-
-      <section className="container py-24">
-        <h1 className="text-5xl md:text-7xl font-black">Impact</h1>
-        <p className="mt-6 text-lg text-secondary" style={{ maxWidth: '58ch' }}>
-          We are a research foundation, and research is what we have to show. Every claim
-          below is a paper you can read; none of it is a number we cannot source.
-        </p>
-
-        <div className="mt-8 flex flex-wrap gap-4">
-          <a href="https://papers.zoo.ngo" className="action" data-fill>
-            All {corpus.papers} papers
-          </a>
-          <Link href="/transparency" className="action">
-            Registration and filings
-          </Link>
-        </div>
-      </section>
-
-      <section className="container py-24">
-        <h2 className="text-3xl md:text-4xl font-black">Conservation research</h2>
-        <div className="mt-8 grid-cards">
-          {WORK.map((item) => (
-            <article
-              key={item.title}
-              className="card p-6"
-              style={{ borderLeft: `10px solid ${item.hue}` }}
-            >
-              <h3 className="text-xl font-bold">{item.title}</h3>
-              <p className="mt-3 text-secondary">{item.body}</p>
-              <a
-                href={paperUrl(item.paper)}
-                className="mt-4 inline-flex font-bold"
-              >
-                Read the paper →
-              </a>
-            </article>
+    <Page
+      title='Impact'
+      eyebrow='What we can show'
+      description='What Zoo Labs Foundation has published, kept apart from outcomes, and what would count as evidence of impact.'
+      lede='We are a research foundation, and this page keeps two things apart: what we have published, which we can count, and what that work has changed in the world, which we cannot yet show.'
+    >
+      <Band
+        id='activity'
+        title='Activity: what has been published'
+        intro='Counts of what exists in the places it is published. Activity is not impact: a paper or a model existing says nothing about whether anyone used it or what came of it.'
+      >
+        <div className='grid-cards'>
+          {rows.map((r) => (
+            <div key={r.what} className='card p-6'>
+              <p className='text-4xl font-bold'>{r.count}</p>
+              <p className='mt-2 font-bold'>{r.what}</p>
+              <p className='mt-3'>
+                <Source href={r.href}>{r.where}</Source>
+              </p>
+            </div>
           ))}
         </div>
-      </section>
 
-      <section className="container py-24">
-        <div className="card p-8" style={{ borderLeft: '10px solid var(--yellow)' }}>
-          <h2 className="text-2xl md:text-3xl font-black">What we have not done yet</h2>
-          <p className="mt-3 text-secondary" style={{ maxWidth: '62ch' }}>
-            We have not run a rescue operation, funded a sanctuary, or deployed a sensor
-            network. When we do, the count will be on this page with the evidence beside it.
-            Until then this page is short, and that is the honest length.
+        <div className='mt-12' style={{ maxWidth: '60ch' }}>
+          <h3 className='text-xl font-bold'>Dates we can source</h3>
+          <div className='mt-3 text-secondary'>
+            <List
+              items={[
+                <>
+                  The earliest model repository under zenlm, <code>{FIRST.id}</code>, was created on {day(FIRST.created)}.
+                </>,
+                <>
+                  The most recent, <code>{LATEST.id}</code>, was created on {day(LATEST.created)}.
+                </>,
+                <>
+                  The foundation’s IRS ruling is dated {RULING}. <Source href={IRS_RECORD}>IRS record</Source>
+                </>,
+              ]}
+            />
+          </div>
+          <p className='mt-4 text-secondary'>
+            Creation dates are those Hugging Face reports for each repository. We hold no comparable dates for papers
+            or proposals, so we give none.
           </p>
         </div>
-      </section>
+      </Band>
 
-      <section className="container py-24">
-        <div className="card p-8 flex flex-wrap items-center justify-between gap-6">
-          <div style={{ maxWidth: '52ch' }}>
-            <h2 className="text-2xl md:text-3xl font-black">Fund the next paper</h2>
-            <p className="mt-3 text-secondary">
-              Donations pay for the research and the people doing it. Gifts to Zoo Labs
-              Foundation Inc. are tax-deductible to the extent the law allows.
+      <Band
+        id='outcomes'
+        title='Documented outcomes'
+        intro={
+          <>
+            <p>
+              There are none on record. We have no independent evidence that this work has changed a conservation or
+              education outcome, and we will not suggest otherwise.
             </p>
-          </div>
-          <Link href="/donation" className="action" data-fill>
-            Donate
-          </Link>
+            <p className='mt-4'>What would count as evidence:</p>
+          </>
+        }
+      >
+        <div className='text-secondary' style={{ maxWidth: '60ch' }}>
+          <List items={EVIDENCE} />
         </div>
-      </section>
+        <p className='mt-6 text-secondary' style={{ maxWidth: '60ch' }}>
+          When one exists it will be listed here with a link to the evidence itself. If you know of one we have
+          missed, write to <a href={`mailto:${RESEARCH}`}>{RESEARCH}</a>.
+        </p>
+      </Band>
 
-      <Footer />
-    </Layout>
+      <Band id='not-yet' title='What we have not done yet'>
+        <div className='card p-8' style={{ borderLeft: '10px solid var(--green)', maxWidth: '68ch' }}>
+          <p className='text-secondary'>
+            We have not run a rescue operation, funded a sanctuary, or deployed a sensor network. These records do not
+            exist yet:
+          </p>
+          <div className='mt-3 text-secondary'>
+            <List items={RECORDS.filter((r) => !r.href).map((r) => `${r.name}: ${r.status}`)} />
+          </div>
+          <p className='mt-3 text-secondary'>
+            Deployment or usage figures stated inside a paper are its authors’ claims. They are not evidence of
+            outcomes, and we do not count them as such.
+          </p>
+          <p className='mt-3 text-secondary'>
+            Until they exist, this page reports only what is recorded. See{' '}
+            <Link href='/transparency'>registration and filings</Link>, and the research we have published in{' '}
+            <Link href='/conservation'>conservation</Link> and <Link href='/education'>education</Link>.
+          </p>
+        </div>
+      </Band>
+
+      <Band id='give' title='Support the research'>
+        <div className='card p-8' style={{ maxWidth: '68ch' }}>
+          {SEPARATION.map((line) => (
+            <p key={line} className='text-secondary mt-2'>
+              {line}
+            </p>
+          ))}
+          <p className='mt-6'>
+            <Link href='/donate' className='action' data-fill>
+              Donate
+            </Link>
+          </p>
+        </div>
+      </Band>
+    </Page>
   );
 }

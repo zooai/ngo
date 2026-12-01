@@ -12,7 +12,7 @@ import React, { useState } from 'react';
  * the image takes itself out and what is left is deep water, not a browser's
  * broken-file glyph.
  */
-export default function Blue({ ratio = '1 / 1' }: { ratio?: string }) {
+export default function Blue({ ratio = '1 / 1', eager = false }: { ratio?: string; eager?: boolean }) {
   const [there, setThere] = useState(true);
 
   return (
@@ -24,6 +24,9 @@ export default function Blue({ ratio = '1 / 1' }: { ratio?: string }) {
           width={1200}
           height={1200}
           decoding='async'
+          // Lazy unless it is the first thing on screen: React preloads every
+          // eager image in the head, and this one competed with the hero's.
+          loading={eager ? 'eager' : 'lazy'}
           onError={() => setThere(false)}
         />
       )}

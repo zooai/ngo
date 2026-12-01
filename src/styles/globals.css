@@ -3,6 +3,8 @@
    precede every other rule, so a face declared later never loads. */
 @import '@hanzo/font/css';
 
+
+
 /* The design tokens are NOT authored here. `@hanzo/design` is the one place the
    colour ladder, type scale, spacing ramp, radii, elevation and motion are
    defined, and every surface in the fleet reads that same file. This file used
@@ -30,6 +32,30 @@
    the page. Every one of those was measurably absent while this line had a
    modifier on it. */
 @import '@hanzo/design/tokens/base.css';
+
+/* The text face again, for the characters this site sets, with
+   `font-display: optional`.
+
+   Two reasons. The package's faces swap, and a swap repaints every line of
+   text when the font lands, which on a slow phone is the paint that counts as
+   the page's largest. And the whole variable face is 70 KB, the largest thing
+   a first paint waits for; `scripts/zen-latin.sh` cuts the Latin range from the
+   same file (same outlines, same features) at 32 KB.
+
+   Optional gives the font its short block period and otherwise keeps the
+   fallback for this view, using Zen from cache on the next. A character outside
+   the range falls through to the package's full face. This sits after every
+   import because the later face wins for the same family, weight and style,
+   and the design tokens declare a `block` face of their own. */
+@font-face {
+  font-family: 'Zen';
+  src: url('/fonts/zen-latin.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: optional;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074,
+    U+20AC, U+2122, U+2190-21FF, U+2212, U+2215, U+FEFF, U+FFFD;
+}
 
 /* ─────────────────────────────────────────────────────────────────────────────
    The palette. Two grounds and three hues.
@@ -259,6 +285,17 @@ h2 {
 h3,
 h4 {
   font-weight: var(--weight-semibold);
+}
+
+/* A link inside a sentence is underlined. Colour alone does not tell a reader
+   who cannot see it which words go somewhere, and the site's links share the
+   ink of the text around them. `.prose` marks a block of running text that
+   is not a <p> (a page's lede, a section's intro). Buttons, pills and menus are links that look
+   like controls, so they are not sentences and keep their own drawing. */
+:where(p, li, dd, td, .prose) a:not(.action):not(.tint):not(.pill) {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
 }
 
 ul,
@@ -857,15 +894,16 @@ select {
   position: absolute;
   z-index: -1;
   /* Wider and taller than the band, because the falloff has to finish OUTSIDE
-     the frame — a gradient that ends at the edge draws the edge. */
+     the frame — a gradient that ends at the edge draws the edge. Smooth stops
+     carry the falloff directly without a full-bleed Gaussian blur pass that
+     stalls software first paint on mobile/headless rasterizers. */
   inset: -30% -10%;
   background: radial-gradient(
     58% 52% at 50% 34%,
-    color-mix(in oklab, var(--blue) 46%, transparent) 0%,
-    color-mix(in oklab, var(--blue) 16%, transparent) 42%,
-    transparent 72%
+    color-mix(in oklab, var(--blue) 38%, transparent) 0%,
+    color-mix(in oklab, var(--blue) 14%, transparent) 44%,
+    transparent 78%
   );
-  filter: blur(60px);
   pointer-events: none;
 }
 
@@ -964,10 +1002,12 @@ select {
     animation-range: entry 0% entry 88%;
   }
 
+  /* Movement only. It used to fade up from 0.4 as well, which left the
+     numbers at partial opacity whenever the strip sat on the bottom edge of
+     the screen at load — text below contrast for as long as nobody scrolled. */
   @keyframes settle {
     from {
       transform: translateY(2.5rem);
-      opacity: 0.4;
     }
   }
 }
