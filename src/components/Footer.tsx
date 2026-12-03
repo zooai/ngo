@@ -1,6 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { FaEnvelope, FaGithub, FaXTwitter } from 'react-icons/fa6';
+import { ENTITY } from '@/config/foundation';
 import { LABS, LEGAL, SECTIONS, SOCIAL } from '@/config/registry';
 import Away from '@/components/Away';
 
@@ -28,13 +29,38 @@ export default function Footer() {
   return (
     <footer style={{ borderTop: '1px solid var(--border)', background: '#ffffff' }}>
       <div className='container' style={{ paddingBlock: 'var(--space-12)' }}>
-        <div className='flex flex-wrap items-center justify-between gap-6'>
+        <div className='flex flex-wrap items-start justify-between gap-6'>
           <div>
-            <Link href='/' aria-label='Zoo Labs Foundation'>
+            <Link
+              href='/'
+              aria-label='Zoo Labs Foundation'
+              style={{ display: 'inline-flex', alignItems: 'center', gap: 10 }}
+            >
+              <img
+                src='/zoo-color-logo.svg'
+                alt=''
+                width={26}
+                height={26}
+                decoding='async'
+                style={{ display: 'block', width: 26, height: 26 }}
+              />
               <span style={{ fontSize: 20, fontWeight: 700, letterSpacing: '0.06em', lineHeight: 1 }}>ZOO</span>
             </Link>
-            <p style={{ marginTop: 10, fontSize: 'var(--text-xs)', color: 'var(--text-tertiary)' }}>
-              &copy; 2026 Zoo Labs Foundation, Inc.{' '}
+            <p
+              style={{
+                marginTop: 10,
+                maxWidth: '46ch',
+                fontSize: 'var(--text-xs)',
+                color: 'var(--text-secondary)',
+                lineHeight: 1.5,
+              }}
+            >
+              {ENTITY.name} is a 501(c)(3) nonprofit public charity (EIN{' '}
+              <span style={{ whiteSpace: 'nowrap' }}>{ENTITY.ein}</span>) publishing open research in AI,
+              blockchain, cryptography, and conservation.
+            </p>
+            <p style={{ marginTop: 8, fontSize: 'var(--text-xs)', color: 'var(--text-tertiary)' }}>
+              &copy; 2026 {ENTITY.name}{ }
               {LEGAL.map((to) => (
                 <Link key={to.label} href={to.href} style={{ color: 'inherit', marginLeft: 10 }}>
                   {to.label}

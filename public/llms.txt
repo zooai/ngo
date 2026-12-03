@@ -1,6 +1,6 @@
 # Zoo Labs Foundation
 
-> A nonprofit research institution publishing open AI models and conservation research. Zoo Labs Foundation Inc. is a 501(c)(3) public charity, EIN 88-3538992 (IRS ruling June 2025).
+> A 501(c)(3) nonprofit research institution publishing open-source work across artificial intelligence, blockchain systems, cryptography, and conservation science. Zoo Labs Foundation Inc. is a 501(c)(3) public charity, EIN 88-3538992 (IRS ruling June 2025).
 
 ## What it publishes
 - Research papers, as LaTeX source: https://github.com/zoo-apps/papers (readable at https://papers.zoo.ngo)

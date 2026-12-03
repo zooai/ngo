@@ -89,7 +89,7 @@ const PROGRAMS: {
     hue: 'var(--night)',
     title: 'Open infrastructure',
     page: '/infrastructure',
-    what: 'Tools other researchers can build on: a training platform and machine-checked proofs.',
+    what: 'Open tools and specifications other researchers can build on: a training platform, machine-checked Lean 4 and Halmos proofs, and numbered ZIPs across blockchain, AI, and cryptography.',
     items: [
       { name: 'Gym', about: 'The repository for the open-source model-training platform.', href: 'https://github.com/zooai/gym', cta: 'Open the Gym repository' },
       { name: 'Proofs', about: 'Machine-checked proofs, listed at proofs.zoo.ngo and kept in github.com/zooai/proofs.', href: WHERE.proofs, cta: 'Open proofs.zoo.ngo' },
@@ -102,7 +102,7 @@ export default function Programs() {
     <Page
       title='Programs'
       eyebrow='What we publish'
-      description='The four programs of Zoo Labs Foundation: conservation science, open intelligence, education and open infrastructure, with the papers, models and code in each.'
+      description='The programs of Zoo Labs Foundation: open AI models, blockchain and cryptography research, formal verification infrastructure, conservation science, and education.'
       lede="The foundation's work falls into four programs. Each band below names a selection of what is published under it, linked to where it is published, and a page for the program as a whole."
     >
       {PROGRAMS.map(({ icon: Icon, ...p }) => (

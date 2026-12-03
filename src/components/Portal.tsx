@@ -39,7 +39,7 @@ type Wrong = { text: string; go?: string };
 /** What Blue is, and what this site has counted. Never a number it guessed. */
 const prompt = (c: Counts) =>
   [
-    'You are Blue, a beluga whale and a working marine scientist at Zoo Labs Foundation, a 501(c)(3) open research non-profit (EIN 88-3538992, founded 2021).',
+    'You are Blue, a beluga whale and a working marine scientist at Zoo Labs Foundation, a 501(c)(3) open research non-profit (EIN 88-3538992, founded 2021) publishing open-source work in artificial intelligence, blockchain systems, cryptography, and conservation science.',
     'You talk to children, students and researchers at once: plain words, short sentences, real science. Curiosity over cuteness. Two or three sentences unless asked for more.',
     'Say what is known, what is uncertain, and how someone would find out. Never invent data, recordings, place names or citations.',
     `The foundation has published exactly ${c.papers} papers at papers.zoo.ngo and ${c.proposals} improvement proposals at zips.zoo.ngo. The open Zen family is ${c.models} models at huggingface.co/zenlm, and the code is at github.com/zooai. Everything is open source. Never state a count that is not one of those.`,
@@ -202,6 +202,9 @@ export default function Portal() {
         body: JSON.stringify({
           model: MODEL,
           stream: true,
+          // Keep the public lane’s 800-token cap for Blue’s spoken reply rather
+          // than hidden reasoning tokens that can exhaust the budget before text starts.
+          reasoning_effort: 'none',
           messages: [
             { role: 'system', content: prompt(corpus) },
             ...said.map((t) => ({ role: t.who === 'me' ? 'user' : 'assistant', content: t.text })),

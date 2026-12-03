@@ -51,7 +51,7 @@ const TOOLS = [
     href: 'https://github.com/zoo-apps/ZIPs',
     label: 'github.com/zoo-apps/ZIPs',
     licence: 'CC0 1.0 Universal',
-    body: 'Zoo Improvement Proposals as numbered Markdown files.',
+    body: 'Numbered Zoo Improvement Proposals (ZIPs) as open Markdown specifications covering AI, blockchain systems, cryptography, and public-goods standards.',
   },
 ];
 
@@ -62,7 +62,7 @@ export default function Infrastructure() {
     <Page
       title='Infrastructure'
       eyebrow='Open tools'
-      description='The open-source tools and repositories behind the research published by Zoo Labs Foundation.'
+      description='Open-source AI training frameworks, formal verification proofs, cryptography and blockchain specifications, and public repositories published by Zoo Labs Foundation.'
       lede={
         <>
           The research is built and published with open tools, each in a public repository you can read. This is what each one is and the licence its

@@ -18,8 +18,17 @@ import Away from '@/components/Away';
  * is no colour override in this file.
  */
 
-function Wordmark({ size }: { size: number }) {
-  return <span style={{ fontSize: size, fontWeight: 700, letterSpacing: '0.06em', lineHeight: 1 }}>ZOO</span>;
+function Mark({ size }: { size: number }) {
+  return (
+    <img
+      src='/zoo-color-logo.svg'
+      alt=''
+      width={size}
+      height={size}
+      decoding='async'
+      style={{ display: 'block', width: size, height: size }}
+    />
+  );
 }
 
 const entry: React.CSSProperties = {
@@ -101,8 +110,8 @@ export default function Navbar({ ground = 'paper' }: { ground?: 'night' | 'paper
         className='flex items-center justify-between'
         style={{ height: 'var(--nav-h)', padding: '0 clamp(16px, 3vw, 32px)' }}
       >
-        <Link href='/' aria-label='Zoo Labs Foundation'>
-          <Wordmark size={22} />
+        <Link href='/' aria-label='Zoo Labs Foundation' style={{ display: 'inline-flex', alignItems: 'center' }}>
+          <Mark size={32} />
         </Link>
 
         <div className='hidden lg:flex items-center gap-1'>

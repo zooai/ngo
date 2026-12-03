@@ -23,8 +23,8 @@ export default function About() {
     <Page
       title='About'
       eyebrow='501(c)(3) public charity'
-      description={`${ENTITY.name} is a nonprofit research institution publishing open AI and conservation research.`}
-      lede={`${ENTITY.name} is a nonprofit research institution. It publishes open AI and conservation research, and this site points to where each piece of it is published.`}
+      description={`${ENTITY.name} is a 501(c)(3) nonprofit research institution publishing open-source work in AI, blockchain systems, cryptography, and conservation science.`}
+      lede={`${ENTITY.name} is a 501(c)(3) nonprofit research institution publishing open-source work across artificial intelligence, blockchain systems, cryptography, and conservation science. This site points to where each piece of it is published.`}
     >
       <Band title='Who the foundation is' intro='Read from the IRS record, which you can check yourself.'>
         <ul className='grid-cards' style={{ margin: 0, padding: 0, listStyle: 'none' }}>
@@ -46,8 +46,10 @@ export default function About() {
       <Band title='What the foundation publishes'>
         <div className='space-y-4 text-secondary' style={{ maxWidth: '60ch' }}>
           <p>
-            The foundation publishes research papers, open-weight models, improvement proposals and
-            machine-checked proofs, each in the public place where it is kept.{' '}
+            The foundation publishes research papers across AI, blockchain consensus, cryptography, and
+            conservation science, alongside open-weight Zen models, numbered Zoo Improvement
+            Proposals (ZIPs), and machine-checked Lean 4 and Halmos proofs — each in the public
+            place where it is kept.{' '}
             <Link href='/research'>
               Read the research
             </Link>{' '}
