@@ -14,6 +14,56 @@ import { WHERE } from '@/config/sources';
  * the counts come from `useCorpus()`. A result a paper reports is never stated
  * here as a fact.
  */
+
+const ZIP_BASE = 'https://github.com/zoo-apps/ZIPs/blob/main/ZIPs/';
+const PROOF_BASE = 'https://github.com/zooai/proofs/blob/main/';
+
+const SELECTED_ZIPS = [
+  {
+    code: 'ZIP-0419',
+    title: 'Proof of AI (PoAI)',
+    about: 'Useful-work consensus specification for verifiable AI inference, embeddings, training, and data contributions.',
+    href: `${ZIP_BASE}zip-0419-proof-of-ai-consensus.md`,
+  },
+  {
+    code: 'ZIP-0410',
+    title: 'Decentralized Semantic Optimization (DSO)',
+    about: 'Privacy-preserving collaborative AI improvement through shared semantic gradients and context curation.',
+    href: `${ZIP_BASE}zip-0410-decentralized-semantic-optimization.md`,
+  },
+  {
+    code: 'ZIP-0418',
+    title: 'Hamiltonian Large Language Models (HLLM)',
+    about: 'Energy-conserving Hamiltonian formulation for language-model training and inference dynamics.',
+    href: `${ZIP_BASE}zip-0418-hamiltonian-large-language-models.md`,
+  },
+  {
+    code: 'ZIP-0427',
+    title: 'BitDelta Model Compression',
+    about: '1-bit delta encoding for compact fine-tuned model adaptations and open sharing.',
+    href: `${ZIP_BASE}zip-0427-bitdelta-model-compression.md`,
+  },
+  {
+    code: 'ZIP-0810',
+    title: 'Z-Chain Post-Quantum Identity Rollup',
+    about: 'Post-quantum identity and attestation rollup using STARK/FRI over SHA-3 and ML-DSA commitments.',
+    href: `${ZIP_BASE}zip-0810-z-chain-pq-identity-rollup.md`,
+  },
+  {
+    code: 'ZIP-0901',
+    title: 'Beluga L3 Thinking-Chain Architecture',
+    about: 'Two-tier verifiable cognitive architecture combining deterministic int8 in-consensus inference with off-chain proofs.',
+    href: `${ZIP_BASE}zip-0901-beluga-l3-thinking-chain-architecture.md`,
+  },
+];
+
+const SELECTED_PROOFS = [
+  { code: 'Lean 4', name: 'PoAI.lean', href: `${PROOF_BASE}lean/Consensus/PoAI.lean` },
+  { code: 'Lean 4', name: 'DSO.lean', href: `${PROOF_BASE}lean/Governance/DSO.lean` },
+  { code: 'Lean 4', name: 'FederatedWildlife.lean', href: `${PROOF_BASE}lean/AI/FederatedWildlife.lean` },
+  { code: 'Lean 4', name: 'SpeciesClassification.lean', href: `${PROOF_BASE}lean/AI/SpeciesClassification.lean` },
+];
+
 export default function Research() {
   const corpus = useCorpus();
   return (
@@ -60,14 +110,28 @@ export default function Research() {
         title='Proposals'
         intro={
           <>
-            Zoo Improvement Proposals (ZIPs) are numbered open specifications covering AI systems, blockchain architecture, cryptographic standards, data commons, and open research processes. {corpus.proposals} are published.
+            Zoo Improvement Proposals (ZIPs) are numbered open specifications covering AI systems, blockchain architecture, cryptographic standards, data commons, and open research processes. {corpus.proposals} are published. Below is a selection of core specifications.
           </>
         }
       >
-        <a href='https://zips.zoo.ngo' target='_blank' rel='noopener noreferrer' className='action'>
-          Read the proposals at zips.zoo.ngo
-          <Away />
-        </a>
+        <ul className='grid-cards' style={{ listStyle: 'none', padding: 0, margin: 0 }}>
+          {SELECTED_ZIPS.map((z) => (
+            <li key={z.code} className='card-editorial p-6 flex flex-col'>
+              <p className='eyebrow font-mono'>{z.code}</p>
+              <h3 className='mt-2 text-lg font-semibold'>{z.title}</h3>
+              <p className='mt-2 text-sm text-secondary flex-1'>{z.about}</p>
+              <div className='mt-4'>
+                <Source href={z.href}>Read specification</Source>
+              </div>
+            </li>
+          ))}
+        </ul>
+        <p className='mt-6'>
+          <a href='https://zips.zoo.ngo' target='_blank' rel='noopener noreferrer' className='action'>
+            Read all {corpus.proposals} proposals at zips.zoo.ngo
+            <Away />
+          </a>
+        </p>
       </Band>
 
       <Band
@@ -80,9 +144,24 @@ export default function Research() {
           </>
         }
       >
-        <p>
+        <div className='artifact-row' style={{ marginTop: 0, ['--hue']: 'var(--blue)' } as React.CSSProperties}>
+          {SELECTED_PROOFS.map((p) => (
+            <a
+              key={p.name}
+              href={p.href}
+              target='_blank'
+              rel='noopener noreferrer'
+              className='artifact'
+            >
+              <span className='artifact-code'>{p.code}</span>
+              <span>{p.name}</span>
+              <Away />
+            </a>
+          ))}
+        </div>
+        <p className='mt-6'>
           <a href='https://proofs.zoo.ngo' target='_blank' rel='noopener noreferrer' className='action'>
-            See the proofs at proofs.zoo.ngo
+            See all {corpus.proofs} proofs at proofs.zoo.ngo
             <Away />
           </a>
         </p>

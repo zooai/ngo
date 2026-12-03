@@ -47,8 +47,8 @@ const prompt = (c: Counts) =>
 
 const OPENERS = [
   'Why are beluga calves born grey?',
-  'What does Zoo Labs research?',
-  'How do scientists tell whales apart?',
+  'What is Proof of AI (PoAI)?',
+  'What open research does Zoo publish?',
 ];
 
 /**
