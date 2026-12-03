@@ -1633,6 +1633,8 @@ select {
 
 .dossier {
   background: #ffffff;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 700px;
   border: 1px solid var(--border);
   border-radius: var(--radius-xl);
   box-shadow: var(--shadow-sm);
@@ -1670,7 +1672,7 @@ select {
 }
 
 .dossier-num {
-  font-family: var(--font-mono);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   font-size: var(--text-sm);
   font-weight: var(--weight-semibold);
   font-variant-numeric: tabular-nums;
@@ -1734,7 +1736,7 @@ select {
 }
 
 .artifact-code {
-  font-family: var(--font-mono);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   font-size: 0.72rem;
   font-weight: var(--weight-semibold);
   color: var(--hue);
