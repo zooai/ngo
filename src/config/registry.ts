@@ -40,7 +40,7 @@ export const SECTIONS: Section[] = [
     label: 'Research',
     href: '/research',
     items: [
-      { label: 'Research areas', href: '/research', note: 'What the papers are about, by area' },
+      { label: 'Research areas', href: '/research', note: 'AI, blockchain, cryptography & conservation' },
       {
         label: `Papers (${CORPUS.papers})`,
         href: 'https://papers.zoo.ngo',
@@ -80,7 +80,7 @@ export const SECTIONS: Section[] = [
     items: [
       { label: 'Conservation science', href: '/conservation', note: 'AI for monitoring and protecting wildlife' },
       { label: 'Education', href: '/education', note: 'Blue, and learning with open models' },
-      { label: 'Open infrastructure', href: '/infrastructure', note: 'The tools the research runs on' },
+      { label: 'Open infrastructure', href: '/infrastructure', note: 'Gym, formal proofs, ZIPs & open tools' },
     ],
   },
   { label: 'Impact', href: '/impact' },
@@ -90,7 +90,7 @@ export const SECTIONS: Section[] = [
     label: 'Foundation',
     href: '/about',
     items: [
-      { label: 'About', href: '/about', note: 'Who we are and why we exist' },
+      { label: 'About', href: '/about', note: '501(c)(3) status, mission and scope' },
       { label: 'Contact', href: '/contact', note: 'Reach the right desk' },
     ],
   },

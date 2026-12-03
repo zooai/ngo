@@ -20,7 +20,7 @@ export default function Research() {
     <Page
       title='Research'
       eyebrow='Open research'
-      description='Papers, proposals, formal proofs and models published by Zoo Labs Foundation, grouped by research area.'
+      description='Open-source nonprofit research in AI, blockchain systems, cryptography, formal verification, and conservation science published by Zoo Labs Foundation.'
       lede={
         <>
           Everything below is published in the open, as source you can read. Each area lists a selection of papers, each linked to its own source, and what the
@@ -32,7 +32,7 @@ export default function Research() {
         title='Papers'
         intro={
           <>
-            {corpus.papers} papers are published as LaTeX source in a public repository. These are a selection, grouped by area.{' '}
+            {corpus.papers} papers are published as LaTeX source in a public repository — covering artificial intelligence, blockchain consensus, post-quantum cryptography, zero-knowledge and homomorphic encryption designs, and conservation science. Below is a selection of research-only papers grouped by area.{' '}
             <a href={WHERE.papers} target='_blank' rel='noopener noreferrer'>
               Browse all papers
             </a>{' '}
@@ -60,7 +60,7 @@ export default function Research() {
         title='Proposals'
         intro={
           <>
-            Zoo Improvement Proposals are numbered specifications, each a file in a public repository. {corpus.proposals} are published.
+            Zoo Improvement Proposals (ZIPs) are numbered open specifications covering AI systems, blockchain architecture, cryptographic standards, data commons, and open research processes. {corpus.proposals} are published.
           </>
         }
       >
@@ -75,7 +75,7 @@ export default function Research() {
         title='Formal proofs'
         intro={
           <>
-            Machine-checked proofs: {corpus.proofs} source files are listed at proofs.zoo.ngo. A checked proof shows that a
+            Machine-checked Lean 4 proofs and Halmos symbolic tests — covering Proof of AI consensus, Decentralized Semantic Optimization, Data Commons access, and wildlife AI models: {corpus.proofs} source files are listed at proofs.zoo.ngo. A checked proof shows that a
             stated property follows from a stated specification, and says nothing about whether the specification is the right one.
           </>
         }
