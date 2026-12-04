@@ -6,15 +6,6 @@ const ModelViewer = dynamic(() => import("@/components/ModelViewer"), {
 });
 import animals from "@/components/animals/animals.json";
 
-/**
- * The models, one at a time.
- *
- * The slider was sized by `w-1/2 max-md:w-full aspect-square` and the model
- * inside it by `aspect-square` again — none of which the stylesheet answers, so
- * nothing held a shape and a viewer that failed to paint left a hole. It sits
- * on a `.plate` now, which keeps its ratio and its ground whether or not WebGL
- * arrives, inside a measure that needs no breakpoint to halve itself.
- */
 function Carosuel() {
   const settings = {
     dots: true,
@@ -28,28 +19,23 @@ function Carosuel() {
   };
 
   return (
-    <section className='container' style={{ paddingBlock: 'var(--section-y-lg)' }}>
-        <p className='text-lg text-secondary md:text-center text-left'>3D Metaverse Animals</p>
+    <div className="Carousel bg-background text-center xl:px-52 lg:px-32 md:px-16 px-6 pt-32">
+        <p className='text-gray-300 text-lg md:text-center text-left'>3D Metaverse Animals</p>
         <h1 className='text-foreground md:text-center text-left md:text-3xl xl:text-6xl max-md:text-2xl mt-5 mb-8'>Emotional Intelligence with AI</h1>
-        <p className='text-secondary text-sm md:text-xl md:text-center text-left mx-auto pb-12' style={{ maxWidth: '58ch' }}>The future upgrades will have powers, allow them to speak with you, play with you and much more for you to decide!</p>
-        <div className='mx-auto mb-12' style={{ width: '100%', maxWidth: '32rem' }}>
-          <Slider {...settings}>
-            {animals.map((data, index) => (
-              <div key={index}>
-                <div className='plate' style={{ aspectRatio: '1 / 1', width: '100%' }}>
-                  <ModelViewer
-                    usdz={data.avatars[2].usdz}
-                    glb={data.avatars[2].glb}
-                  />
-                </div>
-              </div>
-            ))}
-          </Slider>
-        </div>
-        <div className='flex justify-center'>
-          <Link href='https://app.zoolabs.io/' className='action' data-fill>Digital</Link>
-        </div>
-    </section>
+        <p className='text-gray-300 text-sm md:text-center text-left xl:text-xl pb-16 xl:px-52 lg:px-32 md:px-16'>The future upgrades will have powers, allow them to speak with you, play with you and much more for you to decide!</p>
+        <Slider {...settings} className='w-1/2 max-md:w-full m-auto aspect-square mb-20'>
+          {animals.map((data, index) => (
+            <div key={index}>
+              <ModelViewer 
+                className='aspect-square'
+                usdz={data.avatars[2].usdz}
+                glb={data.avatars[2].glb}
+              />
+            </div>
+          ))}
+        </Slider>
+        <Link href='https://app.zoolabs.io/' className='bg-white m-auto text-black text-lg rounded-full px-6 py-2'>Digital</Link>
+    </div>
   );
 }
 

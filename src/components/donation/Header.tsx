@@ -1,87 +1,65 @@
-import React, { useState } from 'react';
-import Link from 'next/link';
-import { Bitcoin, HandCoins, RadioTower } from 'lucide-react';
-import Away from '@/components/Away';
+import React from 'react';
 
-/**
- * The ask.
- *
- * The three buttons were labelled with emoji — 💵 ₿ 📡 — which the site draws
- * nowhere else and which render as a different picture on every platform. They
- * are line icons from the set the home page already uses, at the size the home
- * page sets them.
- *
- * The film is a hippo shot against black. It sat in a square-cornered box with
- * a `bg-black/40` behind it, so the black of the footage met the paper at a
- * hard edge and read as a hole in the page. `.plate` is the site's answer to
- * "somewhere for a photograph to be": it rounds the corner, crops with
- * object-fit, and stands on deep water, so the dark in the film belongs to the
- * plate. If the file ever goes missing what is left is the plate, not a broken
- * player.
- */
-export default function Header() {
-  const [film, setFilm] = useState(true);
-
+function Header() {
   return (
-    <section className='container' style={{ paddingTop: 'var(--section-y-lg)' }}>
-      <div
-        style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
-          gap: 'var(--space-12)',
-          alignItems: 'center',
-        }}
-      >
-        <div>
-          <span className='pill eyebrow'>501(c)(3) non-profit &bull; EIN 88-3538992</span>
+    <section className="bg-background py-16 md:py-24 border-b border-white/10">
+      <div className="container mx-auto">
+        <div className="grid md:grid-cols-2 gap-12 items-center">
+          <div className="flex flex-col space-y-6">
+            <div className="inline-flex items-center gap-2">
+              <span className="badge badge-warm">Direct Wildlife Impact</span>
+              <span className="text-xs font-mono text-zinc-400">Zoo Labs 501(c)(3)</span>
+            </div>
 
-          <h1 className='mt-6'>Support sanctuaries, and the science.</h1>
+            <h1 className="text-4xl md:text-6xl font-bold tracking-tight text-white">
+              Support Wildlife Sanctuaries & Open Frontier Science
+            </h1>
 
-          <p className='mt-6 text-lg text-secondary' style={{ maxWidth: '46ch' }}>
-            We fund frontline animal care, wildlife reserve maintenance, anti-poaching field
-            equipment, and open-source foundation research. Every one of those is a thing you can go
-            and look at.
-          </p>
+            <p className="text-base md:text-lg text-secondary leading-relaxed">
+              We fund frontline animal care, wildlife reserve maintenance, anti-poaching field equipment, and open-source foundation research.
+            </p>
 
-          <div className='mt-8 flex flex-wrap gap-3'>
-            <a
-              href='https://www.paypal.biz/zoongo'
-              target='_blank'
-              rel='noopener noreferrer'
-              className='action'
-              data-fill
-              style={{ ['--fill']: 'var(--blue)' } as React.CSSProperties}
-            >
-              <HandCoins size={18} strokeWidth={1.75} aria-hidden />
-              Donate via PayPal
-              <Away />
-            </a>
-            <Link href='/donation/crypto' className='action'>
-              <Bitcoin size={18} strokeWidth={1.75} aria-hidden />
-              Donate crypto
-            </Link>
-            <Link href='/coin' className='action'>
-              <RadioTower size={18} strokeWidth={1.75} aria-hidden />
-              Sponsor a sensor node
-            </Link>
+            <div className="flex flex-wrap items-center gap-4 pt-2">
+              <a
+                href="https://www.paypal.biz/zoongo"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-primary px-6 py-3 rounded-full font-bold text-sm"
+              >
+                💵 Donate via PayPal
+              </a>
+              <a
+                href="/donation/crypto"
+                className="btn btn-secondary px-6 py-3 rounded-full font-bold text-sm"
+              >
+                ₿ Donate Crypto
+              </a>
+              <a
+                href="/coin"
+                className="btn btn-glass px-6 py-3 rounded-full font-bold text-sm"
+              >
+                📡 Sponsor Sensor Node &rarr;
+              </a>
+            </div>
           </div>
-        </div>
 
-        <div className='plate' style={{ aspectRatio: '1 / 1', width: '100%' }}>
-          {film && (
-            <video
-              autoPlay
-              loop
-              muted
-              playsInline
-              onError={() => setFilm(false)}
-              style={{ display: 'block', width: '100%', height: '100%', objectFit: 'cover' }}
-            >
-              <source src='/videos/pygmy_flower.mp4' type='video/mp4' />
-            </video>
-          )}
+          <div className="flex justify-center items-center">
+            <div className="relative rounded-3xl overflow-hidden border border-white/10 shadow-2xl bg-black/40 w-full max-w-xl">
+              <video
+                autoPlay
+                loop
+                muted
+                playsInline
+                className="w-full h-full object-cover"
+              >
+                <source src="/videos/pygmy_flower.mp4" type="video/mp4" />
+              </video>
+            </div>
+          </div>
         </div>
       </div>
     </section>
   );
 }
+
+export default Header;

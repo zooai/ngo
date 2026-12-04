@@ -1,26 +1,40 @@
-// @hanzo/ui ships the Next wrapper and it is the one way to configure this: it
-// discovers every installed `@hanzogui/*`, aliases `react-native` to the web
-// implementation, puts `.web.*` ahead of the default extensions, and supplies
-// the SVGR rule. Hand-rolling any of those is how `next dev` and `next build`
-// come to disagree about compiling.
-const withGui = require('@hanzo/ui/next');
-
 /** @type {import('next').NextConfig} */
-module.exports = withGui(
-  {
-    // Cloudflare Pages serves these as static files, so the build has to emit them.
-    output: 'export',
-    trailingSlash: true,
-    poweredByHeader: false,
-    reactStrictMode: true,
+const nextConfig = {
+  output: 'export',
+  poweredByHeader: false,
 
-    eslint: {
-      ignoreDuringBuilds: true,
-    },
+  // Required for GitHub Pages to serve dynamic routes correctly
+  trailingSlash: true,
 
-    images: {
-      unoptimized: true,
-    },
+  eslint: {
+    ignoreDuringBuilds: true,
   },
-  __dirname
-);
+
+  reactStrictMode: true,
+
+  // Disable image optimization for static export
+  images: {
+    unoptimized: true,
+  },
+
+  // SVGR
+  webpack(config) {
+    config.module.rules.push({
+      test: /\.svg$/i,
+      issuer: /\.[jt]sx?$/,
+      use: [
+        {
+          loader: '@svgr/webpack',
+          options: {
+            typescript: true,
+            icon: true,
+          },
+        },
+      ],
+    });
+
+    return config;
+  },
+};
+
+module.exports = nextConfig;

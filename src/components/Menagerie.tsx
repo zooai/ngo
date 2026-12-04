@@ -57,8 +57,8 @@ export default function Menagerie() {
     <figure style={{ margin: 0, width: '100%' }}>
       <div
         style={{
-          border: '2px solid var(--carbon)',
-          boxShadow: '6px 6px 0 0 var(--carbon)',
+          border: '2px solid var(--ink)',
+          boxShadow: '6px 6px 0 0 var(--ink)',
           background: 'var(--blue)',
           overflow: 'hidden',
         }}
@@ -89,19 +89,19 @@ export default function Menagerie() {
             alignItems: 'center',
             gap: '0.75rem',
             padding: '0.6rem 0.9rem',
-            borderTop: '2px solid var(--carbon)',
+            borderTop: '2px solid var(--ink)',
             background: hue,
-            color: blue ? '#fff' : 'var(--carbon)',
+            color: blue ? '#fff' : 'var(--ink)',
           }}
         >
-          <span style={{ fontSize: 'var(--text-sm)', fontWeight: 600 }}>
+          <span style={{ fontSize: '0.75rem', fontWeight: 800, letterSpacing: '0.14em', textTransform: 'uppercase' }}>
             {blue ? 'Blue, at the lab' : beast.name}
           </span>
           <span style={{ flex: 1 }} />
           {blue ? (
             <a
               href="https://zoolabs.io"
-              style={{ fontSize: 'var(--text-sm)', fontWeight: 600 }}
+              style={{ fontSize: '0.75rem', fontWeight: 800, letterSpacing: '0.14em', textTransform: 'uppercase', textDecoration: 'underline', textUnderlineOffset: 4 }}
             >
               Ask Blue ↗
             </a>
@@ -113,8 +113,8 @@ export default function Menagerie() {
                   style={{
                     width: 7,
                     height: 7,
-                    border: '1px solid var(--carbon)',
-                    background: i === at ? 'var(--carbon)' : 'transparent',
+                    border: '1px solid var(--ink)',
+                    background: i === at ? 'var(--ink)' : 'transparent',
                   }}
                 />
               ))}

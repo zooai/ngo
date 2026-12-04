@@ -8,14 +8,15 @@ import Campaign_Goal from '@/components/zoo-connect/Campaign_Goal';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import { Elements } from '@stripe/react-stripe-js';
-import { stripe } from '@/lib/stripe';
+import { loadStripe } from '@stripe/stripe-js';
 
 export default function ZooConnect() {
+  const stripePromise = loadStripe(process.env.NEXT_PUBLIC_STRIPE_PUBLIC_KEY || '');
   return (
     <Layout>
         <Seo />
         <Navbar />
-        <Elements stripe={stripe}>
+        <Elements stripe={stripePromise}>
           <Header />
         </Elements>
         <Fundraiser />

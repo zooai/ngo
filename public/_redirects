@@ -1,0 +1,2 @@
+https://research.zoo.ngo/ /research 302
+https://research.zoo.ngo/* /research/:splat 200

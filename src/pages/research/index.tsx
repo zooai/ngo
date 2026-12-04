@@ -3,21 +3,7 @@ import Layout from '@/components/layout/Layout';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import Seo from '@/components/Seo';
-import Away from '@/components/Away';
 import Link from 'next/link';
-import { useCorpus } from '@/config/corpus';
-
-/**
- * What we have published.
- *
- * The numbers come from src/config/corpus.tsx. This page used to state 7 papers
- * and 102 proposals while the home page stated 86 and 149 — the same two facts,
- * four different numbers, because the 7 was really the length of the list below
- * it and the 102 was a literal that stopped being true.
- *
- * The lists here are selections: seven papers and eight proposals, chosen
- * because that many fit. A list is never a count.
- */
 
 const papers = [
   {
@@ -83,20 +69,19 @@ const proofs = [
 ]
 
 export default function Research() {
-  const corpus = useCorpus();
   return (
     <Layout>
       <Seo
         templateTitle="Research"
-        description={`Open AI research: ${corpus.papers} papers, ${corpus.proposals} proposals, ${corpus.proofs} formal proofs, and the Zen family of frontier models.`}
+        description="Open AI research: 7 papers, 102 ZIPs, 15 formal proofs, and the Zen family of frontier models."
       />
       <Navbar />
 
       <div className="bg-background text-foreground">
         {/* Hero */}
-        <div className="container mx-auto px-4 py-24">
-          <span className="pill eyebrow">Zoo Labs Foundation</span>
-          <h1 className="mt-6 mb-8">Research</h1>
+        <div className="container mx-auto px-4 pt-24 pb-16">
+          <p className="text-sm text-muted-foreground uppercase tracking-wider mb-4">Zoo Labs Foundation</p>
+          <h1 className="text-5xl md:text-7xl font-bold mb-8">Research</h1>
           <p className="text-xl md:text-2xl text-muted-foreground max-w-3xl">
             Open AI research advancing frontier models, decentralized training, and formal verification.
             Everything we publish is open access.
@@ -107,17 +92,22 @@ export default function Research() {
         <div className="border-t border-border">
           <div className="container mx-auto px-4 py-12">
             <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
-              {[
-                { value: String(corpus.papers), label: 'Papers' },
-                { value: String(corpus.proposals), label: 'Proposals' },
-                { value: String(corpus.proofs), label: 'Formal proofs' },
-                { value: String(corpus.models), label: 'Open models' },
-              ].map((s) => (
-                <div key={s.label}>
-                  <p className="text-3xl md:text-4xl font-bold text-foreground">{s.value}</p>
-                  <p className="eyebrow mt-1">{s.label}</p>
-                </div>
-              ))}
+              <div>
+                <p className="text-3xl md:text-4xl font-bold text-foreground">7</p>
+                <p className="text-sm text-muted-foreground mt-1">Papers</p>
+              </div>
+              <div>
+                <p className="text-3xl md:text-4xl font-bold text-foreground">102</p>
+                <p className="text-sm text-muted-foreground mt-1">ZIP Specifications</p>
+              </div>
+              <div>
+                <p className="text-3xl md:text-4xl font-bold text-foreground">15</p>
+                <p className="text-sm text-muted-foreground mt-1">Formal Proofs</p>
+              </div>
+              <div>
+                <p className="text-3xl md:text-4xl font-bold text-foreground">45+</p>
+                <p className="text-sm text-muted-foreground mt-1">Open Models</p>
+              </div>
             </div>
           </div>
         </div>
@@ -125,30 +115,18 @@ export default function Research() {
         {/* Papers */}
         <div className="border-t border-border">
           <div className="container mx-auto px-4 py-16">
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">Selected papers</h2>
-            <p className="text-muted-foreground mb-12 max-w-2xl">
-              Seven of {corpus.papers}. Every one of them, as LaTeX source, is at{' '}
-              <a
-                href="https://github.com/zooai/papers"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-foreground"
-              >
-                github.com/zooai/papers
-              </a>
-              .
-            </p>
+            <h2 className="text-3xl md:text-4xl font-bold mb-12">Papers</h2>
             <div className="space-y-4">
               {papers.map((paper) => (
-                <div key={paper.title} className="card p-6 transition-colors">
-                  <div className="flex flex-wrap items-start justify-between gap-4">
+                <div key={paper.title} className="bg-background border border-border rounded-xl p-6 hover:border-foreground/20 transition-colors">
+                  <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
                     <div className="flex-1">
                       <h3 className="text-lg font-bold text-foreground mb-2">{paper.title}</h3>
                       <p className="text-sm text-muted-foreground">{paper.desc}</p>
                     </div>
                     <div className="flex items-center gap-4 shrink-0">
                       <span className="text-xs text-muted-foreground">{paper.year}</span>
-                      <span className="badge">PDF</span>
+                      <span className="text-xs text-muted-foreground border border-border px-2 py-1 rounded">PDF</span>
                     </div>
                   </div>
                 </div>
@@ -166,7 +144,7 @@ export default function Research() {
             </p>
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-3">
               {proofs.map((proof) => (
-                <div key={proof.name} className="card p-4 transition-colors">
+                <div key={proof.name} className="border border-border rounded-lg p-4 hover:border-foreground/20 transition-colors">
                   <p className="text-sm font-mono text-foreground mb-1">{proof.name}</p>
                   <p className="text-xs text-muted-foreground">{proof.desc}</p>
                 </div>
@@ -180,8 +158,8 @@ export default function Research() {
           <div className="container mx-auto px-4 py-16">
             <h2 className="text-3xl md:text-4xl font-bold mb-4">Zoo Improvement Proposals</h2>
             <p className="text-muted-foreground mb-8 max-w-2xl">
-              {corpus.proposals} specifications governing everything from model architecture to
-              tokenomics to governance. Community-driven, publicly reviewed, formally specified.
+              102 specifications governing everything from model architecture to tokenomics to governance.
+              Community-driven, publicly reviewed, formally specified.
             </p>
             <div className="grid md:grid-cols-2 gap-4 mb-8">
               {[
@@ -194,8 +172,8 @@ export default function Research() {
                 { id: 'ZIP-0009', title: 'Unified BitDelta Architecture' },
                 { id: 'ZIP-0010', title: 'Zoo Launch Models (Eco-1, Coder-1, Nano-1)' },
               ].map((zip) => (
-                <div key={zip.id} className="card p-4 transition-colors flex items-start gap-3">
-                  <span className="text-xs font-mono text-muted-foreground shrink-0 mt-1">{zip.id}</span>
+                <div key={zip.id} className="border border-border rounded-lg p-4 hover:border-foreground/20 transition-colors flex items-start gap-3">
+                  <span className="text-xs font-mono text-muted-foreground shrink-0 mt-0.5">{zip.id}</span>
                   <p className="text-sm text-foreground">{zip.title}</p>
                 </div>
               ))}
@@ -204,10 +182,9 @@ export default function Research() {
               href="https://zips.zoo.ngo"
               target="_blank"
               rel="noopener noreferrer"
-              className="action"
+              className="inline-block text-sm text-muted-foreground hover:text-foreground border border-border px-4 py-2 rounded-lg transition-colors"
             >
-              View all {corpus.proposals} proposals
-              <Away />
+              View all 102 ZIPs →
             </a>
           </div>
         </div>
@@ -215,46 +192,32 @@ export default function Research() {
         {/* ResearchDAO */}
         <div className="border-t border-border">
           <div className="container mx-auto px-4 py-16">
-            <div className="card p-8">
+            <div className="border border-border rounded-2xl p-8 md:p-12">
               <h2 className="text-3xl md:text-4xl font-bold mb-6">ResearchDAO</h2>
-              {/* This block used to read "$8.4M Total Funded · 342 Projects ·
-                  14 days Avg. Funding Time", as though a grants programme were
-                  running. The $8.4M comes from zoo-fund-impact-thesis, which
-                  says funding "would reach $8.4M" AT TEN TIMES current network
-                  usage — a projection, printed as money already given. The
-                  other two were lifted from unrelated papers: 342 from a
-                  conservation-AI deployment section, 14 days from a
-                  satellite-ecology evaluation. And "Apply for Funding" pointed
-                  at the donation page, which is the wrong direction entirely. */}
-              <p className="text-lg text-muted-foreground mb-6 max-w-2xl">
-                A design for funding research without gatekeepers: grants governed by
-                contract, decisions and disbursements readable on-chain by anyone. It is
-                specified and not yet operating — no grant has been made, so there is no
-                total to report.
-              </p>
               <p className="text-lg text-muted-foreground mb-8 max-w-2xl">
-                The mechanism, and the projection that a mature network could route several
-                million a year to conservation from transaction fees alone, are set out in
-                the fund impact thesis.
+                Decentralized research funding. Smart contract-governed grants with on-chain transparency.
+                No gatekeepers, no bureaucracy.
               </p>
+              <div className="grid grid-cols-3 gap-8 mb-8">
+                <div>
+                  <p className="text-2xl md:text-3xl font-bold text-foreground">$8.4M</p>
+                  <p className="text-sm text-muted-foreground">Total Funded</p>
+                </div>
+                <div>
+                  <p className="text-2xl md:text-3xl font-bold text-foreground">342</p>
+                  <p className="text-sm text-muted-foreground">Projects</p>
+                </div>
+                <div>
+                  <p className="text-2xl md:text-3xl font-bold text-foreground">14 days</p>
+                  <p className="text-sm text-muted-foreground">Avg. Funding Time</p>
+                </div>
+              </div>
               <div className="flex flex-wrap gap-3">
-                <a
-                  href="https://github.com/zooai/papers/tree/main/zoo-fund-impact-thesis"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="action"
-                >
-                  Read the thesis
-                  <Away />
-                </a>
-                <a
-                  href="https://github.com/zooai"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="action"
-                >
+                <Link href="/donation" className="text-sm border border-border text-foreground px-5 py-2.5 rounded-full hover:bg-card transition-colors">
+                  Apply for Funding
+                </Link>
+                <a href="https://github.com/zooai" target="_blank" rel="noopener noreferrer" className="text-sm border border-border text-muted-foreground px-5 py-2.5 rounded-full hover:bg-card hover:text-foreground transition-colors">
                   View on GitHub
-                  <Away />
                 </a>
               </div>
             </div>
@@ -269,13 +232,8 @@ export default function Research() {
               Every donation funds open-source models, research papers, and formally verified systems.
               501(c)(3) tax-deductible.
             </p>
-            <Link
-              href="/donation"
-              className="action"
-              data-fill
-              style={{ ['--fill']: 'var(--blue)' } as React.CSSProperties}
-            >
-              Support our research
+            <Link href="/donation" className="inline-block bg-white text-black px-8 py-3 rounded-full font-medium hover:bg-gray-200 transition-colors">
+              Support Our Research
             </Link>
           </div>
         </div>

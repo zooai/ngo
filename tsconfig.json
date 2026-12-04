@@ -35,10 +35,8 @@
     "src/components/Globe.js"
   ],
   "exclude": [
-    "node_modules",
-    "src/**/__tests__/*"
+    "node_modules"
   ],
-
   "moduleResolution": [
     "node_modules",
     ".next",
