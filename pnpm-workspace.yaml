@@ -1,3 +1,5 @@
+packages:
+  - "."
 # This repo is its own pnpm root. Two things depend on that being stated.
 #
 # `scripts/gui-css.mjs` bundles src/lib/gui.ts with esbuild before every build,
