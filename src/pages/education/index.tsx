@@ -3,19 +3,18 @@ import Link from 'next/link';
 import Page, { Band, List, Source } from '@/components/Page';
 import Portal from '@/components/Portal';
 import PaperList from '@/components/research/PaperList';
-import { paper } from '@/config/cited';
+import { educationPapers } from '@/config/papers';
 import { WHERE } from '@/config/sources';
 
 /**
  * Blue and learning. How Blue works is stated as LLM.md documents it and as
- * Portal.tsx instructs it; nothing here says how many people use it. The one
- * paper is chosen because its abstract describes a method and nothing else:
- * no deployment, partner, user or token claims.
+ * Portal.tsx instructs it; nothing here says how many people use it. Education
+ * papers are read dynamically from `papers.json`.
  */
 
-const PAPERS = [paper('zoo-avatar-tutors')];
-
 export default function Education() {
+  const papers = educationPapers();
+
   return (
     <Page
       title='Blue and learning'
@@ -52,16 +51,16 @@ export default function Education() {
         title='Research on learning'
         intro={
           <>
-            One paper from{' '}
+            Papers from{' '}
             <a href={WHERE.papers} target='_blank' rel='noopener noreferrer'>
-              our papers repository
+              papers.zoo.ngo
             </a>{' '}
-            describes a method for teaching with AI tutors. We make no claim here about how many people have used it or
-            what they learned; see <Link href='/impact'>impact</Link>.
+            exploring educational AI and citizen-science learning. We make no claim here about how many people have used
+            them or what they learned; see <Link href='/impact'>impact</Link>.
           </>
         }
       >
-        <PaperList papers={PAPERS} />
+        <PaperList papers={papers} />
       </Band>
 
       <Band

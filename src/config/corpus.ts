@@ -1,12 +1,14 @@
+import { PAPERS } from './papers';
 import record from './published.json';
 import type { Published } from './sources';
 
 /**
  * How much Zoo Labs has published, as counts.
  *
- * A count is the length of a list in `published.json` — every paper, proposal,
- * model and proof by name, as `src/config/sources.ts` reads them — so no number
- * on the site is typed, and no number can disagree with the list it counts.
+ * Papers are counted from the canonical `papers.json` index synced at build
+ * time (`scripts/sync-papers.mjs`). Proposals, models and proofs are counted
+ * from `published.json` (`scripts/published.mjs`). No number on the site is
+ * typed by hand, and no number can disagree with the list it counts.
  *
  * A page states a count by reading `useCorpus()`. It never learns where the
  * count came from, and a list on a page is still a SELECTION, never a count.
@@ -19,7 +21,7 @@ export type Counts = { papers: number; proposals: number; models: number; proofs
 export const PUBLISHED: Published = record;
 
 const tally = (p: Published): Counts => ({
-  papers: p.papers.length,
+  papers: PAPERS.length,
   proposals: p.proposals.length,
   models: p.models.length,
   proofs: p.proofs.length,

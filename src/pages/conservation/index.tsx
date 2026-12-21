@@ -2,8 +2,8 @@ import React from 'react';
 import Link from 'next/link';
 import Page, { Band, Source } from '@/components/Page';
 import PaperList from '@/components/research/PaperList';
-import { paper } from '@/config/cited';
 import SpeciesPlates, { type Species } from '@/components/programs/SpeciesPlates';
+import { conservationPapers } from '@/config/papers';
 import { WHERE } from '@/config/sources';
 import { useCorpus } from '@/config/corpus';
 import { CONTACT } from '@/config/foundation';
@@ -11,12 +11,10 @@ import { CONTACT } from '@/config/foundation';
 const research = CONTACT.find((c) => c.address.startsWith('research@'))!;
 
 /**
- * Conservation science. Each card says what a paper is ABOUT, read from its
- * abstract; none repeats a result the paper reports, and none is a claim about
- * anything the foundation has done in the field, because it has done none.
+ * Conservation science. Papers are selected dynamically from the synced
+ * `papers.json` catalog; none repeats a result as a claim about field work
+ * the foundation has not run.
  */
-
-const PAPERS = [paper('zoo-conservation-ai'), paper('zoo-species-classification'), paper('zoo-habitat-modeling'), paper('zoo-federated-wildlife')];
 
 const SPECIES: Species[] = [
   { src: '/images/web/tiger.jpg', name: 'Tiger' },
@@ -30,6 +28,8 @@ const SPECIES: Species[] = [
 
 export default function Conservation() {
   const { papers } = useCorpus();
+  const list = conservationPapers();
+
   return (
     <Page
       title='Conservation science'
@@ -59,15 +59,15 @@ export default function Conservation() {
         title='The research'
         intro={
           <>
-            A selection from the {papers} papers published at{' '}
+            Conservation AI papers indexed from the {papers} papers at{' '}
             <a href={WHERE.papers} target='_blank' rel='noopener noreferrer'>
-              github.com/zoo-apps/papers
+              papers.zoo.ngo
             </a>
-            . Each card says what the paper is about; its results are the authors’ to state, in the paper.
+            . Each card summarises what the paper studies; its results are the authors’ to state, in the paper.
           </>
         }
       >
-        <PaperList papers={PAPERS} />
+        <PaperList papers={list} />
       </Band>
 
       <Band

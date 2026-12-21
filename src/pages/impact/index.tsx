@@ -36,8 +36,8 @@ const EVIDENCE = [
 export default function Impact() {
   const corpus = useCorpus();
   const rows: { count: number; what: string; href: string; where: string }[] = [
-    { count: corpus.papers, what: 'papers', href: WHERE.papers, where: 'github.com/zoo-apps/papers' },
-    { count: corpus.proposals, what: 'improvement proposals', href: WHERE.proposals, where: 'github.com/zoo-apps/ZIPs' },
+    { count: corpus.papers, what: 'papers', href: WHERE.papers, where: 'papers.zoo.ngo' },
+    { count: corpus.proposals, what: 'improvement proposals', href: WHERE.proposals, where: 'zips.zoo.ngo' },
     { count: corpus.models, what: 'open models', href: WHERE.models, where: 'huggingface.co/zenlm' },
     { count: corpus.proofs, what: 'machine-checked proofs', href: WHERE.proofs, where: 'proofs.zoo.ngo' },
   ];

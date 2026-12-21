@@ -19,7 +19,8 @@ import Portal from '@/components/Portal';
 import { Source } from '@/components/Page';
 import { useCorpus } from '@/config/corpus';
 import { ENTITY, SEPARATION } from '@/config/foundation';
-import { paperUrl, WHERE } from '@/config/sources';
+import { ECOSYSTEM_LINKS, paperById, paperHref } from '@/config/papers';
+import { WHERE } from '@/config/sources';
 
 /**
  * Every number on this page is the length of a list the foundation published,
@@ -132,7 +133,8 @@ export default function Home() {
         { code: 'Lean 4', label: 'DSO.lean', href: `${PROOF_BASE}lean/Governance/DSO.lean`, away: true },
         { code: 'ZIP-0418', label: 'Hamiltonian LLMs', href: `${ZIP_BASE}zip-0418-hamiltonian-large-language-models.md`, away: true },
         { code: 'ZIP-0427', label: 'BitDelta', href: `${ZIP_BASE}zip-0427-bitdelta-model-compression.md`, away: true },
-        { code: 'Paper', label: 'Hamiltonian LLM', href: paperUrl('zoo-hamiltonian-llm'), away: true },
+        { code: 'Paper', label: 'Hamiltonian LLM', href: paperById('zoo-hamiltonian-llm') ? paperHref(paperById('zoo-hamiltonian-llm')!) : WHERE.papers, away: true },
+        { code: 'Papers', label: 'ZenLM series', href: '/research/#zen-models' },
         { code: 'Models', label: `${corpus.models} Zen repos`, href: '/models' },
         { code: 'Code', label: 'Gym (Apache-2.0)', href: 'https://github.com/zooai/gym', away: true },
       ],
@@ -175,10 +177,10 @@ export default function Home() {
       hue: 'var(--green)',
       summary: `Open machine-learning research for camera-trap population monitoring, few-shot species classification, climate habitat modelling, and differentially private federated wildlife analysis — alongside Blue, our interactive beluga marine-science tutor, and ${corpus.papers} open LaTeX papers at papers.zoo.ngo.`,
       artifacts: [
-        { code: 'Paper', label: 'Conservation AI', href: paperUrl('zoo-conservation-ai'), away: true },
+        { code: 'Paper', label: 'Conservation AI', href: paperById('conservation-ai') ? paperHref(paperById('conservation-ai')!) : WHERE.papers, away: true },
         { code: 'Lean 4', label: 'FederatedWildlife.lean', href: `${PROOF_BASE}lean/AI/FederatedWildlife.lean`, away: true },
         { code: 'Lean 4', label: 'SpeciesClassification.lean', href: `${PROOF_BASE}lean/AI/SpeciesClassification.lean`, away: true },
-        { code: 'Paper', label: 'Avatar Tutors', href: paperUrl('zoo-avatar-tutors'), away: true },
+        { code: 'Paper', label: 'Educational AI', href: paperById('educational-ai') ? paperHref(paperById('educational-ai')!) : WHERE.papers, away: true },
         { code: 'Program', label: 'Conservation science', href: '/conservation' },
         { code: 'Program', label: 'Learn with Blue', href: '/education' },
       ],
@@ -186,10 +188,9 @@ export default function Home() {
   ];
 
   const ARCHIVES = [
-    { label: 'papers.zoo.ngo', detail: `${corpus.papers} LaTeX papers`, href: 'https://papers.zoo.ngo' },
-    { label: 'zips.zoo.ngo', detail: `${corpus.proposals} open proposals`, href: 'https://zips.zoo.ngo' },
-    { label: 'proofs.zoo.ngo', detail: `${corpus.proofs} formal proofs`, href: 'https://proofs.zoo.ngo' },
-    { label: 'huggingface.co/zenlm', detail: `${corpus.models} Zen open models`, href: 'https://huggingface.co/zenlm' },
+    ...ECOSYSTEM_LINKS.map((item) => ({ label: item.label, detail: item.detail, href: item.href })),
+    { label: 'proofs.zoo.ngo', detail: `${corpus.proofs} formal proofs`, href: WHERE.proofs },
+    { label: 'huggingface.co/zenlm', detail: `${corpus.models} Zen open models`, href: WHERE.models },
     { label: 'github.com/zooai', detail: 'Open-source repositories', href: 'https://github.com/zooai' },
   ];
 
