@@ -9,16 +9,22 @@ zoo.ngo holds no session and has no sign-in: it is a static export with no
 nowhere and were deleted; a reader signed in at zoolabs.id sees the page a
 stranger sees.
 
-## What we have published — `src/config/sources.ts`, `published.json`
+## What we have published — `scripts/sync-papers.mjs`, `src/config/papers.json`, `src/config/sources.ts`, `published.json`
 
-Every paper, proposal, model and proof, by name, is read from where it is
-published by the rules in `src/config/sources.ts` (pure TypeScript: the build
-script and the tests import the same rules). `scripts/published.mjs`
-runs them once per build, before Next, and writes `src/config/published.json`.
+Every research paper is synced dynamically at build time from the canonical
+`papers.json` index by `scripts/sync-papers.mjs` (wired into `prebuild`, `dev`,
+and `typecheck`): primary `https://papers.zoo.ngo/papers.json` with fallback to
+`https://zoo-apps-papers.hanzo.app/papers.json` and the committed snapshot at
+`src/config/papers.json`. Zero hardcoded paper arrays exist in the codebase.
+
+Every proposal, model and proof, by name, is read from where it is published by
+the rules in `src/config/sources.ts` (pure TypeScript: the build script and the
+tests import the same rules). `scripts/published.mjs` runs them once per build,
+before Next, and writes `src/config/published.json`.
 
 | List | Source | Rule |
 |---|---|---|
-| `papers` | `api.github.com/repos/zoo-apps/papers/git/trees/main?recursive=1` | directories holding `<name>/<name>.tex` |
+| `papers` | `papers.zoo.ngo/papers.json` (fallback `zoo-apps-papers.hanzo.app/papers.json`) | canonical paper index (`src/config/papers.json`, 67 papers across 6 pillars) |
 | `proposals` | `api.github.com/repos/zoo-apps/ZIPs/git/trees/main:ZIPs` | files matching `zip-<number>-*.md` |
 | `models` | `huggingface.co/api/models?author=zenlm&full=true` | one per repository, with task, licence and base model from its tags |
 | `proofs` | `proofs.zoo.ngo` | one per source file the page links into `github.com/zooai/proofs` |
@@ -47,9 +53,9 @@ in `Page` / `Band` / `Source` / `List` (`src/components/Page.tsx`).
 | Route | Holds | From |
 |---|---|---|
 | `/` | Blue's hero, four programs, activity counts with sources | `useCorpus()`, `WHERE` |
-| `/research` | papers by area, proposals and proofs counts | `cited.ts`, `areas.ts` |
-| `/models` | every zenlm repository by family: task, licence, base model | `PUBLISHED.models` |
-| `/conservation`, `/education`, `/infrastructure`, `/programs` | the four programs | `cited.ts`, repos' READMEs and LICENSEs |
+| `/research` | all papers dynamically grouped by pillar, proposals, proofs, and cross-ecosystem archives | `papers.ts`, `areas.ts` |
+| `/models` | every zenlm repository by family plus ZenLM model papers | `PUBLISHED.models`, `papers.ts` |
+| `/conservation`, `/education`, `/infrastructure`, `/programs` | the four programs | `papers.ts`, repos' READMEs and LICENSEs |
 | `/impact` | activity, and documented outcomes (none yet), kept apart | `useCorpus()`, `RECORDS` |
 | `/governance`, `/transparency` | entity facts, records that exist and do not | `foundation.ts` |
 | `/donate`, `/contact` | giving channels, separation statement, addresses | `foundation.ts` |
@@ -59,14 +65,13 @@ a public Form 990), `/annual-reports` (none published), `/grants` (no grant
 made or received on record). `/transparency` lists them as not yet published.
 `/ai`, `/donation`, `/donation/crypto`, `/blog` are redirect pages.
 
-## What the site may cite — `src/config/cited.ts`
+## Dynamic paper catalog — `src/config/papers.ts`
 
-The papers repository holds token whitepapers, a DAO treasury, NFT markets,
-securities positioning and abstracts reporting field deployments, users and
-partners nobody has evidenced. A paper is cited only when its abstract is
-research and only research. `CITED` is the one list and the one place a
-paper's exact title and description are written; `paper(id)` lists one. The
-unit tests fail on any paper a page names that is not on it.
+All papers, research pillars, and cross-ecosystem archive links (`papers.zoo.ngo`,
+`zips.zoo.ngo`, `papers.hanzo.ai`, `hips.hanzo.ai`, `papers.lux.network`,
+`lps.lux.network`) are read dynamically from `src/config/papers.json`. The unit
+tests verify schema integrity, unique IDs, complete pillar coverage, and all
+cross-ecosystem links.
 
 Never on the site: that Zoo owns Hanzo AI Inc., controls a network treasury
 or assets, stewards a protocol, guarantees token holders, that tokens or a

@@ -2,7 +2,15 @@ import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { expect, test } from '@playwright/test';
 import published from '../../src/config/published.json';
-import { CITED } from '../../src/config/cited';
+import {
+  conservationPapers,
+  ECOSYSTEM_LINKS,
+  educationPapers,
+  PAPERS,
+  PAPERS_CATALOG,
+  PILLARS,
+  zenPapers,
+} from '../../src/config/papers';
 import { SEPARATION } from '../../src/config/foundation';
 import { currentOf, SECTIONS } from '../../src/config/registry';
 
@@ -16,7 +24,10 @@ const files = (dir: string): string[] =>
     return statSync(path).isDirectory() ? files(path) : /\.(tsx?|json)$/.test(name) ? [path] : [];
   });
 
-const SOURCE = [...files('src').filter((f) => !f.endsWith('published.json')), 'public/llms.txt'];
+const SOURCE = [
+  ...files('src').filter((f) => !f.endsWith('published.json') && !f.endsWith('papers.json')),
+  'public/llms.txt',
+];
 const text = SOURCE.map((f) => [f, readFileSync(f, 'utf8')] as const);
 
 /** The page file that answers a route: src/pages/x/index.tsx answers /x/. */
@@ -38,20 +49,48 @@ const routeExists = (href: string): boolean => {
   return !moved;
 };
 
-test('every paper the site names is a paper in zoo-apps/papers', () => {
-  const named = new Set<string>();
-  for (const [, body] of text) {
-    for (const m of body.matchAll(/paper(?:Url)?\s*[:(]\s*['"]([a-z0-9-]+)['"]/g)) named.add(m[1]);
-    for (const m of body.matchAll(/zoo-apps\/papers\/tree\/main\/([a-z0-9-]+)/g)) named.add(m[1]);
+test('the synced papers.json catalog is complete, valid, and self-consistent', () => {
+  expect(PAPERS.length).toBeGreaterThanOrEqual(67);
+  expect(PAPERS_CATALOG.count).toBe(PAPERS.length);
+  const ids = PAPERS.map((p) => p.id);
+  expect(new Set(ids).size).toBe(ids.length);
+
+  const pillarIds = new Set(PILLARS.map((p) => p.id));
+  for (const p of PAPERS) {
+    expect(pillarIds.has(p.pillar), `${p.id} has unknown pillar ${p.pillar}`).toBe(true);
+    expect(p.title.trim().length, `${p.id} missing title`).toBeGreaterThan(0);
+    expect(p.url, `${p.id} url`).toMatch(/^https:\/\/papers\.zoo\.ngo\//);
   }
-  const missing = [...named].filter((id) => !published.papers.includes(id));
-  expect(missing).toEqual([]);
-  // …and is one the site may cite (src/config/cited.ts says why the rest are not).
-  expect([...named].filter((id) => !(id in CITED))).toEqual([]);
+  const pillarSum = PILLARS.reduce((sum, p) => sum + p.count, 0);
+  expect(pillarSum).toBe(PAPERS.length);
 });
 
-test('every citable paper is a paper', () => {
-  expect(Object.keys(CITED).filter((id) => !published.papers.includes(id))).toEqual([]);
+test('every paper id referenced in source code exists in the synced papers.json catalog', () => {
+  const valid = new Set(PAPERS.map((p) => p.id));
+  const named = new Set<string>();
+  for (const [, body] of text) {
+    for (const m of body.matchAll(/paperById\s*\(\s*['"]([a-z0-9-]+)['"]\s*\)/g)) named.add(m[1]);
+    for (const m of body.matchAll(/paperUrl\s*\(\s*['"]([a-z0-9-]+)['"]\s*\)/g)) named.add(m[1]);
+  }
+  const missing = [...named].filter((id) => !valid.has(id));
+  expect(missing).toEqual([]);
+  expect(conservationPapers().length).toBeGreaterThan(0);
+  expect(educationPapers().length).toBeGreaterThan(0);
+  expect(zenPapers().length).toBeGreaterThan(0);
+});
+
+test('all six canonical cross-ecosystem research and proposal archives are linked', () => {
+  const hrefs = new Set(ECOSYSTEM_LINKS.map((l) => l.href.replace(/\/$/, '')));
+  for (const expected of [
+    'https://papers.zoo.ngo',
+    'https://zips.zoo.ngo',
+    'https://papers.hanzo.ai',
+    'https://hips.hanzo.ai',
+    'https://papers.lux.network',
+    'https://lps.lux.network',
+  ]) {
+    expect(hrefs.has(expected), `missing ecosystem link ${expected}`).toBe(true);
+  }
 });
 
 test('every model the site names is a repository under huggingface.co/zenlm', () => {

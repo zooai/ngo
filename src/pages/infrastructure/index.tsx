@@ -1,4 +1,5 @@
 import React from 'react';
+import Link from 'next/link';
 import Page, { Band, Source } from '@/components/Page';
 import Away from '@/components/Away';
 import { useCorpus } from '@/config/corpus';
@@ -97,13 +98,13 @@ export default function Infrastructure() {
           <>
             Read from them at build time: {corpus.papers} papers, {corpus.proposals} proposals, {corpus.proofs} proof files and {corpus.models} model
             repositories. These are counts of what has been published and say nothing about use or impact. See the{' '}
-            <a href='/research/'>
+            <Link href='/research'>
               research
-            </a>{' '}
+            </Link>{' '}
             and{' '}
-            <a href='/models/'>
+            <Link href='/models'>
               models
-            </a>{' '}
+            </Link>{' '}
             pages.
           </>
         }

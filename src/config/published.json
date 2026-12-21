@@ -125,6 +125,7 @@
     "zip-0036-zoo-dao-safe-and-foundation-ownership.md",
     "zip-0037-azorius-sub-dao-structure.md",
     "zip-0042-cross-ecosystem-interoperability-standard.md",
+    "zip-0043-joint-multi-client-conformance.md",
     "zip-0100-zoo-contract-registry.md",
     "zip-0101-conservation-bond-protocol.md",
     "zip-0102-impact-yield-vaults.md",
@@ -234,6 +235,10 @@
     "zip-0818-bridge-pq-only-profile.md",
     "zip-0819-governance-upgrade-keys.md",
     "zip-0820-contract-auth-via-zchain-proof.md",
+    "zip-0821-multi-client-protocol-interoperability-vm-abi-and-conformance.md",
+    "zip-0822-tri-network-co-validation-poai-and-pq-public-goods.md",
+    "zip-0823-unified-pq-quasar-ha-zapdb-and-production-standard.md",
+    "zip-0824-post-quantum-native-bitcoin-zbtc-p2qrh.md",
     "zip-0901-beluga-l3-thinking-chain-architecture.md",
     "zip-0902-proof-of-thought-receipts-on-zoo.md"
   ],
@@ -389,7 +394,7 @@
       "id": "zenlm/zen-family",
       "task": "text-generation",
       "license": "apache-2.0",
-      "base": "Qwen/Qwen3-8B",
+      "base": null,
       "created": "2025-09-25T22:13:12.000Z"
     },
     {
@@ -874,6 +879,139 @@
       "license": "apache-2.0",
       "base": null,
       "created": "2026-11-15T10:03:32.000Z"
+    },
+    {
+      "id": "zenlm/zen7-35b-a3b",
+      "task": "text-generation",
+      "license": "apache-2.0",
+      "base": null,
+      "created": "2026-12-08T00:09:15.000Z"
+    },
+    {
+      "id": "zenlm/zen7-35b-a3b-GGUF",
+      "task": "text-generation",
+      "license": "apache-2.0",
+      "base": null,
+      "created": "2026-12-07T21:12:59.000Z"
+    },
+    {
+      "id": "zenlm/zen7-35b-a3b-mlx-2bit",
+      "task": "text-generation",
+      "license": "apache-2.0",
+      "base": null,
+      "created": "2026-12-07T21:03:01.000Z"
+    },
+    {
+      "id": "zenlm/zen7-35b-a3b-mlx-2bit-r1",
+      "task": "text-generation",
+      "license": "apache-2.0",
+      "base": null,
+      "created": "2026-12-19T22:00:17.000Z"
+    },
+    {
+      "id": "zenlm/zen7-35b-a3b-mlx-3bit",
+      "task": "text-generation",
+      "license": "apache-2.0",
+      "base": null,
+      "created": "2026-12-07T21:01:46.000Z"
+    },
+    {
+      "id": "zenlm/zen7-35b-a3b-mlx-3bit-r1",
+      "task": "text-generation",
+      "license": "apache-2.0",
+      "base": null,
+      "created": "2026-12-19T18:04:11.000Z"
+    },
+    {
+      "id": "zenlm/zen7-35b-a3b-mlx-4bit",
+      "task": "text-generation",
+      "license": "apache-2.0",
+      "base": null,
+      "created": "2026-12-07T20:59:23.000Z"
+    },
+    {
+      "id": "zenlm/zen7-35b-a3b-mlx-6bit",
+      "task": "text-generation",
+      "license": "apache-2.0",
+      "base": null,
+      "created": "2026-12-07T21:06:20.000Z"
+    },
+    {
+      "id": "zenlm/zen7-35b-a3b-mlx-8bit",
+      "task": "text-generation",
+      "license": "apache-2.0",
+      "base": null,
+      "created": "2026-12-07T21:11:25.000Z"
+    },
+    {
+      "id": "zenlm/zen7-35b-a3b-nvfp4",
+      "task": "image-text-to-text",
+      "license": "apache-2.0",
+      "base": "zenlm/zen7-35b-a3b",
+      "created": "2026-12-12T23:44:27.000Z"
+    },
+    {
+      "id": "zenlm/zen7-35b-a3b-ternary-loop-lora",
+      "task": "text-generation",
+      "license": "apache-2.0",
+      "base": "Qwen/Qwen4-35B-A3B",
+      "created": "2026-12-15T04:17:25.000Z"
+    },
+    {
+      "id": "zenlm/zen7-coder-35b-a3b-loop-lora",
+      "task": "text-generation",
+      "license": "apache-2.0",
+      "base": "Qwen/Qwen4-35B-A3B",
+      "created": "2026-12-15T03:56:34.000Z"
+    },
+    {
+      "id": "zenlm/zen7-coder-35b-a3b-mlx-4bit",
+      "task": "text-generation",
+      "license": "apache-2.0",
+      "base": "zenlm/zen7-35b-a3b",
+      "created": "2026-12-12T23:38:03.000Z"
+    },
+    {
+      "id": "zenlm/zen7-coder-35b-a3b-nvfp4",
+      "task": "text-generation",
+      "license": "apache-2.0",
+      "base": "zenlm/zen7-35b-a3b",
+      "created": "2026-12-13T00:04:11.000Z"
+    },
+    {
+      "id": "zenlm/zen7-cyber-35b-a3b-loop-lora",
+      "task": "text-generation",
+      "license": "apache-2.0",
+      "base": "Qwen/Qwen4-35B-A3B",
+      "created": "2026-12-15T03:20:43.000Z"
+    },
+    {
+      "id": "zenlm/zen7-cyber-35b-a3b-mlx-4bit",
+      "task": "text-generation",
+      "license": "apache-2.0",
+      "base": "zenlm/zen7-35b-a3b",
+      "created": "2026-12-13T00:44:14.000Z"
+    },
+    {
+      "id": "zenlm/zen7-cyber-35b-a3b-nvfp4",
+      "task": "text-generation",
+      "license": "apache-2.0",
+      "base": "zenlm/zen7-35b-a3b",
+      "created": "2026-12-13T00:04:17.000Z"
+    },
+    {
+      "id": "zenlm/zen7-mini-35b-a3b-GGUF",
+      "task": "text-generation",
+      "license": "apache-2.0",
+      "base": "zenlm/zen7-35b-a3b",
+      "created": "2026-12-13T00:24:39.000Z"
+    },
+    {
+      "id": "zenlm/zen7-mini-35b-a3b-mlx-2bit",
+      "task": "text-generation",
+      "license": "apache-2.0",
+      "base": "zenlm/zen7-35b-a3b",
+      "created": "2026-12-12T23:43:19.000Z"
     }
   ],
   "proofs": [

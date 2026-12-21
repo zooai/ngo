@@ -1,18 +1,19 @@
-import React from 'react';
+import React, { useMemo, useState } from 'react';
 import Page, { Band, Source } from '@/components/Page';
 import Away from '@/components/Away';
 import PaperList from '@/components/research/PaperList';
 import { AREAS } from '@/components/research/areas';
 import { useCorpus } from '@/config/corpus';
+import { ECOSYSTEM_LINKS, PAPERS, PAPERS_CATALOG } from '@/config/papers';
 import { WHERE } from '@/config/sources';
 
 /**
- * The research, by area.
+ * The research archive, driven dynamically by the canonical `papers.json`
+ * catalog synced at build time (`scripts/sync-papers.mjs`).
  *
- * Every paper named is a directory in zoo-apps/papers, titled as the paper
- * titles itself and described from its abstract. The lists are selections;
- * the counts come from `useCorpus()`. A result a paper reports is never stated
- * here as a fact.
+ * Every pillar, count, and paper card comes from `papers.json` with zero
+ * hardcoded paper arrays. Cross-ecosystem links connect the Zoo, Hanzo, and
+ * Lux research and proposal archives.
  */
 
 const ZIP_BASE = 'https://github.com/zoo-apps/ZIPs/blob/main/ZIPs/';
@@ -66,6 +67,28 @@ const SELECTED_PROOFS = [
 
 export default function Research() {
   const corpus = useCorpus();
+  const [selectedPillar, setSelectedPillar] = useState<string>('all');
+  const [query, setQuery] = useState<string>('');
+
+  const filteredAreas = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return AREAS.filter((area) => selectedPillar === 'all' || area.id === selectedPillar)
+      .map((area) => ({
+        ...area,
+        papers: q
+          ? area.papers.filter((p) =>
+              [p.title, p.subtitle ?? '', p.abstract, p.series ?? '', ...(p.tags ?? []), ...(p.zips ?? [])]
+                .join(' ')
+                .toLowerCase()
+                .includes(q)
+            )
+          : area.papers,
+      }))
+      .filter((area) => area.papers.length > 0);
+  }, [selectedPillar, query]);
+
+  const visibleCount = filteredAreas.reduce((sum, area) => sum + area.papers.length, 0);
+
   return (
     <Page
       title='Research'
@@ -73,44 +96,115 @@ export default function Research() {
       description='Open-source nonprofit research in AI, blockchain systems, cryptography, formal verification, and conservation science published by Zoo Labs Foundation.'
       lede={
         <>
-          Everything below is published in the open, as source you can read. Each area lists a selection of papers, each linked to its own source, and what the
-          paper is about. A paper describes a method or a design. It is not evidence that the method has been used.
+          Everything below is indexed dynamically from{' '}
+          <a href={WHERE.papers} target='_blank' rel='noopener noreferrer'>
+            papers.zoo.ngo
+          </a>{' '}
+          and published in the open as readable PDFs and LaTeX source. A paper describes a method or a design; it is
+          not evidence that the method has been deployed in the field.
         </>
       }
     >
       <Band
-        title='Papers'
+        id='papers'
+        title={`Papers (${PAPERS.length})`}
         intro={
           <>
-            {corpus.papers} papers are published as LaTeX source in a public repository — covering artificial intelligence, blockchain consensus, post-quantum cryptography, zero-knowledge and homomorphic encryption designs, and conservation science. Below is a selection of research-only papers grouped by area.{' '}
+            {corpus.papers} papers across {AREAS.length} research pillars are indexed from the canonical archive (index
+            updated {PAPERS_CATALOG.generatedAt}). Filter by research pillar or search by title, ZIP, or topic, or{' '}
             <a href={WHERE.papers} target='_blank' rel='noopener noreferrer'>
-              Browse all papers
-            </a>{' '}
-            at{' '}
-            <a href='https://papers.zoo.ngo' target='_blank' rel='noopener noreferrer'>
-              papers.zoo.ngo
+              open papers.zoo.ngo
             </a>
             .
           </>
         }
-      />
-      {AREAS.map((area) => (
-        <Band
-          key={area.id}
-          id={area.id}
-          title={area.title}
-          intro={area.intro}
-        >
-          <PaperList papers={area.papers} />
+      >
+        <div className='flex flex-col gap-4'>
+          <div style={{ maxWidth: '30rem', width: '100%' }}>
+            <label htmlFor='paper-search' className='eyebrow' style={{ display: 'block', marginBottom: 6 }}>
+              Search papers
+            </label>
+            <input
+              id='paper-search'
+              type='search'
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder='Filter by title, Zen model, ZIP, proof, or topic…'
+              style={{
+                width: '100%',
+                minHeight: 44,
+                padding: '0.6rem 0.9rem',
+                borderRadius: 'var(--radius-full)',
+                border: '1px solid var(--border-strong)',
+                background: '#ffffff',
+                color: 'var(--carbon)',
+                fontSize: 'var(--text-sm)',
+              }}
+            />
+          </div>
+
+          <div className='flex flex-wrap gap-2' role='group' aria-label='Filter papers by research pillar'>
+            <button
+              type='button'
+              className='action'
+              data-fill={selectedPillar === 'all' ? '' : undefined}
+              aria-pressed={selectedPillar === 'all'}
+              onClick={() => setSelectedPillar('all')}
+              style={{ minHeight: 38, paddingInline: 'var(--space-4)', whiteSpace: 'normal', maxWidth: '100%' }}
+            >
+              All ({PAPERS.length})
+            </button>
+            {AREAS.map((area) => {
+              const active = selectedPillar === area.id;
+              return (
+                <button
+                  key={area.id}
+                  type='button'
+                  className='action'
+                  data-fill={active ? '' : undefined}
+                  aria-pressed={active}
+                  onClick={() => setSelectedPillar(area.id)}
+                  style={{ minHeight: 38, paddingInline: 'var(--space-4)', whiteSpace: 'normal', maxWidth: '100%' }}
+                >
+                  {area.title} ({area.count})
+                </button>
+              );
+            })}
+          </div>
+
+          <p className='text-sm text-secondary'>
+            Showing {visibleCount} of {PAPERS.length} papers.
+          </p>
+        </div>
+      </Band>
+
+      {filteredAreas.length > 0 ? (
+        filteredAreas.map((area) => (
+          <Band
+            key={area.id}
+            id={area.id}
+            title={`${area.title} (${area.papers.length})`}
+          >
+            <PaperList papers={area.papers} />
+          </Band>
+        ))
+      ) : (
+        <Band title='No matching papers'>
+          <p className='text-secondary'>
+            No papers matched &ldquo;{query}&rdquo;. Clear the search box or switch pillars to browse all{' '}
+            {PAPERS.length} papers.
+          </p>
         </Band>
-      ))}
+      )}
 
       <Band
         id='proposals'
         title='Proposals'
         intro={
           <>
-            Zoo Improvement Proposals (ZIPs) are numbered open specifications covering AI systems, blockchain architecture, cryptographic standards, data commons, and open research processes. {corpus.proposals} are published. Below is a selection of core specifications.
+            Zoo Improvement Proposals (ZIPs) are numbered open specifications covering AI systems, blockchain
+            architecture, cryptographic standards, data commons, and open research processes. {corpus.proposals} are
+            published. Below is a selection of core specifications.
           </>
         }
       >
@@ -127,7 +221,7 @@ export default function Research() {
           ))}
         </ul>
         <p className='mt-6'>
-          <a href='https://zips.zoo.ngo' target='_blank' rel='noopener noreferrer' className='action'>
+          <a href={WHERE.proposals} target='_blank' rel='noopener noreferrer' className='action'>
             Read all {corpus.proposals} proposals at zips.zoo.ngo
             <Away />
           </a>
@@ -139,8 +233,10 @@ export default function Research() {
         title='Formal proofs'
         intro={
           <>
-            Machine-checked Lean 4 proofs and Halmos symbolic tests — covering Proof of AI consensus, Decentralized Semantic Optimization, Data Commons access, and wildlife AI models: {corpus.proofs} source files are listed at proofs.zoo.ngo. A checked proof shows that a
-            stated property follows from a stated specification, and says nothing about whether the specification is the right one.
+            Machine-checked Lean 4 proofs and Halmos symbolic tests — covering Proof of AI consensus, Decentralized
+            Semantic Optimization, Data Commons access, and wildlife AI models: {corpus.proofs} source files are listed
+            at proofs.zoo.ngo. A checked proof shows that a stated property follows from a stated specification, and
+            says nothing about whether the specification is the right one.
           </>
         }
       >
@@ -160,20 +256,46 @@ export default function Research() {
           ))}
         </div>
         <p className='mt-6'>
-          <a href='https://proofs.zoo.ngo' target='_blank' rel='noopener noreferrer' className='action'>
+          <a href={WHERE.proofs} target='_blank' rel='noopener noreferrer' className='action'>
             See all {corpus.proofs} proofs at proofs.zoo.ngo
             <Away />
           </a>
         </p>
       </Band>
 
+      <Band
+        id='ecosystem'
+        title='Cross-ecosystem research & standards'
+        intro='Open research papers and numbered technical standards across independent sibling archives in the broader open AI and cryptography ecosystem.'
+      >
+        <div className='archive-strip' aria-label='Cross-ecosystem research archives'>
+          {ECOSYSTEM_LINKS.map((item) => (
+            <a
+              key={item.id}
+              href={item.href}
+              target='_blank'
+              rel='noopener noreferrer'
+              className='archive-link'
+            >
+              <span className='text-sm font-semibold' style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
+                {item.label}
+                <Away />
+              </span>
+              <span className='text-xs text-secondary'>{item.detail}</span>
+            </a>
+          ))}
+        </div>
+      </Band>
+
       <Band id='sources' title='Where these are published'>
         <p className='text-secondary' style={{ maxWidth: '60ch' }}>
-          The lists on this page are read from the repositories themselves when the site is built.
+          The papers catalog and counts on this page are synced from the canonical archives when the site is built.
         </p>
         <p className='mt-3 flex flex-wrap gap-4'>
-          <Source href={WHERE.papers}>Papers repository</Source>
-          <Source href={WHERE.proposals}>Proposals repository</Source>
+          <Source href={WHERE.papers}>papers.zoo.ngo</Source>
+          <Source href={WHERE.papersSource}>Papers repository</Source>
+          <Source href={WHERE.proposals}>zips.zoo.ngo</Source>
+          <Source href={WHERE.proposalsSource}>Proposals repository</Source>
           <Source href={WHERE.proofs}>proofs.zoo.ngo</Source>
         </p>
       </Band>

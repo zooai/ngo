@@ -1,8 +1,10 @@
 import React from 'react';
 import Page, { Band, Source } from '@/components/Page';
 import Away from '@/components/Away';
+import PaperList from '@/components/research/PaperList';
 import { FAMILIES, familyOf } from '@/components/research/families';
 import { PUBLISHED, useCorpus } from '@/config/corpus';
+import { zenPapers } from '@/config/papers';
 import { WHERE } from '@/config/sources';
 
 /**
@@ -86,12 +88,29 @@ export default function Models() {
         </Band>
       ))}
 
+      <Band
+        id='papers'
+        title='ZenLM & foundation model papers'
+        intro={
+          <>
+            Architecture papers for the Zen model family, synced dynamically from{' '}
+            <a href={WHERE.papers} target='_blank' rel='noopener noreferrer'>
+              papers.zoo.ngo
+            </a>
+            .
+          </>
+        }
+      >
+        <PaperList papers={zenPapers()} />
+      </Band>
+
       <Band id='source' title='Where these are published'>
         <p className='text-secondary' style={{ maxWidth: '60ch' }}>
-          Read from the Hugging Face listing when the site is built. For a model&rsquo;s intended use, training data and limits, read its own model card.
+          Read from the Hugging Face listing and papers.zoo.ngo index when the site is built. For a model&rsquo;s intended use, training data and limits, read its own model card.
         </p>
-        <p className='mt-3'>
+        <p className='mt-3 flex flex-wrap gap-4'>
           <Source href={WHERE.models}>All models on Hugging Face</Source>
+          <Source href={WHERE.papers}>All papers at papers.zoo.ngo</Source>
         </p>
       </Band>
     </Page>

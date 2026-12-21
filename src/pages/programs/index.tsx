@@ -2,26 +2,33 @@ import React from 'react';
 import Link from 'next/link';
 import { Leaf, Layers, GraduationCap, Boxes } from 'lucide-react';
 import Page, { Band, Source } from '@/components/Page';
-import { CITED, type Cited } from '@/config/cited';
 import { PUBLISHED } from '@/config/corpus';
-import { paperUrl, WHERE } from '@/config/sources';
+import {
+  conservationPapers,
+  educationPapers,
+  paperHref,
+  paperSummary,
+  zenPapers,
+  type Paper,
+} from '@/config/papers';
+import { WHERE } from '@/config/sources';
 
 /**
- * The four programs, each a selection of what the foundation has published
- * under it. A list here is a selection, never a count; counts live on the
- * home page and come from useCorpus(). Papers are only those on CITED.
+ * The four programs, each a dynamic selection of what the foundation has
+ * published under it. Papers come from the synced `papers.json` catalog and
+ * models come from `published.json`.
  */
 
 const hue = (value: string) => ({ ['--hue']: value }) as React.CSSProperties;
 
 type Item = { name: string; about: string; href: string; cta: string };
 
-/** A cited paper, named and described as cited.ts describes it. */
-const paper = (id: Cited): Item => ({
-  name: CITED[id].title,
-  about: CITED[id].about,
-  href: paperUrl(id),
-  cta: `Read the paper: ${CITED[id].title}`,
+/** A paper card derived dynamically from `papers.json`. */
+const paperItem = (p: Paper): Item => ({
+  name: p.title,
+  about: paperSummary(p, 180),
+  href: paperHref(p),
+  cta: `Read the paper: ${p.title}`,
 });
 
 /** A model's own Hugging Face record says what it does and under which licence. */
@@ -51,26 +58,20 @@ const PROGRAMS: {
     title: 'Conservation science',
     page: '/conservation',
     what: 'Machine-learning methods for monitoring wildlife and habitats, written up as open papers.',
-    items: [
-      paper('zoo-conservation-ai'),
-      paper('zoo-species-classification'),
-      paper('zoo-habitat-modeling'),
-      paper('zoo-federated-wildlife'),
-    ],
+    items: conservationPapers().slice(0, 4).map(paperItem),
   },
   {
     icon: Layers,
     hue: 'var(--blue)',
     title: 'Open intelligence',
     page: '/models',
-    what: 'The Zen family of open-weight models. Each repository names its base model and licence, and the models page lists them. Two research papers are listed beside them.',
+    what: 'The Zen family of open-weight models and research papers. Each repository names its base model and licence, and the models page lists them alongside the ZenLM paper series.',
     items: [
       model('zenlm/zen-family', 'Zen family'),
       model('zenlm/zen-embedding', 'Zen embedding'),
       model('zenlm/zen-reranker', 'Zen reranker'),
       model('zenlm/zen-guard', 'Zen guard'),
-      paper('zoo-hamiltonian-llm'),
-      paper('embedding-7680'),
+      ...zenPapers().slice(0, 2).map(paperItem),
     ],
   },
   {
@@ -78,10 +79,10 @@ const PROGRAMS: {
     hue: 'var(--pink)',
     title: 'Education',
     page: '/education',
-    what: 'Blue, a beluga whale who answers questions about the ocean, and research on AI tutoring.',
+    what: 'Blue, a beluga whale who answers questions about the ocean, and research on educational AI and citizen science.',
     items: [
       { name: 'Blue', about: 'A beluga who answers questions about the ocean; no account is needed.', href: '/education/#blue', cta: 'Talk to Blue' },
-      paper('zoo-avatar-tutors'),
+      ...educationPapers().slice(0, 2).map(paperItem),
     ],
   },
   {
@@ -93,6 +94,7 @@ const PROGRAMS: {
     items: [
       { name: 'Gym', about: 'The repository for the open-source model-training platform.', href: 'https://github.com/zooai/gym', cta: 'Open the Gym repository' },
       { name: 'Proofs', about: 'Machine-checked proofs, listed at proofs.zoo.ngo and kept in github.com/zooai/proofs.', href: WHERE.proofs, cta: 'Open proofs.zoo.ngo' },
+      { name: 'Proposals (ZIPs)', about: 'Numbered open specifications for AI, consensus, cryptography, and data commons.', href: WHERE.proposals, cta: 'Open zips.zoo.ngo' },
     ],
   },
 ];

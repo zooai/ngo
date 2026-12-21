@@ -40,14 +40,16 @@ export type Published = {
 };
 
 export const WHERE = {
-  papers: 'https://github.com/zoo-apps/papers',
-  proposals: 'https://github.com/zoo-apps/ZIPs/tree/main/ZIPs',
+  papers: 'https://papers.zoo.ngo',
+  papersSource: 'https://github.com/zoo-apps/papers',
+  proposals: 'https://zips.zoo.ngo',
+  proposalsSource: 'https://github.com/zoo-apps/ZIPs/tree/main/ZIPs',
   models: 'https://huggingface.co/zenlm',
   proofs: 'https://proofs.zoo.ngo',
 } as const;
 
-/** The public page of one paper's source. */
-export const paperUrl = (id: string) => `https://github.com/zoo-apps/papers/tree/main/${id}`;
+/** The public page of one paper on papers.zoo.ngo. */
+export const paperUrl = (id: string) => `https://papers.zoo.ngo/${id}/`;
 
 async function read(url: string, as: 'json' | 'text' = 'json') {
   const answer = await fetch(url, { headers: { accept: as === 'json' ? 'application/json' : 'text/html' } });

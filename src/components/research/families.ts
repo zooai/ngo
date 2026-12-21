@@ -17,6 +17,8 @@ export const FAMILIES: Family[] = [
   { key: 'zen3', label: 'Zen 3' },
   { key: 'zen5', label: 'Zen 5' },
   { key: 'zen6', label: 'Zen 6' },
+  { key: 'zen7', label: 'Zen 7' },
+  { key: 'zen8', label: 'Zen 8' },
   { key: 'other', label: 'Other Zen models' },
 ];
 
@@ -29,6 +31,8 @@ const RULES: [RegExp, string][] = [
   [/^zen3-/, 'zen3'],
   [/^zen5-/, 'zen5'],
   [/^zen6(-|$)/, 'zen6'],
+  [/^zen7(-|$)/, 'zen7'],
+  [/^zen8(-|$)/, 'zen8'],
 ];
 
 /** The key of the family a repository id (`zenlm/zen-guard-gen`) belongs to. */

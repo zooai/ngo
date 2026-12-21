@@ -3,11 +3,19 @@
 > A 501(c)(3) nonprofit research institution publishing open-source work across artificial intelligence, blockchain systems, cryptography, and conservation science. Zoo Labs Foundation Inc. is a 501(c)(3) public charity, EIN 88-3538992 (IRS ruling June 2025).
 
 ## What it publishes
-- Research papers, as LaTeX source: https://github.com/zoo-apps/papers (readable at https://papers.zoo.ngo)
-- Zoo Improvement Proposals, how changes to the open research and software are argued: https://zips.zoo.ngo
+- Research papers (dynamic 67-paper index): https://papers.zoo.ngo (LaTeX source: https://github.com/zoo-apps/papers)
+- Zoo Improvement Proposals (ZIPs): https://zips.zoo.ngo
 - Open-weight Zen models: https://huggingface.co/zenlm
 - Machine-checked proofs: https://proofs.zoo.ngo
 - Blue, a beluga who answers questions about the ocean: https://zoolabs.io
+
+## Cross-ecosystem research & standards
+- Zoo Research Papers: https://papers.zoo.ngo
+- Zoo Improvement Proposals (ZIPs): https://zips.zoo.ngo
+- Hanzo Research Papers: https://papers.hanzo.ai
+- Hanzo Improvement Proposals (HIPs): https://hips.hanzo.ai
+- Lux Research Papers: https://papers.lux.network
+- Lux Proposals (LPs): https://lps.lux.network
 
 ## Pages
 - Research: https://zoo.ngo/research/
