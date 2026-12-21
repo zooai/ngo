@@ -108,7 +108,12 @@ export default function SevenGenerationsThesis() {
         title='The canonical seven-generation (+ Zen 8) Zen lineage'
         intro='Harmonized December 2026 archival benchmark lineage mapping every Zen generation to its upstream open-weight foundation, release window, core capability regime, and named releases.'
       >
-        <div className='lineage-wrap'>
+        <div
+          className='lineage-wrap'
+          role='region'
+          aria-label='Canonical seven-generation Zen lineage table'
+          tabIndex={0}
+        >
           <table className='lineage-table'>
             <thead>
               <tr>
