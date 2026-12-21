@@ -657,6 +657,13 @@
       "created": "2025-11-13T09:09:55.000Z"
     },
     {
+      "id": "zenlm/zen1",
+      "task": "text-generation",
+      "license": "other",
+      "base": "Qwen/Qwen1.5-7B-Chat",
+      "created": "2026-12-21T19:38:46.000Z"
+    },
+    {
       "id": "zenlm/zen3-asr",
       "task": "automatic-speech-recognition",
       "license": "apache-2.0",
@@ -1016,44 +1023,420 @@
   ],
   "proofs": [
     {
-      "name": "CarbonCredit.t.sol",
-      "href": "https://github.com/zooai/proofs/blob/main/halmos/CarbonCredit.t.sol"
+      "name": "DSO.lean",
+      "href": "https://github.com/zooai/proofs/blob/main/lean/AI/DSO.lean"
     },
     {
-      "name": "ConservationBonds.t.sol",
-      "href": "https://github.com/zooai/proofs/blob/main/halmos/ConservationBonds.t.sol"
+      "name": "Embedding.lean",
+      "href": "https://github.com/zooai/proofs/blob/main/lean/AI/Embedding.lean"
     },
     {
-      "name": "ExperienceLedger.t.sol",
-      "href": "https://github.com/zooai/proofs/blob/main/halmos/ExperienceLedger.t.sol"
+      "name": "ExperienceLedger.lean",
+      "href": "https://github.com/zooai/proofs/blob/main/lean/AI/ExperienceLedger.lean"
     },
     {
       "name": "FederatedWildlife.lean",
       "href": "https://github.com/zooai/proofs/blob/main/lean/AI/FederatedWildlife.lean"
     },
     {
+      "name": "Gym.lean",
+      "href": "https://github.com/zooai/proofs/blob/main/lean/AI/Gym.lean"
+    },
+    {
+      "name": "Personalization.lean",
+      "href": "https://github.com/zooai/proofs/blob/main/lean/AI/Personalization.lean"
+    },
+    {
       "name": "SpeciesClassification.lean",
       "href": "https://github.com/zooai/proofs/blob/main/lean/AI/SpeciesClassification.lean"
     },
     {
+      "name": "DeltaSoup.lean",
+      "href": "https://github.com/zooai/proofs/blob/main/lean/Agent/DeltaSoup.lean"
+    },
+    {
+      "name": "EBM.lean",
+      "href": "https://github.com/zooai/proofs/blob/main/lean/Agent/EBM.lean"
+    },
+    {
+      "name": "FunctionalAgent.lean",
+      "href": "https://github.com/zooai/proofs/blob/main/lean/Agent/FunctionalAgent.lean"
+    },
+    {
+      "name": "GRPO.lean",
+      "href": "https://github.com/zooai/proofs/blob/main/lean/Agent/GRPO.lean"
+    },
+    {
+      "name": "Gym.lean",
+      "href": "https://github.com/zooai/proofs/blob/main/lean/Agent/Gym.lean"
+    },
+    {
+      "name": "LogicAgent.lean",
+      "href": "https://github.com/zooai/proofs/blob/main/lean/Agent/LogicAgent.lean"
+    },
+    {
       "name": "NFTOwnership.lean",
-      "href": "https://github.com/zooai/proofs/blob/main/lean/Agents/NFTOwnership.lean"
+      "href": "https://github.com/zooai/proofs/blob/main/lean/Agent/NFTOwnership.lean"
+    },
+    {
+      "name": "RewardShaping.lean",
+      "href": "https://github.com/zooai/proofs/blob/main/lean/Agent/RewardShaping.lean"
+    },
+    {
+      "name": "Teleport.lean",
+      "href": "https://github.com/zooai/proofs/blob/main/lean/Bridge/Teleport.lean"
+    },
+    {
+      "name": "Attestation.lean",
+      "href": "https://github.com/zooai/proofs/blob/main/lean/Build/Attestation.lean"
+    },
+    {
+      "name": "Coeffect.lean",
+      "href": "https://github.com/zooai/proofs/blob/main/lean/Build/Coeffect.lean"
+    },
+    {
+      "name": "Ecosystem.lean",
+      "href": "https://github.com/zooai/proofs/blob/main/lean/Build/Ecosystem.lean"
+    },
+    {
+      "name": "Reproducibility.lean",
+      "href": "https://github.com/zooai/proofs/blob/main/lean/Build/Reproducibility.lean"
+    },
+    {
+      "name": "CrossChain.lean",
+      "href": "https://github.com/zooai/proofs/blob/main/lean/Compute/CrossChain.lean"
+    },
+    {
+      "name": "BFT.lean",
+      "href": "https://github.com/zooai/proofs/blob/main/lean/Consensus/BFT.lean"
+    },
+    {
+      "name": "Finality.lean",
+      "href": "https://github.com/zooai/proofs/blob/main/lean/Consensus/Finality.lean"
+    },
+    {
+      "name": "Liveness.lean",
+      "href": "https://github.com/zooai/proofs/blob/main/lean/Consensus/Liveness.lean"
     },
     {
       "name": "PoAI.lean",
       "href": "https://github.com/zooai/proofs/blob/main/lean/Consensus/PoAI.lean"
     },
     {
-      "name": "Access.lean",
-      "href": "https://github.com/zooai/proofs/blob/main/lean/DataCommons/Access.lean"
+      "name": "Quasar.lean",
+      "href": "https://github.com/zooai/proofs/blob/main/lean/Consensus/Quasar.lean"
+    },
+    {
+      "name": "Safety.lean",
+      "href": "https://github.com/zooai/proofs/blob/main/lean/Consensus/Safety.lean"
+    },
+    {
+      "name": "Validator.lean",
+      "href": "https://github.com/zooai/proofs/blob/main/lean/Consensus/Validator.lean"
+    },
+    {
+      "name": "AMM.lean",
+      "href": "https://github.com/zooai/proofs/blob/main/lean/Contract/AMM.lean"
+    },
+    {
+      "name": "Bridge.lean",
+      "href": "https://github.com/zooai/proofs/blob/main/lean/Contract/Bridge.lean"
+    },
+    {
+      "name": "Staking.lean",
+      "href": "https://github.com/zooai/proofs/blob/main/lean/Contract/Staking.lean"
+    },
+    {
+      "name": "Token.lean",
+      "href": "https://github.com/zooai/proofs/blob/main/lean/Contract/Token.lean"
+    },
+    {
+      "name": "BLS.lean",
+      "href": "https://github.com/zooai/proofs/blob/main/lean/Crypto/BLS.lean"
+    },
+    {
+      "name": "Corona.lean",
+      "href": "https://github.com/zooai/proofs/blob/main/lean/Crypto/Corona.lean"
+    },
+    {
+      "name": "CKKS.lean",
+      "href": "https://github.com/zooai/proofs/blob/main/lean/Crypto/FHE/CKKS.lean"
+    },
+    {
+      "name": "TFHE.lean",
+      "href": "https://github.com/zooai/proofs/blob/main/lean/Crypto/FHE/TFHE.lean"
+    },
+    {
+      "name": "FROST.lean",
+      "href": "https://github.com/zooai/proofs/blob/main/lean/Crypto/FROST.lean"
+    },
+    {
+      "name": "Hybrid.lean",
+      "href": "https://github.com/zooai/proofs/blob/main/lean/Crypto/Hybrid.lean"
+    },
+    {
+      "name": "MLDSA.lean",
+      "href": "https://github.com/zooai/proofs/blob/main/lean/Crypto/MLDSA.lean"
+    },
+    {
+      "name": "MLKEM.lean",
+      "href": "https://github.com/zooai/proofs/blob/main/lean/Crypto/MLKEM.lean"
+    },
+    {
+      "name": "SLHDSA.lean",
+      "href": "https://github.com/zooai/proofs/blob/main/lean/Crypto/SLHDSA.lean"
+    },
+    {
+      "name": "CGGMP21.lean",
+      "href": "https://github.com/zooai/proofs/blob/main/lean/Crypto/Threshold/CGGMP21.lean"
+    },
+    {
+      "name": "Composition.lean",
+      "href": "https://github.com/zooai/proofs/blob/main/lean/Crypto/Threshold/Composition.lean"
+    },
+    {
+      "name": "LSS.lean",
+      "href": "https://github.com/zooai/proofs/blob/main/lean/Crypto/Threshold/LSS.lean"
+    },
+    {
+      "name": "VerkleTree.lean",
+      "href": "https://github.com/zooai/proofs/blob/main/lean/Crypto/VerkleTree.lean"
+    },
+    {
+      "name": "ZKSignature.lean",
+      "href": "https://github.com/zooai/proofs/blob/main/lean/Crypto/ZKSignature.lean"
+    },
+    {
+      "name": "Commons.lean",
+      "href": "https://github.com/zooai/proofs/blob/main/lean/Data/Commons.lean"
+    },
+    {
+      "name": "AMM.lean",
+      "href": "https://github.com/zooai/proofs/blob/main/lean/DeFi/AMM.lean"
+    },
+    {
+      "name": "CarbonCredits.lean",
+      "href": "https://github.com/zooai/proofs/blob/main/lean/DeFi/CarbonCredits.lean"
+    },
+    {
+      "name": "FeeModel.lean",
+      "href": "https://github.com/zooai/proofs/blob/main/lean/DeFi/FeeModel.lean"
+    },
+    {
+      "name": "FlashLoan.lean",
+      "href": "https://github.com/zooai/proofs/blob/main/lean/DeFi/FlashLoan.lean"
+    },
+    {
+      "name": "Governance.lean",
+      "href": "https://github.com/zooai/proofs/blob/main/lean/DeFi/Governance.lean"
+    },
+    {
+      "name": "HFT.lean",
+      "href": "https://github.com/zooai/proofs/blob/main/lean/DeFi/HFT.lean"
+    },
+    {
+      "name": "ImpactBonds.lean",
+      "href": "https://github.com/zooai/proofs/blob/main/lean/DeFi/ImpactBonds.lean"
+    },
+    {
+      "name": "LiquidStaking.lean",
+      "href": "https://github.com/zooai/proofs/blob/main/lean/DeFi/LiquidStaking.lean"
+    },
+    {
+      "name": "OrderBook.lean",
+      "href": "https://github.com/zooai/proofs/blob/main/lean/DeFi/OrderBook.lean"
+    },
+    {
+      "name": "Router.lean",
+      "href": "https://github.com/zooai/proofs/blob/main/lean/DeFi/Router.lean"
     },
     {
       "name": "Satellite.lean",
       "href": "https://github.com/zooai/proofs/blob/main/lean/Ecology/Satellite.lean"
     },
     {
+      "name": "ConsensusScaling.lean",
+      "href": "https://github.com/zooai/proofs/blob/main/lean/GPU/ConsensusScaling.lean"
+    },
+    {
+      "name": "DEXScaling.lean",
+      "href": "https://github.com/zooai/proofs/blob/main/lean/GPU/DEXScaling.lean"
+    },
+    {
+      "name": "EVMScaling.lean",
+      "href": "https://github.com/zooai/proofs/blob/main/lean/GPU/EVMScaling.lean"
+    },
+    {
+      "name": "FHEScaling.lean",
+      "href": "https://github.com/zooai/proofs/blob/main/lean/GPU/FHEScaling.lean"
+    },
+    {
+      "name": "AgentNFT.lean",
+      "href": "https://github.com/zooai/proofs/blob/main/lean/Governance/AgentNFT.lean"
+    },
+    {
+      "name": "Compensation.lean",
+      "href": "https://github.com/zooai/proofs/blob/main/lean/Governance/Compensation.lean"
+    },
+    {
+      "name": "Contribution.lean",
+      "href": "https://github.com/zooai/proofs/blob/main/lean/Governance/Contribution.lean"
+    },
+    {
       "name": "DSO.lean",
       "href": "https://github.com/zooai/proofs/blob/main/lean/Governance/DSO.lean"
+    },
+    {
+      "name": "Treasury.lean",
+      "href": "https://github.com/zooai/proofs/blob/main/lean/Governance/Treasury.lean"
+    },
+    {
+      "name": "ZIP.lean",
+      "href": "https://github.com/zooai/proofs/blob/main/lean/Governance/ZIP.lean"
+    },
+    {
+      "name": "Main.lean",
+      "href": "https://github.com/zooai/proofs/blob/main/lean/Main.lean"
+    },
+    {
+      "name": "PeerDiscovery.lean",
+      "href": "https://github.com/zooai/proofs/blob/main/lean/Network/PeerDiscovery.lean"
+    },
+    {
+      "name": "Field.lean",
+      "href": "https://github.com/zooai/proofs/blob/main/lean/Protocol/Field.lean"
+    },
+    {
+      "name": "Flare.lean",
+      "href": "https://github.com/zooai/proofs/blob/main/lean/Protocol/Flare.lean"
+    },
+    {
+      "name": "Handshake.lean",
+      "href": "https://github.com/zooai/proofs/blob/main/lean/Protocol/Handshake.lean"
+    },
+    {
+      "name": "Nebula.lean",
+      "href": "https://github.com/zooai/proofs/blob/main/lean/Protocol/Nebula.lean"
+    },
+    {
+      "name": "Nova.lean",
+      "href": "https://github.com/zooai/proofs/blob/main/lean/Protocol/Nova.lean"
+    },
+    {
+      "name": "Photon.lean",
+      "href": "https://github.com/zooai/proofs/blob/main/lean/Protocol/Photon.lean"
+    },
+    {
+      "name": "Prism.lean",
+      "href": "https://github.com/zooai/proofs/blob/main/lean/Protocol/Prism.lean"
+    },
+    {
+      "name": "Quasar.lean",
+      "href": "https://github.com/zooai/proofs/blob/main/lean/Protocol/Quasar.lean"
+    },
+    {
+      "name": "Ray.lean",
+      "href": "https://github.com/zooai/proofs/blob/main/lean/Protocol/Ray.lean"
+    },
+    {
+      "name": "Wave.lean",
+      "href": "https://github.com/zooai/proofs/blob/main/lean/Protocol/Wave.lean"
+    },
+    {
+      "name": "ExperienceLedger.lean",
+      "href": "https://github.com/zooai/proofs/blob/main/lean/Token/ExperienceLedger.lean"
+    },
+    {
+      "name": "Authority.lean",
+      "href": "https://github.com/zooai/proofs/blob/main/lean/Trust/Authority.lean"
+    },
+    {
+      "name": "Revocation.lean",
+      "href": "https://github.com/zooai/proofs/blob/main/lean/Trust/Revocation.lean"
+    },
+    {
+      "name": "Vouch.lean",
+      "href": "https://github.com/zooai/proofs/blob/main/lean/Trust/Vouch.lean"
+    },
+    {
+      "name": "Delivery.lean",
+      "href": "https://github.com/zooai/proofs/blob/main/lean/Warp/Delivery.lean"
+    },
+    {
+      "name": "Ordering.lean",
+      "href": "https://github.com/zooai/proofs/blob/main/lean/Warp/Ordering.lean"
+    },
+    {
+      "name": "Security.lean",
+      "href": "https://github.com/zooai/proofs/blob/main/lean/Warp/Security.lean"
+    },
+    {
+      "name": "DsoByzantineRobustness.lean",
+      "href": "https://github.com/zooai/proofs/blob/main/lean/Zoo/DsoByzantineRobustness.lean"
+    },
+    {
+      "name": "EmissionConservation.lean",
+      "href": "https://github.com/zooai/proofs/blob/main/lean/Zoo/EmissionConservation.lean"
+    },
+    {
+      "name": "ExperienceLedger.lean",
+      "href": "https://github.com/zooai/proofs/blob/main/lean/Zoo/ExperienceLedger.lean"
+    },
+    {
+      "name": "PerLlmChainOrdering.lean",
+      "href": "https://github.com/zooai/proofs/blob/main/lean/Zoo/PerLlmChainOrdering.lean"
+    },
+    {
+      "name": "ProofOfInference.lean",
+      "href": "https://github.com/zooai/proofs/blob/main/lean/Zoo/ProofOfInference.lean"
+    },
+    {
+      "name": "ZooDaoGovernance.lean",
+      "href": "https://github.com/zooai/proofs/blob/main/lean/Zoo/ZooDaoGovernance.lean"
+    },
+    {
+      "name": "proof-of-inference-emission.pdf",
+      "href": "https://github.com/zooai/proofs/blob/main/proof-of-inference-emission.pdf"
+    },
+    {
+      "name": "proof-of-inference-emission.tex",
+      "href": "https://github.com/zooai/proofs/blob/main/proof-of-inference-emission.tex"
+    },
+    {
+      "name": "proof-of-inference-soundness.pdf",
+      "href": "https://github.com/zooai/proofs/blob/main/proof-of-inference-soundness.pdf"
+    },
+    {
+      "name": "proof-of-inference-soundness.tex",
+      "href": "https://github.com/zooai/proofs/blob/main/proof-of-inference-soundness.tex"
+    },
+    {
+      "name": "thinking-chains-soundness.pdf",
+      "href": "https://github.com/zooai/proofs/blob/main/thinking-chains-soundness.pdf"
+    },
+    {
+      "name": "thinking-chains-soundness.tex",
+      "href": "https://github.com/zooai/proofs/blob/main/thinking-chains-soundness.tex"
+    },
+    {
+      "name": "zoo-dao-governance-soundness.pdf",
+      "href": "https://github.com/zooai/proofs/blob/main/zoo-dao-governance-soundness.pdf"
+    },
+    {
+      "name": "zoo-dao-governance-soundness.tex",
+      "href": "https://github.com/zooai/proofs/blob/main/zoo-dao-governance-soundness.tex"
+    },
+    {
+      "name": "zoo-nft-liquidity-protocol-soundness.pdf",
+      "href": "https://github.com/zooai/proofs/blob/main/zoo-nft-liquidity-protocol-soundness.pdf"
+    },
+    {
+      "name": "zoo-per-llm-chain-soundness.pdf",
+      "href": "https://github.com/zooai/proofs/blob/main/zoo-per-llm-chain-soundness.pdf"
+    },
+    {
+      "name": "zoo-per-llm-chain-soundness.tex",
+      "href": "https://github.com/zooai/proofs/blob/main/zoo-per-llm-chain-soundness.tex"
     }
   ]
 }

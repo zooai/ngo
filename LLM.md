@@ -24,7 +24,7 @@ before Next, and writes `src/config/published.json`.
 
 | List | Source | Rule |
 |---|---|---|
-| `papers` | `papers.zoo.ngo/papers.json` (fallback `zoo-apps-papers.hanzo.app/papers.json`) | canonical paper index (`src/config/papers.json`, 67 papers across 6 pillars) |
+| `papers` | `papers.zoo.ngo/papers.json` (fallback `zoo-apps-papers.hanzo.app/papers.json`) | canonical paper index (`src/config/papers.json`, 151 papers across 6 pillars) |
 | `proposals` | `api.github.com/repos/zoo-apps/ZIPs/git/trees/main:ZIPs` | files matching `zip-<number>-*.md` |
 | `models` | `huggingface.co/api/models?author=zenlm&full=true` | one per repository, with task, licence and base model from its tags |
 | `proofs` | `proofs.zoo.ngo` | one per source file the page links into `github.com/zooai/proofs` |
@@ -54,6 +54,7 @@ in `Page` / `Band` / `Source` / `List` (`src/components/Page.tsx`).
 |---|---|---|
 | `/` | Blue's hero, four programs, activity counts with sources | `useCorpus()`, `WHERE` |
 | `/research` | all papers dynamically grouped by pillar, proposals, proofs, and cross-ecosystem archives | `papers.ts`, `areas.ts` |
+| `/blog`, `/blog/seven-generations-of-open-intelligence` | Research Journal index and December 2026 7-Generation (+ Zen 8) Zen Launch Thesis | `journal.ts`, `useCorpus()`, `foundation.ts` |
 | `/models` | every zenlm repository by family plus ZenLM model papers | `PUBLISHED.models`, `papers.ts` |
 | `/conservation`, `/education`, `/infrastructure`, `/programs` | the four programs | `papers.ts`, repos' READMEs and LICENSEs |
 | `/impact` | activity, and documented outcomes (none yet), kept apart | `useCorpus()`, `RECORDS` |
@@ -63,7 +64,7 @@ in `Page` / `Band` / `Source` / `List` (`src/components/Page.tsx`).
 Not shipped, for want of a record: `/board` (needs a published board roster or
 a public Form 990), `/annual-reports` (none published), `/grants` (no grant
 made or received on record). `/transparency` lists them as not yet published.
-`/ai`, `/donation`, `/donation/crypto`, `/blog` are redirect pages.
+`/ai`, `/donation`, `/donation/crypto` are redirect pages.
 
 ## Dynamic paper catalog — `src/config/papers.ts`
 
