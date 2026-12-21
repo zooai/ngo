@@ -118,7 +118,7 @@ export default function BlogIndex() {
               proofs.zoo.ngo
               <Away />
             </span>
-            <span className='text-xs text-secondary'>93 Lean 4 proof modules ({corpus.proofs} linked files)</span>
+            <span className='text-xs text-secondary'>{corpus.proofs} linked proof files</span>
           </a>
           <a href={WHERE.models} target='_blank' rel='noopener noreferrer' className='archive-link'>
             <span className='text-sm font-semibold' style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
