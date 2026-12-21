@@ -134,6 +134,7 @@ export default function Home() {
         { code: 'ZIP-0418', label: 'Hamiltonian LLMs', href: `${ZIP_BASE}zip-0418-hamiltonian-large-language-models.md`, away: true },
         { code: 'ZIP-0427', label: 'BitDelta', href: `${ZIP_BASE}zip-0427-bitdelta-model-compression.md`, away: true },
         { code: 'Paper', label: 'Hamiltonian LLM', href: paperById('zoo-hamiltonian-llm') ? paperHref(paperById('zoo-hamiltonian-llm')!) : WHERE.papers, away: true },
+        { code: 'Thesis', label: '7-Gen Zen Lineage', href: '/blog/seven-generations-of-open-intelligence' },
         { code: 'Papers', label: 'ZenLM series', href: '/research/#zen-models' },
         { code: 'Models', label: `${corpus.models} Zen repos`, href: '/models' },
         { code: 'Code', label: 'Gym (Apache-2.0)', href: 'https://github.com/zooai/gym', away: true },

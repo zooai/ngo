@@ -1800,6 +1800,48 @@ select {
   border-color: var(--border-strong);
 }
 
+.lineage-wrap {
+  width: 100%;
+  overflow-x: auto;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-sm);
+}
+
+.lineage-table {
+  width: 100%;
+  min-width: 44rem;
+  border-collapse: collapse;
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+}
+
+.lineage-table th {
+  padding: var(--space-4) var(--space-5);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-widest);
+  color: var(--text-tertiary);
+  background: color-mix(in oklab, var(--paper) 60%, #ffffff);
+  border-bottom: 1px solid var(--border-strong);
+}
+
+.lineage-table td {
+  padding: var(--space-4) var(--space-5);
+  vertical-align: top;
+  border-top: 1px solid var(--border);
+  color: var(--carbon);
+}
+
+.lineage-table tbody tr:first-child td {
+  border-top: 0;
+}
+
+.lineage-table tbody tr:hover {
+  background: color-mix(in oklab, var(--paper) 45%, #ffffff);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .dossier-item,
   .artifact,

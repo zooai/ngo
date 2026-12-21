@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import Link from 'next/link';
 import Page, { Band, Source } from '@/components/Page';
 import Away from '@/components/Away';
 import PaperList from '@/components/research/PaperList';
@@ -101,7 +102,9 @@ export default function Research() {
             papers.zoo.ngo
           </a>{' '}
           and published in the open as readable PDFs and LaTeX source. A paper describes a method or a design; it is
-          not evidence that the method has been deployed in the field.
+          not evidence that the method has been deployed in the field. For our December 2026 Zen lineage launch thesis,
+          read the <Link href='/blog/seven-generations-of-open-intelligence'>Seven Generations of Open Intelligence</Link>{' '}
+          in the <Link href='/blog'>Research Journal</Link>.
         </>
       }
     >

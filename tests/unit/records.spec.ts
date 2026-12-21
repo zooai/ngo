@@ -122,6 +122,8 @@ test('every internal link in a page points to a page that exists', () => {
 
 test('a page under a section marks that section as current', () => {
   expect(currentOf('/research/')?.label).toBe('Research');
+  expect(currentOf('/blog/')?.label).toBe('Research');
+  expect(currentOf('/blog/seven-generations-of-open-intelligence/')?.label).toBe('Research');
   expect(currentOf('/conservation/')?.label).toBe('Programs');
   expect(currentOf('/models/')?.label).toBe('Open AI');
   expect(currentOf('/contact/')?.label).toBe('Foundation');

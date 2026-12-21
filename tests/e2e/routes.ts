@@ -1,7 +1,8 @@
 /** The final route list. Every browser check, the link crawl and Lighthouse read from here. */
 export const ROUTES = [
-  '/', '/about/', '/research/', '/models/', '/conservation/', '/education/', '/infrastructure/',
-  '/programs/', '/governance/', '/transparency/', '/impact/', '/donate/', '/contact/', '/terms/',
+  '/', '/about/', '/research/', '/blog/', '/blog/seven-generations-of-open-intelligence/', '/models/',
+  '/conservation/', '/education/', '/infrastructure/', '/programs/', '/governance/', '/transparency/',
+  '/impact/', '/donate/', '/contact/', '/terms/',
 ] as const;
 
 /** Pages that only forward, by meta refresh, to the page that now holds the content. */
@@ -9,7 +10,6 @@ export const REDIRECTS: Record<string, string> = {
   '/ai/': '/models/',
   '/donation/': '/donate/',
   '/donation/crypto/': '/donate/',
-  '/blog/': '/research/',
 };
 
 export const WIDTHS = [375, 768, 1440] as const;

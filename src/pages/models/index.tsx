@@ -1,4 +1,5 @@
 import React from 'react';
+import Link from 'next/link';
 import Page, { Band, Source } from '@/components/Page';
 import Away from '@/components/Away';
 import PaperList from '@/components/research/PaperList';
@@ -37,7 +38,11 @@ export default function Models() {
             huggingface.co/zenlm
           </a>
           . Many are derived from open base models made by other organisations, such as Qwen, and each row names its base where the repository does. This page
-          lists what each repository says about itself. It does not rank the models or report how well they perform.
+          lists what each repository says about itself. It does not rank the models or report how well they perform. For the harmonized December 2026 seven-generation archival lineage, upstream licence attributions, and Zen 8 research horizon, read{' '}
+          <Link href='/blog/seven-generations-of-open-intelligence'>
+            Seven Generations of Open Intelligence
+          </Link>
+          .
         </>
       }
     >

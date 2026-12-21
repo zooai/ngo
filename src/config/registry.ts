@@ -41,6 +41,7 @@ export const SECTIONS: Section[] = [
     href: '/research',
     items: [
       { label: 'Research areas', href: '/research', note: 'AI, blockchain, cryptography & conservation' },
+      { label: 'Journal', href: '/blog', note: 'Launch theses, Zen lineage & research notes' },
       {
         label: `Papers (${CORPUS.papers})`,
         href: 'https://papers.zoo.ngo',
