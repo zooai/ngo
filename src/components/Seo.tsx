@@ -19,6 +19,7 @@ const defaultMeta = {
 };
 
 type SeoProps = {
+  author?: string;
   date?: string;
   templateTitle?: string;
 } & Partial<typeof defaultMeta>;
@@ -51,7 +52,8 @@ export default function Seo(props: SeoProps) {
       <meta property='og:url' content={`${meta.url}${router.asPath}`} />
       <link rel='canonical' href={`${meta.url}${router.asPath}`} />
       {/* Open Graph */}
-      <meta property='og:type' content={meta.type} />
+      <meta property='og:type' content={meta.author ? 'article' : meta.type} />
+      {meta.author && <meta name='author' property='article:author' content={meta.author} />}
       <meta property='og:site_name' content={meta.siteName} />
       <meta property='og:description' content={meta.description} />
       <meta property='og:title' content={meta.title} />
@@ -69,12 +71,7 @@ export default function Seo(props: SeoProps) {
             property='og:publish_date'
             content={meta.date}
           />
-          {/* // !STARTERCONF Remove or change to your name */}
-          <meta
-            name='author'
-            property='article:author'
-            content='Zoo Labs Foundation'
-          />
+          {!meta.author && <meta name='author' property='article:author' content='Zoo Labs Foundation' />}
         </>
       )}
 

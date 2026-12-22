@@ -10,7 +10,7 @@
 
 export type JournalPost = {
   slug: string;
-  href: string;
+  author?: string;
   date: string;
   eyebrow: string;
   title: string;
@@ -44,10 +44,35 @@ export type UpstreamLicense = {
   notes: string;
 };
 
+export const FEDERATION: JournalPost = {
+  slug: 'federated-intelligence',
+  author: 'Antje Worring',
+  date: 'December 2026',
+  eyebrow: 'Conservation · Federated learning',
+  title: 'What can two field stations learn from each other?',
+  subtitle: 'A camera trap can record an endangered animal and the trail that leads to it.',
+  readingTime: '2 min read',
+  summary: 'A proposal for sharing the benefit of a better wildlife classifier while keeping control of the photographs with the people who collected them.',
+  tags: ['Field research', 'Federated learning', 'Privacy'],
+};
+
+export const REPLAY: JournalPost = {
+  slug: 'rust-for-open-science',
+  author: 'Antje Worring',
+  date: 'December 2026',
+  eyebrow: 'Open science · Reproducibility',
+  title: 'The part of an AI experiment I want you to rerun',
+  subtitle: 'Start with the answers we saved. Leave the model switched off.',
+  readingTime: '2 min read',
+  summary: 'What a second lab can check with a small Rust program, and why an independent run on different hardware answers a harder question.',
+  tags: ['Open science', 'Rust', 'Evaluation'],
+};
+
 export const JOURNAL_POSTS: JournalPost[] = [
+  FEDERATION,
+  REPLAY,
   {
     slug: 'seven-generations-of-open-intelligence',
-    href: '/blog/seven-generations-of-open-intelligence',
     date: 'December 2026',
     eyebrow: 'Launch thesis · Open DeAI & DeSci',
     title: 'Seven Generations of Open Intelligence: From Language to Memory and Continual Learning',

@@ -51,12 +51,13 @@ export default function BlogIndex() {
             <article key={post.slug} className='card-editorial p-8'>
               <div className='flex flex-wrap items-center gap-3'>
                 <span className='pill eyebrow'>{post.eyebrow}</span>
+                {post.author && <span className='text-sm'>By {post.author}</span>}
                 <span className='text-xs text-muted'>{post.date}</span>
                 <span className='text-xs text-muted'>· {post.readingTime}</span>
               </div>
 
               <h3 className='mt-4 text-2xl md:text-3xl font-bold'>
-                <Link href={post.href} style={{ textDecoration: 'none' }}>
+                <Link href={`/blog/${post.slug}`} style={{ textDecoration: 'none' }}>
                   {post.title}
                 </Link>
               </h3>
@@ -78,14 +79,8 @@ export default function BlogIndex() {
               </div>
 
               <div className='mt-6 flex flex-wrap gap-3'>
-                <Link href={post.href} className='action' data-fill>
-                  Read the launch thesis
-                </Link>
-                <Link href='/models' className='action'>
-                  Browse {corpus.models} open models
-                </Link>
-                <Link href='/research' className='action'>
-                  Explore {corpus.papers} papers
+                <Link href={`/blog/${post.slug}`} className='action' data-fill aria-label={`Read ${post.title}`}>
+                  Read article
                 </Link>
               </div>
             </article>

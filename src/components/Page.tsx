@@ -15,6 +15,7 @@ import Away from '@/components/Away';
 export default function Page({
   title,
   description,
+  author,
   eyebrow,
   lede,
   children,
@@ -23,6 +24,7 @@ export default function Page({
   title: string;
   /** The meta description: one sentence, what a reader finds here. */
   description: string;
+  author?: string;
   eyebrow?: string;
   /** The paragraph under the heading. */
   lede: React.ReactNode;
@@ -30,13 +32,14 @@ export default function Page({
 }) {
   return (
     <Layout>
-      <Seo templateTitle={title} description={description} />
+      <Seo templateTitle={title} description={description} author={author} />
       <Navbar />
       <main style={{ paddingBottom: 'var(--section-y-lg)' }}>
         <header className='container' style={{ paddingTop: 'var(--section-y-lg)' }}>
           <div style={{ maxWidth: '60ch' }}>
             {eyebrow && <span className='pill eyebrow'>{eyebrow}</span>}
             <h1 className={eyebrow ? 'mt-6' : undefined}>{title}</h1>
+            {author && <p className='mt-4 text-secondary'>By {author}</p>}
             <div className='prose mt-6 text-lg text-secondary'>{lede}</div>
           </div>
         </header>

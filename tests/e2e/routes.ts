@@ -1,6 +1,7 @@
 /** The final route list. Every browser check, the link crawl and Lighthouse read from here. */
 export const ROUTES = [
   '/', '/about/', '/research/', '/blog/', '/blog/seven-generations-of-open-intelligence/', '/models/',
+  '/blog/federated-intelligence/', '/blog/rust-for-open-science/',
   '/conservation/', '/education/', '/infrastructure/', '/programs/', '/governance/', '/transparency/',
   '/impact/', '/donate/', '/contact/', '/terms/',
 ] as const;
